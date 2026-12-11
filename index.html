@@ -78,6 +78,15 @@
 
   footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--linha); color: var(--suave); font-size: .9rem; }
 
+  .aviso { color: var(--suave); font-size: .9rem; margin: 0 0 16px; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip {
+    font: inherit; font-size: .9rem; cursor: pointer; padding: 6px 14px; border-radius: 99px;
+    border: 1px solid var(--linha); background: var(--cartao); color: var(--texto);
+  }
+  .chip[aria-pressed="true"] { background: var(--destaque); border-color: var(--destaque); color: #fff; }
+  .chip:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+  [hidden] { display: none !important; }
   a:focus-visible, .botao:focus-visible { outline: 3px solid var(--destaque); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -89,6 +98,7 @@
     <a class="logo" href="#">Ideias<span>Lab</span></a>
     <nav>
       <a href="#dicas">Dicas</a>
+      <a href="#curiosidades">Curiosidades</a>
       <a href="#projetos">Projetos</a>
       <a href="#sobre">Sobre</a>
     </nav>
@@ -105,24 +115,126 @@
     <!-- ====== DICAS: copie um bloco "cartao" para cada dica nova ====== -->
     <section id="dicas">
       <h2>Dicas</h2>
-
-      <article class="cartao">
-        <span class="data">Dica de segurança</span>
+      <p class="aviso">Os nomes dos menus mudam conforme o modelo e a versão do sistema. Se não achar, use a busca em Configurações.</p>
+      <div class="filtros" role="group" aria-label="Filtrar por marca"><button class="chip" data-grupo="marca" data-valor="todas" aria-pressed="true">Todas</button><button class="chip" data-grupo="marca" data-valor="geral" aria-pressed="false">Geral</button><button class="chip" data-grupo="marca" data-valor="samsung" aria-pressed="false">Samsung</button><button class="chip" data-grupo="marca" data-valor="motorola" aria-pressed="false">Motorola</button><button class="chip" data-grupo="marca" data-valor="xiaomi" aria-pressed="false">Xiaomi</button><button class="chip" data-grupo="marca" data-valor="realme" aria-pressed="false">Realme</button></div>
+      <div class="filtros" role="group" aria-label="Filtrar por tema"><button class="chip" data-grupo="tema" data-valor="todos" aria-pressed="true">Todos</button><button class="chip" data-grupo="tema" data-valor="bateria" aria-pressed="false">Bateria</button><button class="chip" data-grupo="tema" data-valor="desempenho" aria-pressed="false">Desempenho</button><button class="chip" data-grupo="tema" data-valor="customização" aria-pressed="false">Customização</button><button class="chip" data-grupo="tema" data-valor="software" aria-pressed="false">Software</button></div>
+      <article class="cartao" data-marca="geral" data-tema="software">
+        <span class="data">Geral, software</span>
         <h3>Ative a verificação em duas etapas</h3>
         <p>Mesmo que alguém descubra sua senha, ainda precisa do código do seu celular. Ative em todas as contas importantes.</p>
       </article>
-
-      <article class="cartao">
-        <span class="data">Dica de celular</span>
+      <article class="cartao" data-marca="geral" data-tema="bateria">
+        <span class="data">Geral, bateria</span>
         <h3>Feche o que você não usa</h3>
         <p>Apps abertos em segundo plano gastam bateria e dados. Revise quais têm permissão de rodar sozinhos.</p>
       </article>
-
-      <article class="cartao">
-        <span class="data">Dica de estudo</span>
+      <article class="cartao" data-marca="geral" data-tema="desempenho">
+        <span class="data">Geral, desempenho</span>
+        <h3>Reduza as animações</h3>
+        <p>Nas Opções do desenvolvedor, deixe as escalas de animação em 0,5x e o celular parece mais rápido. Para liberar o menu, toque 7 vezes em Número da versão, em Sobre o telefone.</p>
+      </article>
+      <article class="cartao" data-marca="geral" data-tema="software">
+        <span class="data">Geral, software</span>
+        <h3>Mantenha o sistema atualizado</h3>
+        <p>Atualizações trazem correções de segurança e de erros. Procure em Configurações, Atualização de software.</p>
+      </article>
+      <article class="cartao" data-marca="geral" data-tema="software">
+        <span class="data">Geral, estudo</span>
         <h3>Peça para a IA explicar, não só responder</h3>
         <p>Pergunte “por quê?” e peça um exemplo. Você aprende mais do que copiando a resposta pronta.</p>
       </article>
+      <article class="cartao" data-marca="samsung" data-tema="bateria">
+        <span class="data">Samsung, bateria</span>
+        <h3>Limite a carga em 85%</h3>
+        <p>Em modelos e versões recentes, a Proteção da bateria para a carga em 85% e ajuda a bateria a durar mais anos. Procure em Bateria.</p>
+      </article>
+      <article class="cartao" data-marca="samsung" data-tema="desempenho">
+        <span class="data">Samsung, desempenho</span>
+        <h3>Use o Cuidado do dispositivo</h3>
+        <p>O botão Otimizar agora libera memória e fecha apps parados. Também mostra o que está ocupando seu armazenamento.</p>
+      </article>
+      <article class="cartao" data-marca="samsung" data-tema="customização">
+        <span class="data">Samsung, customização</span>
+        <h3>Teste o Good Lock</h3>
+        <p>App da própria Samsung, na Galaxy Store (se disponível na sua região). Muda tela de bloqueio, painel rápido e multitarefa.</p>
+      </article>
+      <article class="cartao" data-marca="samsung" data-tema="software">
+        <span class="data">Samsung, software</span>
+        <h3>Crie Modos e Rotinas</h3>
+        <p>Automatize o celular: ao chegar em casa liga o Wi-Fi, à noite ativa o Não perturbe. Fica em Configurações, Modos e Rotinas.</p>
+      </article>
+      <article class="cartao" data-marca="motorola" data-tema="bateria">
+        <span class="data">Motorola, bateria</span>
+        <h3>Economia automática</h3>
+        <p>Na Economia de bateria, em muitos modelos dá para programar que ligue sozinha ao chegar em 15% ou 20%.</p>
+      </article>
+      <article class="cartao" data-marca="motorola" data-tema="desempenho">
+        <span class="data">Motorola, desempenho</span>
+        <h3>Libere espaço</h3>
+        <p>Celular quase cheio fica lento. Em Armazenamento, use Liberar espaço para apagar o que você não precisa mais.</p>
+      </article>
+      <article class="cartao" data-marca="motorola" data-tema="customização">
+        <span class="data">Motorola, customização</span>
+        <h3>Mude cores, ícones e fonte</h3>
+        <p>Segure na tela inicial e abra Papel de parede e estilo. O caminho pode variar conforme o modelo.</p>
+      </article>
+      <article class="cartao" data-marca="motorola" data-tema="software">
+        <span class="data">Motorola, software</span>
+        <h3>Use os Gestos Moto</h3>
+        <p>No app Moto, ative gestos como o golpe duas vezes para ligar a lanterna e girar o pulso duas vezes para abrir a câmera.</p>
+      </article>
+      <article class="cartao" data-marca="xiaomi" data-tema="bateria">
+        <span class="data">Xiaomi, bateria</span>
+        <h3>App não notifica?</h3>
+        <p>O sistema fecha apps para poupar bateria. Em Apps, Gerenciar apps, abra o app e deixe a economia em Sem restrições. Ative também o Início automático.</p>
+      </article>
+      <article class="cartao" data-marca="xiaomi" data-tema="desempenho">
+        <span class="data">Xiaomi, desempenho</span>
+        <h3>Limpe pelo app Segurança</h3>
+        <p>Ele tem ferramenta para limpar cache e arquivos inúteis. Use de vez em quando, sem exagerar.</p>
+      </article>
+      <article class="cartao" data-marca="xiaomi" data-tema="customização">
+        <span class="data">Xiaomi, customização</span>
+        <h3>Troque o visual no app Temas</h3>
+        <p>Muda papel de parede, ícones e fontes. Baixe só de fontes oficiais.</p>
+      </article>
+      <article class="cartao" data-marca="xiaomi" data-tema="software">
+        <span class="data">Xiaomi, software</span>
+        <h3>Segundo espaço</h3>
+        <p>Se o seu modelo tiver, cria uma área separada com apps e arquivos próprios. Procure por Segundo espaço em Configurações.</p>
+      </article>
+      <article class="cartao" data-marca="realme" data-tema="bateria">
+        <span class="data">Realme, bateria</span>
+        <h3>Modo Super economia</h3>
+        <p>Deixa só o essencial ligado e estica a bateria no fim do dia. Fica em Bateria. Use em emergências, não o dia todo.</p>
+      </article>
+      <article class="cartao" data-marca="realme" data-tema="desempenho">
+        <span class="data">Realme, desempenho</span>
+        <h3>Modo alto desempenho</h3>
+        <p>Alguns modelos têm esse modo em Bateria, bom para jogos. Gasta mais bateria, então use só quando precisar.</p>
+      </article>
+      <article class="cartao" data-marca="realme" data-tema="customização">
+        <span class="data">Realme, customização</span>
+        <h3>Personalização</h3>
+        <p>Em Personalização, mude papel de parede, cores, ícones e Always-On Display. O nome do menu pode variar.</p>
+      </article>
+      <article class="cartao" data-marca="realme" data-tema="software">
+        <span class="data">Realme, software</span>
+        <h3>Barra lateral inteligente</h3>
+        <p>Atalho na borda da tela para abrir apps em janela flutuante e ferramentas rápidas. Procure pelo nome nas configurações.</p>
+      </article>
+      <p id="vazio" class="aviso" hidden>Ainda não tem dica nessa combinação.</p>
+    </section>
+
+    <!-- ====== CURIOSIDADES: adicione uma por bloco ====== -->
+    <section id="curiosidades">
+      <h2>Curiosidades</h2>
+      <div class="cartao"><p>A primeira ligação de um celular portátil foi feita em 1973 por Martin Cooper, engenheiro da Motorola.</p></div>
+      <div class="cartao"><p>O primeiro SMS da história foi enviado em 1992 e dizia “Merry Christmas”.</p></div>
+      <div class="cartao"><p>Um celular de hoje processa muito mais que o computador de bordo da Apollo 11, que levou humanos à Lua.</p></div>
+      <div class="cartao"><p>O nome Samsung vem do coreano e significa “três estrelas”.</p></div>
+      <div class="cartao"><p>O nome Motorola junta “motor” com “Victrola”, marca de toca-discos da época.</p></div>
+      <div class="cartao"><p>Os primeiros emojis foram criados no Japão, em 1999, por Shigetaka Kurita.</p></div>
     </section>
 
     <!-- ====== PROJETOS: troque pelos seus projetos reais ====== -->
@@ -156,5 +268,32 @@
   </footer>
 
 </div>
+<script>
+(function () {
+  var f = { marca: 'todas', tema: 'todos' };
+  var cards = document.querySelectorAll('#dicas .cartao');
+  var vazio = document.getElementById('vazio');
+  function aplicar() {
+    var n = 0;
+    cards.forEach(function (c) {
+      var ok = (f.marca === 'todas' || c.dataset.marca === f.marca) &&
+               (f.tema === 'todos' || c.dataset.tema === f.tema);
+      c.hidden = !ok;
+      if (ok) n++;
+    });
+    vazio.hidden = n > 0;
+  }
+  document.querySelectorAll('.chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var g = b.dataset.grupo;
+      f[g] = b.dataset.valor;
+      document.querySelectorAll('.chip[data-grupo="' + g + '"]').forEach(function (o) {
+        o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+      });
+      aplicar();
+    });
+  });
+})();
+</script>
 </body>
 </html>
