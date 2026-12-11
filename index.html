@@ -116,7 +116,7 @@
     <section id="dicas">
       <h2>Dicas</h2>
       <p class="aviso">Os nomes dos menus mudam conforme o modelo e a versão do sistema. Se não achar, use a busca em Configurações.</p>
-      <div class="filtros" role="group" aria-label="Filtrar por marca"><button class="chip" data-grupo="marca" data-valor="todas" aria-pressed="true">Todas</button><button class="chip" data-grupo="marca" data-valor="geral" aria-pressed="false">Geral</button><button class="chip" data-grupo="marca" data-valor="samsung" aria-pressed="false">Samsung</button><button class="chip" data-grupo="marca" data-valor="motorola" aria-pressed="false">Motorola</button><button class="chip" data-grupo="marca" data-valor="xiaomi" aria-pressed="false">Xiaomi</button><button class="chip" data-grupo="marca" data-valor="realme" aria-pressed="false">Realme</button></div>
+      <div class="filtros" role="group" aria-label="Filtrar por marca"><button class="chip" data-grupo="marca" data-valor="geral" aria-pressed="true">Geral</button><button class="chip" data-grupo="marca" data-valor="samsung" aria-pressed="false">Samsung</button><button class="chip" data-grupo="marca" data-valor="motorola" aria-pressed="false">Motorola</button><button class="chip" data-grupo="marca" data-valor="xiaomi" aria-pressed="false">Xiaomi</button><button class="chip" data-grupo="marca" data-valor="realme" aria-pressed="false">Realme</button></div>
       <div class="filtros" role="group" aria-label="Filtrar por tema"><button class="chip" data-grupo="tema" data-valor="todos" aria-pressed="true">Todos</button><button class="chip" data-grupo="tema" data-valor="bateria" aria-pressed="false">Bateria</button><button class="chip" data-grupo="tema" data-valor="desempenho" aria-pressed="false">Desempenho</button><button class="chip" data-grupo="tema" data-valor="customização" aria-pressed="false">Customização</button><button class="chip" data-grupo="tema" data-valor="software" aria-pressed="false">Software</button></div>
       <article class="cartao" data-marca="geral" data-tema="software">
         <span class="data">Geral, software</span>
@@ -270,7 +270,7 @@
 </div>
 <script>
 (function () {
-  var f = { marca: 'todas', tema: 'todos' };
+  var f = { marca: 'geral', tema: 'todos' };
   var cards = document.querySelectorAll('#dicas .cartao');
   var vazio = document.getElementById('vazio');
   function aplicar() {
@@ -293,6 +293,7 @@
       aplicar();
     });
   });
+  aplicar();
 })();
 </script>
 </body>
