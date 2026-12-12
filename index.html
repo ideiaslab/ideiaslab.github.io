@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
 <style>
   /* ====== CORES: mude aqui para trocar o visual do site ====== */
   :root {
@@ -125,6 +126,17 @@
   }
   @media (max-width: 380px) { .flutuante .item { min-width: 0; padding: 6px 6px; font-size: .64rem; } }
   @media (prefers-reduced-motion: reduce) { .flutuante, .topo { transition: opacity .01s; } }
+  /* ====== ANIMAÇÃO DOS CARTÕES ====== */
+  .js .cartao { opacity: 0; }
+  .js .cartao.visto { opacity: 1; animation: cartao-sobe .5s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: var(--atraso, 0ms); }
+  @keyframes cartao-sobe { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .cartao { transition: transform .18s ease; }
+  .cartao:active { transform: scale(.985); }
+  @media (prefers-reduced-motion: reduce) {
+    .js .cartao { opacity: 1; }
+    .js .cartao.visto { animation: none; }
+    .cartao:active { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -297,6 +309,7 @@
       if (ok) n++;
     });
     vazio.hidden = n > 0;
+    document.dispatchEvent(new Event('filtrado'));
   }
   document.querySelectorAll('.chip').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -359,6 +372,30 @@
     window.scrollTo({ top: 0, behavior: curto ? 'auto' : 'smooth' });
   });
   mostrar();
+})();
+</script>
+<script>
+(function () {
+  var cards = document.querySelectorAll('.cartao');
+  function mostrarTudo() { cards.forEach(function (c) { c.classList.add('visto'); }); }
+  try {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { mostrarTudo(); return; }
+    var io = new IntersectionObserver(function (entradas) {
+      var n = 0;
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.style.setProperty('--atraso', Math.min(n * 70, 350) + 'ms');
+        e.target.classList.add('visto');
+        io.unobserve(e.target);
+        n++;
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    var observar = function (lista) {
+      lista.forEach(function (c) { c.classList.remove('visto'); io.unobserve(c); io.observe(c); });
+    };
+    observar(cards);
+    document.addEventListener('filtrado', function () { observar(document.querySelectorAll('#dicas .cartao')); });
+  } catch (e) { mostrarTudo(); }
 })();
 </script>
 </body>
