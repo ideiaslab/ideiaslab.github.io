@@ -148,6 +148,9 @@
     .js .cartao.visto { animation: none; }
     .cartao:active { transform: none; }
   }
+  details.cartao ul { margin: 12px 0 0; padding-left: 20px; color: var(--suave); }
+  details.cartao li { margin-bottom: 6px; }
+  details.cartao code { font-size: .92em; background: var(--linha); padding: 1px 5px; border-radius: 4px; }
 </style>
 </head>
 <body>
@@ -209,8 +212,33 @@
         <p>É uma versão alternativa do Android, feita pela comunidade, instalada no lugar do sistema original. Pode trazer visual diferente, menos apps pré-instalados e atualizações mais novas. Em troca, pode ter bugs (câmera, banco, Wi-Fi) e perder recursos da marca.</p>
       </details>
       <details class="cartao">
-        <summary>Bootloader e TWRP</summary>
-        <p>O bootloader é o programa que liga o celular. Destravado, ele aceita sistemas não oficiais, mas isso apaga os dados e pode anular a garantia. TWRP é um recovery alternativo: faz backups e instala arquivos. Em Samsung, o Knox é marcado e não volta atrás.</p>
+        <summary>Bootloader e Knox (Samsung)</summary>
+        <p>Destravar o bootloader, por si só, não dispara o Knox (0x1). O que dispara é instalar um arquivo customizado sem assinatura da Samsung, como o TWRP. Depois de disparado, o Knox não volta atrás. Destravar o bootloader também apaga os dados do aparelho.</p>
+        <span class="selo">testado na prática</span>
+      </details>
+      <details class="cartao">
+        <summary>O que é o TWRP?</summary>
+        <p>É uma custom recovery, bem mais completa que a recovery original. Mostra e permite mexer nas partições do celular, faz backups e instala arquivos, inclusive custom ROMs. Mexer em partição sem saber o que faz pode apagar dados ou deixar o aparelho sem funcionar.</p>
+        <span class="selo">testado na prática</span>
+      </details>
+      <details class="cartao">
+        <summary>O que é o kernel?</summary>
+        <p>É o núcleo do sistema, a ponte entre o hardware (processador, memória, tela) e o Android. Ele decide como os recursos são usados. Um bom kernel aproveita melhor o desempenho e a bateria e evita engasgos. Um kernel errado pode travar o celular na logo.</p>
+        <span class="selo">testado na prática</span>
+      </details>
+      <details class="cartao">
+        <summary>Como um arquivo APK é formado?</summary>
+        <p>O APK é o pacote de instalação de um app Android. No fundo, é um arquivo ZIP, formado por:</p>
+        <ul>
+          <li><code>AndroidManifest.xml</code>: a "ficha" do app: nome do pacote, permissões, telas e serviços que ele tem.</li>
+          <li><code>classes.dex</code>: o código do app, já compilado para rodar no Android. Apps grandes podem ter classes2.dex, classes3.dex e assim por diante.</li>
+          <li><code>resources.arsc</code>: tabela de recursos compilados, como textos, cores e estilos.</li>
+          <li><code>res/</code>: layouts, ícones e imagens usados nas telas.</li>
+          <li><code>assets/</code>: arquivos crus que o desenvolvedor incluiu, como fontes, sons e dados. Pertencem a quem fez o app (empresa ou pessoa).</li>
+          <li><code>lib/</code>: bibliotecas nativas (.so), uma pasta para cada tipo de processador, como arm64-v8a.</li>
+          <li><code>META-INF/</code>: assinatura digital. Mostra quem assinou o app e se ele foi alterado.</li>
+        </ul>
+        <p>Por isso APK de fonte desconhecida é arriscado: dá para mexer no código e assinar de novo. Baixe só de fontes confiáveis.</p>
       </details>
       <details class="cartao">
         <summary>Regras de segurança</summary>
