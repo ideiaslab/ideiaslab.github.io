@@ -91,19 +91,42 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   .cartao.alerta { border-left: 4px solid var(--marca); }
   .voltar { display: inline-block; margin-top: 24px; color: var(--destaque); text-decoration: none; }
+  /* ====== MENU FLUTUANTE (estilo pílula) ====== */
+  :root { --nav-bg: rgba(255,255,255,.88); --nav-ativo: rgba(47,91,255,.14); --nav-texto: #16202e; --nav-borda: rgba(22,32,46,.12); }
+  @media (prefers-color-scheme: dark) {
+    :root { --nav-bg: rgba(58,62,70,.88); --nav-ativo: rgba(255,255,255,.16); --nav-texto: #ffffff; --nav-borda: rgba(255,255,255,.08); }
+  }
+  html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 104px); }
+  header { padding: 104px 0 28px; }
+  .flutuante {
+    position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); left: 50%; transform: translateX(-50%);
+    z-index: 50; display: flex; gap: 2px; padding: 6px; border-radius: 999px;
+    max-width: calc(100% - 24px); background: var(--nav-bg); border: 1px solid var(--nav-borda);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 6px 24px rgba(0,0,0,.22);
+  }
+  .flutuante .item {
+    display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 70px;
+    padding: 8px 8px; border-radius: 999px; text-decoration: none; color: var(--nav-texto);
+    font-size: .7rem; line-height: 1.1; transition: background .2s;
+  }
+  .flutuante .item svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .flutuante .item[aria-current="true"] { background: var(--nav-ativo); font-weight: 700; }
+  .flutuante .item:focus-visible { outline: 3px solid var(--destaque); outline-offset: 1px; }
+  @media (max-width: 380px) { .flutuante .item { min-width: 0; padding: 8px 6px; font-size: .64rem; } }
 </style>
 </head>
 <body>
 <div class="pagina">
 
+  <div class="flutuante" role="navigation" aria-label="Menu principal">
+    <a class="item" href="index.html#dicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Dicas</span></a>
+    <a class="item" href="index.html#curiosidades"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg><span>Curiosidades</span></a>
+    <a class="item" href="projetos.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><span>Projetos</span></a>
+    <a class="item" href="sobre.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Sobre</span></a>
+  </div>
+
   <header>
     <a class="logo" href="index.html">Ideias<span>Lab</span></a>
-    <nav>
-      <a href="index.html#dicas">Dicas</a>
-      <a href="index.html#curiosidades">Curiosidades</a>
-      <a href="projetos.html">Projetos</a>
-      <a href="sobre.html">Sobre</a>
-    </nav>
   </header>
 
   <main>
