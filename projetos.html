@@ -178,7 +178,7 @@
   #tema[data-modo="dark"] .ico-lua { display: none; }
   .menu-caixa {
     top: calc(env(safe-area-inset-top, 0px) + 66px); right: calc(env(safe-area-inset-right, 0px) + 14px);
-    width: min(280px, calc(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 28px));
+    width: min(214px, calc(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 28px));
     max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 84px); overflow-y: auto; padding: 6px; border-radius: 20px;
     transform: translateY(-8px); opacity: 0; visibility: hidden;
     transition: opacity .2s ease, transform .25s cubic-bezier(.2,.8,.2,1), visibility 0s .25s;
@@ -188,26 +188,78 @@
   .menu-caixa a:hover, .menu-caixa a:focus-visible { background: var(--nav-ativo); }
   .flutuante-topo button:focus-visible, .menu-caixa a:focus-visible { outline: 3px solid var(--destaque); outline-offset: 1px; }
   @media (prefers-reduced-motion: reduce) { .flutuante-topo, .menu-caixa { transition: opacity .01s; } }
+
+  /* ====== v0.6.3: menu de baixo, versão, dica do dia, glossário e guias ====== */
+  .menu-caixa a { font-size: .9rem; gap: 10px; padding: 11px 12px; }
+  .menu-caixa a.versao { justify-content: center; margin-top: 4px; padding: 9px 0 7px; border-radius: 0 0 14px 14px; border-top: 1px solid var(--nav-borda); font-size: .72rem; opacity: .55; }
+  .menu-caixa a.versao:hover, .menu-caixa a.versao:focus-visible { opacity: .9; }
+  .flutuante button.item { font-family: inherit; border: 0; background: transparent; cursor: pointer; }
+  .flutuante .item[aria-expanded="true"] { background: var(--nav-ativo); }
+  .ico-menu path { transform-box: fill-box; transform-origin: center; transition: transform .4s cubic-bezier(.34,1.56,.64,1), opacity .2s ease; }
+  #menu-baixo[aria-expanded="true"] .ico-menu path:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+  #menu-baixo[aria-expanded="true"] .ico-menu path:nth-child(2) { opacity: 0; transform: scaleX(.2); }
+  #menu-baixo[aria-expanded="true"] .ico-menu path:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+  .menu-veu { position: fixed; inset: 0; z-index: 48; background: rgba(0,0,0,.32); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+  .menu-veu.aberta { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .menu-baixo {
+    position: fixed; z-index: 51; width: min(264px, calc(100vw - 24px)); padding: 6px; border-radius: 24px;
+    background: var(--nav-bg); border: 1px solid var(--nav-borda); -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6);
+    box-shadow: 0 8px 32px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.28);
+    opacity: 0; visibility: hidden; transform: translateY(18px) scale(.9);
+    transition: opacity .2s ease-in, transform .24s cubic-bezier(.4,0,1,1), visibility 0s .24s;
+  }
+  .menu-baixo.aberta { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease-out, transform .5s cubic-bezier(.22,1.25,.36,1), visibility 0s; }
+  .menu-baixo a { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 18px; color: var(--nav-texto); text-decoration: none; opacity: 0; transform: translateY(10px); transition: opacity .15s ease, transform .15s ease, background .2s; }
+  .menu-baixo.aberta a { opacity: 1; transform: none; transition: opacity .35s ease calc(var(--i) * 60ms + 120ms), transform .5s cubic-bezier(.22,1.25,.36,1) calc(var(--i) * 60ms + 120ms), background .2s; }
+  .menu-baixo a:hover, .menu-baixo a:focus-visible { background: var(--nav-ativo); }
+  .menu-baixo a:focus-visible { outline: 3px solid var(--destaque); outline-offset: 1px; }
+  .menu-baixo .ico { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--nav-ativo); }
+  .menu-baixo svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .menu-baixo b { display: block; font-size: .95rem; font-weight: 600; line-height: 1.2; }
+  .menu-baixo small { display: block; font-size: .76rem; opacity: .6; line-height: 1.25; }
+  @media (prefers-reduced-motion: reduce) { .menu-baixo, .menu-baixo a, .menu-veu, .ico-menu path { transition: opacity .01s !important; transform: none !important; } }
+  #dica-do-dia { margin-top: 8px; }
+  .dica-dia { border-left: 4px solid var(--destaque); }
+  .dica-dia .data { display: flex; align-items: center; gap: 6px; color: var(--destaque); font-weight: 600; }
+  .dica-dia svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .busca { width: 100%; font: inherit; color: var(--texto); background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 11px 14px; margin: 0 0 16px; }
+  .busca:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+  .guia { position: relative; }
+  .guia summary { cursor: pointer; list-style: none; }
+  .guia summary::-webkit-details-marker { display: none; }
+  .guia summary::after { content: "+"; position: absolute; right: 20px; top: 14px; font-size: 1.4rem; line-height: 1; color: var(--suave); }
+  .guia[open] summary::after { content: "–"; }
+  .guia ol { margin: 12px 0 0; padding-left: 20px; color: var(--suave); }
+  .guia li { margin-bottom: 6px; }
+  .cartao ul { margin: 10px 0 0; padding-left: 20px; color: var(--suave); }
 </style>
 <script>try{var t=localStorage.getItem("ideiaslab-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
 <div class="flutuante-topo">
   <button type="button" id="tema" aria-label="Mudar para modo escuro"><svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-  <button type="button" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-caixa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button type="button" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-caixa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg></button>
 </div>
 <nav class="menu-caixa" id="menu-caixa" aria-label="Menu do site">
   <a href="feedback.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Dar feedback</span></a>
   <a href="feedbacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Ver feedbacks</span></a>
   <a href="https://www.instagram.com/1_bryan_14/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram do autor</span></a>
+  <a class="versao" href="novidades.html">V_0.6.3-Alpha</a>
 </nav>
 <div class="pagina">
 
-  <div class="flutuante" role="navigation" aria-label="Menu principal">
+  <div class="menu-veu" id="menu-veu" aria-hidden="true"></div>
+<nav class="menu-baixo" id="menu-baixo-painel" aria-label="Mais seções">
+  <a href="glossario.html" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span><b>Glossário</b><small>Termos explicados</small></span></a>
+  <a href="novidades.html" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></svg></span><span><b>Novidades de Versão</b><small>O que mudou no site</small></span></a>
+  <a href="guias.html" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Guias</b><small>Passo a passo</small></span></a>
+</nav>
+<div class="flutuante" role="navigation" aria-label="Menu principal">
     <a class="item" href="index.html#dicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Dicas</span></a>
     <a class="item" href="index.html#curiosidades"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg><span>Curiosidades</span></a>
     <a class="item" href="projetos.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><span>Projetos</span></a>
     <a class="item" href="sobre.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Sobre</span></a>
+  <button type="button" class="item" id="menu-baixo" aria-expanded="false" aria-controls="menu-baixo-painel"><svg class="ico-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><span>Menu</span></button>
   </div>
 
   <button class="topo" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5M7 7h10"/></svg></button>
@@ -393,6 +445,30 @@
     if (d > 4 && y > 80) barra.classList.add('escondida'); else if (d < -4 || y <= 80) mostrar();
     clearTimeout(timer); timer = setTimeout(mostrar, 200);
   }, { passive: true });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('menu-baixo'), painel = document.getElementById('menu-baixo-painel'), veu = document.getElementById('menu-veu'), barra = document.querySelector('.flutuante');
+  if (!btn || !painel || !barra) return;
+  function abrir() {
+    var b = btn.getBoundingClientRect(), r = barra.getBoundingClientRect(), w = window.innerWidth, dir = Math.max(12, w - r.right);
+    painel.style.bottom = (window.innerHeight - r.top + 10) + 'px';
+    painel.style.right = dir + 'px';
+    painel.style.transformOrigin = 'calc(100% - ' + Math.max(0, (w - dir) - (b.left + b.width / 2)) + 'px) 100%';
+    painel.classList.add('aberta'); veu.classList.add('aberta');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+  function fechar() {
+    painel.classList.remove('aberta'); veu.classList.remove('aberta');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  btn.addEventListener('click', function () { if (painel.classList.contains('aberta')) fechar(); else abrir(); });
+  painel.addEventListener('click', function (e) { if (e.target.closest('a')) fechar(); });
+  document.addEventListener('click', function (e) { if (!painel.contains(e.target) && !btn.contains(e.target)) fechar(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && painel.classList.contains('aberta')) { fechar(); btn.focus(); } });
+  window.addEventListener('scroll', fechar, { passive: true });
+  window.addEventListener('resize', fechar);
 })();
 </script>
 </body>
