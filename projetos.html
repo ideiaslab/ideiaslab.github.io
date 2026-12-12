@@ -123,6 +123,12 @@
   .topo svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   @media (max-width: 380px) { .flutuante .item { min-width: 0; padding: 6px 6px; font-size: .64rem; } }
   @media (prefers-reduced-motion: reduce) { .flutuante, .topo { transition: opacity .01s; } }
+  details.cartao summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  details.cartao summary::-webkit-details-marker { display: none; }
+  details.cartao summary::after { content: "+"; color: var(--destaque); font-size: 1.3rem; line-height: 1; }
+  details.cartao[open] summary::after { content: "–"; }
+  details.cartao summary:focus-visible { outline: 3px solid var(--destaque); outline-offset: 4px; border-radius: 4px; }
+  details.cartao p { margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -167,6 +173,30 @@
         <h3>Aviso</h3>
         <p>Root e custom ROM podem apagar seus dados, anular a garantia, quebrar alguns apps (banco, jogos) e até deixar o aparelho sem funcionar. Faça backup e nunca teste em um celular que você não pode arriscar.</p>
       </article>
+    </section>
+    <section id="notas">
+      <h2>Notas de estudo</h2>
+      <p class="aviso">Anotações do que estou aprendendo. Não é tutorial: cada aparelho é diferente e mexer nisso tem risco.</p>
+      <details class="cartao">
+        <summary>O que é root?</summary>
+        <p>Root é o acesso de administrador (superusuário) ao sistema Android. Com ele, apps autorizados conseguem mudar partes do sistema que normalmente ficam bloqueadas. Dá liberdade, mas tira camadas de proteção: um app malicioso com root pode fazer muito estrago. Autorize só apps de confiança.</p>
+      </details>
+      <details class="cartao">
+        <summary>O que é o KernelSU?</summary>
+        <p>É uma forma de root que funciona dentro do kernel. Um aplicativo gerenciador decide quais apps podem usar root, e cada um recebe só as permissões que você liberar. Precisa de um kernel compatível com o aparelho. Kernel errado pode causar bootloop.</p>
+      </details>
+      <details class="cartao">
+        <summary>O que é uma custom ROM?</summary>
+        <p>É uma versão alternativa do Android, feita pela comunidade, instalada no lugar do sistema original. Pode trazer visual diferente, menos apps pré-instalados e atualizações mais novas. Em troca, pode ter bugs (câmera, banco, Wi-Fi) e perder recursos da marca.</p>
+      </details>
+      <details class="cartao">
+        <summary>Bootloader e TWRP</summary>
+        <p>O bootloader é o programa que liga o celular. Destravado, ele aceita sistemas não oficiais, mas isso apaga os dados e pode anular a garantia. TWRP é um recovery alternativo: faz backups e instala arquivos. Em Samsung, o Knox é marcado e não volta atrás.</p>
+      </details>
+      <details class="cartao">
+        <summary>Regras de segurança</summary>
+        <p>Faça backup (Boot e EFS) antes de qualquer mudança e copie para fora do celular. Guarde o firmware original do seu modelo exato. Use só arquivos feitos para o seu modelo e a sua versão do Android. Baixe só de fontes confiáveis. Nunca trave o bootloader com sistema modificado.</p>
+      </details>
     </section>
     <a class="voltar" href="index.html">← Voltar ao início</a>
   </main>
