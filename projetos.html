@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projetos | IdeiasLab</title>
+<meta name="description" content="Projetos e estudos de tecnologia do IdeiasLab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ====== CORES: mude aqui para trocar o visual do site ====== */
+  :root {
+    --fundo: #f6f8fc;
+    --linha: #dbe3f1;
+    --texto: #16202e;
+    --suave: #55627a;
+    --destaque: #2f5bff;
+    --marca: #ffd84a;
+    --cartao: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fundo: #0f1624;
+      --linha: #1f2c44;
+      --texto: #e8edf7;
+      --suave: #98a5bd;
+      --destaque: #7c9bff;
+      --marca: #ffd84a;
+      --cartao: #152037;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texto);
+    background-color: var(--fundo);
+    /* papel quadriculado, como caderno de laboratório */
+    background-image:
+      linear-gradient(var(--linha) 1px, transparent 1px),
+      linear-gradient(90deg, var(--linha) 1px, transparent 1px);
+    background-size: 32px 32px;
+    line-height: 1.6;
+  }
+  .pagina { max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; }
+
+  header { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 40px; }
+  .logo { font-weight: 700; font-size: 1.25rem; text-decoration: none; color: var(--texto); }
+  .logo span { background: var(--marca); color: #16202e; padding: 0 6px; border-radius: 4px; }
+  nav a { color: var(--suave); text-decoration: none; margin-left: 16px; font-size: .95rem; }
+  nav a:hover, nav a:focus-visible { color: var(--destaque); }
+
+  h1 { font-size: clamp(2rem, 8vw, 3.25rem); line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.02em; }
+  .hero p { font-size: 1.1rem; color: var(--suave); max-width: 46ch; margin: 0 0 28px; }
+  .botao {
+    display: inline-block; background: var(--destaque); color: #fff; text-decoration: none;
+    padding: 12px 20px; border-radius: 8px; font-weight: 500;
+  }
+  .botao:hover { filter: brightness(1.1); }
+
+  section { margin-top: 64px; }
+  h2 { font-size: 1.5rem; margin: 0 0 20px; }
+
+  .cartao {
+    background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px;
+    padding: 18px 20px; margin-bottom: 14px;
+  }
+  .cartao h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .cartao p { margin: 0; color: var(--suave); }
+  .data { font-size: .85rem; color: var(--suave); margin-bottom: 4px; display: block; }
+  .selo {
+    display: inline-block; font-size: .8rem; padding: 2px 10px; border-radius: 99px;
+    background: var(--marca); color: #16202e; margin-top: 10px;
+  }
+
+  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--linha); color: var(--suave); font-size: .9rem; }
+
+  .aviso { color: var(--suave); font-size: .9rem; margin: 0 0 16px; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip {
+    font: inherit; font-size: .9rem; cursor: pointer; padding: 6px 14px; border-radius: 99px;
+    border: 1px solid var(--linha); background: var(--cartao); color: var(--texto);
+  }
+  .chip[aria-pressed="true"] { background: var(--destaque); border-color: var(--destaque); color: #fff; }
+  .chip:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  a:focus-visible, .botao:focus-visible { outline: 3px solid var(--destaque); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .cartao.alerta { border-left: 4px solid var(--marca); }
+  .voltar { display: inline-block; margin-top: 24px; color: var(--destaque); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <header>
+    <a class="logo" href="index.html">Ideias<span>Lab</span></a>
+    <nav>
+      <a href="index.html#dicas">Dicas</a>
+      <a href="index.html#curiosidades">Curiosidades</a>
+      <a href="projetos.html">Projetos</a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Projetos</h1>
+      <p>O que eu construo e o que estou estudando.</p>
+    </div>
+    <section>
+      <!-- ====== PROJETOS: copie um bloco "cartao" para cada projeto novo ====== -->
+      <article class="cartao">
+        <h3>Este site</h3>
+        <p>Meu primeiro site, publicado de graça no GitHub Pages. Vai crescer com o tempo.</p>
+        <span class="selo">em andamento</span>
+      </article>
+      <article class="cartao">
+        <h3>Estudos de Android: root e KernelSU</h3>
+        <p>Aprendendo como o root funciona e como o KernelSU controla o acesso de superusuário. Vou anotar aqui o que descobrir.</p>
+        <span class="selo">estudando</span>
+      </article>
+      <article class="cartao">
+        <h3>Custom ROMs</h3>
+        <p>Estudando o que são ROMs alternativas, como funcionam e quais os riscos antes de instalar uma.</p>
+        <span class="selo">estudando</span>
+      </article>
+      <article class="cartao alerta">
+        <h3>Aviso</h3>
+        <p>Root e custom ROM podem apagar seus dados, anular a garantia, quebrar alguns apps (banco, jogos) e até deixar o aparelho sem funcionar. Faça backup e nunca teste em um celular que você não pode arriscar.</p>
+      </article>
+    </section>
+    <a class="voltar" href="index.html">← Voltar ao início</a>
+  </main>
+
+  <footer>
+    © IdeiasLab
+  </footer>
+
+</div>
+</body>
+</html>
