@@ -90,9 +90,9 @@
   a:focus-visible, .botao:focus-visible { outline: 3px solid var(--destaque); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   /* ====== MENU FLUTUANTE (barra embaixo, some ao rolar para baixo) ====== */
-  :root { --nav-bg: rgba(255,255,255,.55); --nav-ativo: rgba(47,91,255,.14); --nav-texto: #16202e; --nav-borda: rgba(22,32,46,.12); }
+  :root { --nav-bg: rgba(255,255,255,.5); --nav-ativo: rgba(47,91,255,.14); --nav-texto: #16202e; --nav-borda: rgba(22,32,46,.12); }
   @media (prefers-color-scheme: dark) {
-    :root { --nav-bg: rgba(58,62,70,.5); --nav-ativo: rgba(255,255,255,.16); --nav-texto: #ffffff; --nav-borda: rgba(255,255,255,.16); }
+    :root { --nav-bg: rgba(58,62,70,.38); --nav-ativo: rgba(255,255,255,.16); --nav-texto: #ffffff; --nav-borda: rgba(255,255,255,.16); }
   }
   .flutuante {
     position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); left: 50%; transform: translateX(-50%);
@@ -111,14 +111,14 @@
   .flutuante .item[aria-current="true"] { background: var(--nav-ativo); font-weight: 700; }
   .flutuante .item:focus-visible, .topo:focus-visible { outline: 3px solid var(--destaque); outline-offset: 1px; }
   .topo {
-    position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 78px); left: 50%; transform: translate(-50%, 12px);
-    z-index: 50; width: 36px; height: 36px; padding: 0; border-radius: 50%; display: grid; place-items: center;
+    position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 76px); left: 50%; transform: translate(-50%, 12px);
+    z-index: 50; width: 32px; height: 32px; padding: 0; border-radius: 50%; display: grid; place-items: center;
     border: 1px solid var(--nav-borda); background: var(--nav-bg); color: var(--nav-texto); cursor: pointer;
     -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); box-shadow: 0 4px 16px rgba(0,0,0,.2);
     opacity: 0; pointer-events: none; transition: opacity .28s ease, transform .32s cubic-bezier(.2,.8,.2,1);
   }
   .topo.visivel { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
-  .topo svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .topo svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     :root { --nav-bg: rgba(255,255,255,.96); }
     @media (prefers-color-scheme: dark) { :root { --nav-bg: rgba(58,62,70,.96); } }
