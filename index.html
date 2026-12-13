@@ -84,7 +84,7 @@
 
   .aviso { color: var(--suave); font-size: .9rem; margin: 0 0 16px; }
   .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .chip {
+  .chip, .topico-btn {
     font: inherit; font-size: .9rem; cursor: pointer; padding: 6px 14px; border-radius: 99px;
     border: 1px solid var(--linha); background: var(--cartao); color: var(--texto);
   }
@@ -282,6 +282,21 @@
   footer a:hover, footer a:focus-visible { text-decoration: underline; }
   .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 100px); z-index: 60; max-width: min(340px, calc(100vw - 32px)); padding: 12px 16px; border-radius: 16px; background: var(--nav-bg); border: 1px solid var(--nav-borda); -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6); color: var(--nav-texto); font-size: .9rem; box-shadow: 0 8px 32px rgba(0,0,0,.28); opacity: 0; transform: translate(-50%, 12px); pointer-events: none; transition: opacity .25s ease, transform .35s cubic-bezier(.22,1.25,.36,1); }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ====== v0.7.5 (home): logo maior e caixa de tópicos ====== */
+  .logo { font-size: 1.9rem; }
+  .logo span { padding: 0 9px; border-radius: 6px; }
+  .topico-btn { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-family: inherit; }
+  .topico-btn:focus-visible { outline: 3px solid var(--destaque-texto); outline-offset: 2px; }
+  .topico-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .topico-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .topico-btn.ativo { background: var(--destaque); border-color: var(--destaque); color: #fff; }
+  .topico-painel { transform: translateY(-14px) scale(.92); overflow-y: auto; overscroll-behavior: contain; }
+  .topico-painel.sobe { transform: translateY(14px) scale(.92); }
+  .topico-painel.aberta, .topico-painel.sobe.aberta { transform: none; }
+  .topico-painel a { padding: 12px 14px; }
+  .topico-painel a[aria-current="true"] { background: var(--nav-ativo); }
+  .topico-painel a[aria-current="true"]::after { content: "✓"; margin-left: auto; }
 </style>
 <script>try{var t=localStorage.getItem("ideiaslab-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Syne:wght@800&display=swap" rel="stylesheet">
@@ -340,7 +355,8 @@
       <h2>Dicas</h2>
       <p class="aviso">Os nomes dos menus mudam conforme o modelo e a versão do sistema. Se não achar, use a busca em Configurações.</p>
       <div class="filtros" role="group" aria-label="Filtrar por marca"><button class="chip" data-grupo="marca" data-valor="geral" aria-pressed="true">Geral</button><button class="chip" data-grupo="marca" data-valor="samsung" aria-pressed="false">Samsung</button><button class="chip" data-grupo="marca" data-valor="motorola" aria-pressed="false">Motorola</button><button class="chip" data-grupo="marca" data-valor="xiaomi" aria-pressed="false">Xiaomi</button><button class="chip" data-grupo="marca" data-valor="realme" aria-pressed="false">Realme</button></div>
-      <div class="filtros" role="group" aria-label="Filtrar por tema"><button class="chip" data-grupo="tema" data-valor="todos" aria-pressed="true">Todos</button><button class="chip" data-grupo="tema" data-valor="bateria" aria-pressed="false">Bateria</button><button class="chip" data-grupo="tema" data-valor="desempenho" aria-pressed="false">Desempenho</button><button class="chip" data-grupo="tema" data-valor="customização" aria-pressed="false">Customização</button><button class="chip" data-grupo="tema" data-valor="software" aria-pressed="false">Software</button></div>
+      <div class="filtros" id="tema-chips" style="display:none" role="group" aria-label="Filtrar por tema"><button class="chip" data-grupo="tema" data-valor="todos" aria-pressed="true">Todos</button><button class="chip" data-grupo="tema" data-valor="bateria" aria-pressed="false">Bateria</button><button class="chip" data-grupo="tema" data-valor="desempenho" aria-pressed="false">Desempenho</button><button class="chip" data-grupo="tema" data-valor="customização" aria-pressed="false">Customização</button><button class="chip" data-grupo="tema" data-valor="software" aria-pressed="false">Software</button><button class="chip" data-grupo="tema" data-valor="segurança" aria-pressed="false">Segurança</button><button class="chip" data-grupo="tema" data-valor="armazenamento" aria-pressed="false">Armazenamento</button><button class="chip" data-grupo="tema" data-valor="câmera" aria-pressed="false">Câmera</button></div>
+      <div class="filtros"><button type="button" class="topico-btn" id="topico-btn" aria-haspopup="true" aria-expanded="false" aria-controls="topico-painel"><span id="topico-rotulo">Tópico: Todos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
       <article class="cartao" data-marca="geral" data-tema="software">
         <span class="data">Geral, software</span>
         <h3>Ative a verificação em duas etapas</h3>
@@ -445,6 +461,66 @@
         <span class="data">Realme, software</span>
         <h3>Barra lateral inteligente</h3>
         <p>Atalho na borda da tela para abrir apps em janela flutuante e ferramentas rápidas. Procure pelo nome nas configurações.</p>
+      </article>
+            <article class="cartao" data-marca="geral" data-tema="segurança">
+        <span class="data">Geral, segurança</span>
+        <h3>Use um bloqueio de tela forte</h3>
+        <p>PIN de 6 dígitos ou mais, senha ou biometria protegem muito mais que um padrão simples de desenhar.</p>
+      </article>
+      <article class="cartao" data-marca="geral" data-tema="segurança">
+        <span class="data">Geral, segurança</span>
+        <h3>Instale apps só de fontes confiáveis</h3>
+        <p>Prefira a loja oficial. Arquivos APK de sites desconhecidos podem trazer vírus e roubar seus dados.</p>
+      </article>
+      <article class="cartao" data-marca="geral" data-tema="segurança">
+        <span class="data">Geral, segurança</span>
+        <h3>Cuidado com Wi-Fi público</h3>
+        <p>Evite entrar no banco ou digitar senhas em redes abertas. Nesses lugares, prefira os dados móveis.</p>
+      </article>
+      <article class="cartao" data-marca="samsung" data-tema="segurança">
+        <span class="data">Samsung, segurança</span>
+        <h3>Guarde o que é privado na Pasta Segura</h3>
+        <p>Fotos, arquivos e apps ficam protegidos por senha ou biometria. Procure por Pasta Segura em Configurações.</p>
+      </article>
+      <article class="cartao" data-marca="geral" data-tema="armazenamento">
+        <span class="data">Geral, armazenamento</span>
+        <h3>Limpe a pasta Downloads</h3>
+        <p>Ela acumula arquivos esquecidos. Abra o gerenciador de arquivos e apague o que você não precisa mais.</p>
+      </article>
+      <article class="cartao" data-marca="geral" data-tema="armazenamento">
+        <span class="data">Geral, armazenamento</span>
+        <h3>Envie fotos e vídeos para a nuvem</h3>
+        <p>Depois de conferir que o backup terminou, apague do celular e recupere gigas de espaço.</p>
+      </article>
+      <article class="cartao" data-marca="geral" data-tema="armazenamento">
+        <span class="data">Geral, armazenamento</span>
+        <h3>Veja o que mais ocupa espaço</h3>
+        <p>Em Configurações > Armazenamento, confira a lista por categoria e comece pelos itens maiores.</p>
+      </article>
+      <article class="cartao" data-marca="samsung" data-tema="armazenamento">
+        <span class="data">Samsung, armazenamento</span>
+        <h3>Use o Cuidado do dispositivo</h3>
+        <p>Em Configurações, procure por Cuidado do dispositivo e toque em Armazenamento para ver o que pode ser limpo.</p>
+      </article>
+      <article class="cartao" data-marca="geral" data-tema="câmera">
+        <span class="data">Geral, câmera</span>
+        <h3>Limpe a lente da câmera</h3>
+        <p>Os dedos deixam gordura que embaça as fotos. Passe um pano macio e seco antes de fotografar.</p>
+      </article>
+      <article class="cartao" data-marca="geral" data-tema="câmera">
+        <span class="data">Geral, câmera</span>
+        <h3>Ative a grade e o HDR</h3>
+        <p>A grade ajuda a enquadrar reto, e o HDR equilibra cenas com muita luz e muita sombra.</p>
+      </article>
+      <article class="cartao" data-marca="geral" data-tema="câmera">
+        <span class="data">Geral, câmera</span>
+        <h3>Toque para focar e ajuste a luz</h3>
+        <p>Toque no assunto da foto e arraste o brilho para clarear ou escurecer antes de tirar.</p>
+      </article>
+      <article class="cartao" data-marca="samsung" data-tema="câmera">
+        <span class="data">Samsung, câmera</span>
+        <h3>Experimente o modo Pro</h3>
+        <p>No app Câmera, toque em Mais e escolha Pro para ajustar foco, ISO e velocidade do obturador.</p>
       </article>
       <p id="vazio" class="aviso" hidden>Ainda não tem dica nessa combinação.</p>
     </section>
@@ -708,6 +784,54 @@
   if (!t || !p) return;
   var dia = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5), d = D[dia % D.length];
   t.textContent = d[0]; p.textContent = d[1];
+})();
+</script>
+<div class="menu-veu" id="menu-veu-topico" aria-hidden="true"></div>
+<div class="menu-baixo topico-painel" id="topico-painel" role="group" aria-label="Escolher tópico"></div>
+<script>
+(function () {
+  var btn = document.getElementById('topico-btn'), painel = document.getElementById('topico-painel'), veu = document.getElementById('menu-veu-topico');
+  var rotulo = document.getElementById('topico-rotulo'), chips = document.querySelectorAll('#tema-chips .chip'), itens = [];
+  if (!btn || !painel || !chips.length) return;
+  chips.forEach(function (chip, i) {
+    var a = document.createElement('a'), b = document.createElement('b');
+    a.href = '#'; a.setAttribute('role', 'button'); a.style.setProperty('--i', i);
+    b.textContent = chip.textContent; a.appendChild(b);
+    a.addEventListener('click', function (e) { e.preventDefault(); chip.click(); sincronizar(); fechar(); });
+    painel.appendChild(a); itens.push(a);
+  });
+  function sincronizar() {
+    chips.forEach(function (chip, i) {
+      var on = chip.getAttribute('aria-pressed') === 'true';
+      itens[i].setAttribute('aria-current', on ? 'true' : 'false');
+      if (on) { rotulo.textContent = 'Tópico: ' + chip.textContent; btn.classList.toggle('ativo', chip.dataset.valor !== 'todos'); }
+    });
+  }
+  function abrir() {
+    var r = btn.getBoundingClientRect(), h = window.innerHeight, w = Math.min(264, window.innerWidth - 24);
+    var abaixo = h - r.bottom - 112, acima = r.top - 84, sobe = abaixo < 220 && acima > abaixo;
+    painel.style.width = w + 'px';
+    painel.style.left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12)) + 'px';
+    painel.style.right = 'auto';
+    painel.style.maxHeight = Math.max(160, sobe ? acima : abaixo) + 'px';
+    painel.classList.toggle('sobe', sobe);
+    painel.style.top = sobe ? 'auto' : (r.bottom + 8) + 'px';
+    painel.style.bottom = sobe ? (h - r.top + 8) + 'px' : 'auto';
+    painel.style.transformOrigin = sobe ? 'bottom left' : 'top left';
+    painel.scrollTop = 0;
+    painel.classList.add('aberta'); veu.classList.add('aberta');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+  function fechar() {
+    painel.classList.remove('aberta'); veu.classList.remove('aberta');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  btn.addEventListener('click', function () { if (painel.classList.contains('aberta')) fechar(); else abrir(); });
+  document.addEventListener('click', function (e) { if (!painel.contains(e.target) && !btn.contains(e.target)) fechar(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && painel.classList.contains('aberta')) { fechar(); btn.focus(); } });
+  window.addEventListener('scroll', fechar, { passive: true });
+  window.addEventListener('resize', fechar);
+  sincronizar();
 })();
 </script>
 </body>
