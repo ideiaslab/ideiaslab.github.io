@@ -270,6 +270,21 @@
   .guia li { counter-increment: passo; display: flex; align-items: flex-start; gap: 14px; margin: 0; padding: 12px 0 14px; border-top: 3px solid var(--marca); }
   .guia li::before { content: counter(passo); flex: 0 0 2rem; font-family: var(--fonte-titulo); font-size: 2.6rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.6px var(--contorno-num); }
 
+  /* ====== v0.7.4: compartilhar, instalar, rodapé e aviso ====== */
+  .cartao { position: relative; }
+  .com-share > h3, .com-share > .data { padding-right: 44px; }
+  .compartilhar { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--suave); cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+  .compartilhar:hover, .compartilhar:focus-visible { background: var(--linha); color: var(--texto); }
+  .compartilhar:active { transform: scale(.9); }
+  .compartilhar:focus-visible { outline: 3px solid var(--destaque-texto); outline-offset: 1px; }
+  .compartilhar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .compartilhar-fim { position: static; width: auto; height: auto; margin-top: 12px; padding: 9px 14px; gap: 8px; border-radius: 999px; border: 1px solid var(--linha); display: inline-flex; align-items: center; font: inherit; font-size: .85rem; }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; }
+  footer a { color: var(--destaque-texto); text-decoration: none; }
+  footer a:hover, footer a:focus-visible { text-decoration: underline; }
+  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 100px); z-index: 60; max-width: min(340px, calc(100vw - 32px)); padding: 12px 16px; border-radius: 16px; background: var(--nav-bg); border: 1px solid var(--nav-borda); -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6); color: var(--nav-texto); font-size: .9rem; box-shadow: 0 8px 32px rgba(0,0,0,.28); opacity: 0; transform: translate(-50%, 12px); pointer-events: none; transition: opacity .25s ease, transform .35s cubic-bezier(.22,1.25,.36,1); }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
   /* ====== FORMULÁRIO DE FEEDBACK ====== */
   .form { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 18px 20px; }
   .form label { display: block; font-size: .9rem; color: var(--suave); margin: 0 0 6px; }
@@ -281,6 +296,9 @@
 </style>
 <script>try{var t=localStorage.getItem("ideiaslab-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Syne:wght@800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 </head>
 <body>
 <div class="menu-veu" id="menu-veu-topo" aria-hidden="true"></div>
@@ -299,7 +317,7 @@
   <div class="menu-veu" id="menu-veu" aria-hidden="true"></div>
 <nav class="menu-baixo" id="menu-baixo-painel" aria-label="Mais seções">
   <a href="glossario.html" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span><b>Glossário</b><small>Termos explicados</small></span></a>
-  <a href="novidades.html" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></svg></span><span><b>Novidades de Versão</b><small>O que mudou no site</small></span></a>
+  <a href="#instalar" id="instalar" role="button" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
   <a href="guias.html" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Guias</b><small>Passo a passo</small></span></a>
 </nav>
 <div class="flutuante" role="navigation" aria-label="Menu principal">
@@ -374,7 +392,8 @@
   </script>
 
   <footer>
-    © IdeiasLab
+    <span>© 2026 Lincoln Bryan. Todos os direitos reservados.</span>
+    <a href="https://wa.me/5588992764464" target="_blank" rel="noopener noreferrer">WhatsApp</a>
   </footer>
 
 </div>
@@ -515,6 +534,53 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && painel.classList.contains('aberta')) { fechar(); btn.focus(); } });
   window.addEventListener('scroll', fechar, { passive: true });
   window.addEventListener('resize', fechar);
+})();
+</script>
+<script src="feedback-config.js"></script>
+<script>
+(function () {
+  var C = window.IDEIASLAB || {};
+  if (C.GOATCOUNTER) {
+    var g = document.createElement('script');
+    g.async = true; g.src = 'https://gc.zgo.at/count.js';
+    g.setAttribute('data-goatcounter', 'https://' + C.GOATCOUNTER + '.goatcounter.com/count');
+    document.head.appendChild(g);
+  }
+  var toast = document.createElement('div'), tt;
+  toast.className = 'toast'; toast.setAttribute('role', 'status'); document.body.appendChild(toast);
+  function aviso(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 4500); }
+  var ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+  function enviar(card) {
+    var h = card.querySelector('h3'), p = card.querySelector('p');
+    var titulo = h ? h.textContent.trim() : document.title, texto = p ? p.textContent.trim() : '';
+    var sec = card.closest('section[id]'), url = location.href.split('#')[0] + (sec ? '#' + sec.id : '');
+    var dados = { title: titulo, text: (titulo + (texto ? ': ' + texto : '')).slice(0, 220), url: url };
+    if (navigator.share) { navigator.share(dados).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(dados.text + ' ' + url).then(function () { aviso('Link copiado para compartilhar.'); }, function () { aviso('Não consegui copiar o link.'); });
+    } else { aviso('Seu navegador não permite compartilhar por aqui.'); }
+  }
+  document.querySelectorAll('#dicas .cartao, #curiosidades .cartao, #dica-do-dia .cartao, .guia').forEach(function (card) {
+    var b = document.createElement('button'), guia = card.classList.contains('guia'), h = card.querySelector('h3');
+    b.type = 'button'; b.className = 'compartilhar' + (guia ? ' compartilhar-fim' : '');
+    b.setAttribute('aria-label', 'Compartilhar: ' + (h ? h.textContent.trim() : 'esta página'));
+    b.innerHTML = ICO + (guia ? '<span>Compartilhar este guia</span>' : '');
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); enviar(card); });
+    if (!guia) card.classList.add('com-share');
+    card.appendChild(b);
+  });
+  var inst = document.getElementById('instalar'), evento = null;
+  if (inst && ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone)) inst.style.display = 'none';
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); evento = e; });
+  window.addEventListener('appinstalled', function () { evento = null; if (inst) inst.style.display = 'none'; aviso('App instalado!'); });
+  if (inst) inst.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (evento) { var ev = evento; evento = null; ev.prompt(); return; }
+    aviso(/iphone|ipad|ipod/i.test(navigator.userAgent)
+      ? 'No iPhone: toque em Compartilhar e depois em “Adicionar à Tela de Início”.'
+      : 'Abra o menu do navegador (⋮) e escolha “Instalar app” ou “Adicionar à tela inicial”.');
+  });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
 </script>
 </body>

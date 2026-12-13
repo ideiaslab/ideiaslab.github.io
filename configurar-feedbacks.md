@@ -40,3 +40,11 @@ Abra o arquivo `feedback-config.js`, cole a URL e a chave entre as aspas e suba 
 Cada feedback novo chega escondido. Para publicar, abra **Table Editor > feedbacks** e marque `aprovado` na linha. Para apagar um, é só excluir a linha.
 
 Se preferir que tudo apareça sem aprovação, troque `default false` por `default true` na criação da tabela e `aprovado = false` por `true` na política de envio. Eu não recomendo, porque qualquer pessoa poderia publicar qualquer texto no seu site.
+
+---
+
+# Contador de visitas (GoatCounter)
+
+1. Crie uma conta grátis em goatcounter.com e escolha um **código** (exemplo: ideiaslab). O seu painel fica em ideiaslab.goatcounter.com.
+2. Abra o `feedback-config.js`, escreva só o código entre as aspas em `GOATCOUNTER` e suba o arquivo no GitHub.
+3. Entre no painel para ver as visitas. O GoatCounter não usa cookies e só você vê os números.
