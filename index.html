@@ -270,7 +270,7 @@
 
   /* ====== v0.7.4: compartilhar, instalar, rodapé e aviso ====== */
   .cartao { position: relative; }
-  .com-share > h3, .com-share > .data { padding-right: 44px; }
+  .com-share::before { content: ""; float: right; width: 40px; height: 38px; }
   .compartilhar { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--suave); cursor: pointer; transition: background .2s, color .2s, transform .2s; }
   .compartilhar:hover, .compartilhar:focus-visible { background: var(--linha); color: var(--texto); }
   .compartilhar:active { transform: scale(.9); }
