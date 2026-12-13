@@ -256,8 +256,19 @@
 
   /* ====== v0.6.5: paleta escura (grafite + azul fechado) ====== */
   :root { --destaque-texto: var(--destaque); --marca-texto: #16202e; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --destaque-texto: #b3d2ff; --marca: #451e00; --marca-texto: #ffffff; } }
-  :root[data-theme="dark"] { --destaque-texto: #b3d2ff; --marca: #451e00; --marca-texto: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --destaque-texto: #b3d2ff; } }
+  :root[data-theme="dark"] { --destaque-texto: #b3d2ff; }
+
+  /* ====== v0.7: fontes dos títulos e números dos guias ====== */
+  :root { --fonte-titulo: "Anton", Impact, "Arial Narrow", sans-serif; --fonte-sub: "Syne", "Space Grotesk", system-ui, sans-serif; --contorno-num: var(--destaque); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --contorno-num: var(--marca); } }
+  :root[data-theme="dark"] { --contorno-num: var(--marca); }
+  :root h1 { font-family: var(--fonte-titulo); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; font-size: clamp(2.5rem, 11vw, 3.75rem); line-height: 1.02; }
+  :root h2 { font-family: var(--fonte-titulo); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; font-size: clamp(1.8rem, 7vw, 2.3rem); line-height: 1.1; }
+  :root h3 { font-family: var(--fonte-sub); font-weight: 800; letter-spacing: -.01em; }
+  .guia ol { list-style: none; padding-left: 0; counter-reset: passo; }
+  .guia li { counter-increment: passo; display: flex; align-items: flex-start; gap: 14px; margin: 0; padding: 12px 0 14px; border-top: 3px solid var(--marca); }
+  .guia li::before { content: counter(passo); flex: 0 0 2rem; font-family: var(--fonte-titulo); font-size: 2.6rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.6px var(--contorno-num); }
 
   /* ====== FORMULÁRIO DE FEEDBACK ====== */
   .form { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 18px 20px; }
@@ -269,6 +280,7 @@
   .form .aviso { margin: 12px 0 0; }
 </style>
 <script>try{var t=localStorage.getItem("ideiaslab-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Syne:wght@800&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="menu-veu" id="menu-veu-topo" aria-hidden="true"></div>
@@ -280,7 +292,7 @@
   <a href="feedback.html" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Dar feedback</span></a>
   <a href="feedbacks.html" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Ver feedbacks</span></a>
   <a href="https://www.instagram.com/1_bryan_14/" target="_blank" rel="noopener noreferrer" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram do autor</span></a>
-  <a class="versao" href="novidades.html" style="--i:3">V_0.6.3-Alpha</a>
+  <a class="versao" href="novidades.html" style="--i:3">V_0.7.3-Alpha</a>
 </nav>
 <div class="pagina">
 
@@ -315,23 +327,45 @@
         <input id="nome" type="text" maxlength="40" autocomplete="nickname">
         <label for="msg">Sua mensagem</label>
         <textarea id="msg" maxlength="500" required></textarea>
-        <button class="botao" type="submit">Enviar feedback</button>
+        <button class="botao" type="submit" id="enviar">Enviar feedback</button>
         <p class="aviso" id="status" role="status"></p>
       </form>
-      <p class="aviso" style="margin-top:16px">Por enquanto, os feedbacks ficam salvos só neste aparelho.</p>
+      <p class="aviso" id="nota" style="margin-top:16px">Por enquanto, os feedbacks ficam salvos só neste aparelho.</p>
     </section>
     <a class="voltar" href="index.html">← Voltar ao início</a>
   </main>
+  <script src="feedback-config.js"></script>
   <script>
   (function () {
-    var form = document.getElementById('form'), msg = document.getElementById('msg'), nome = document.getElementById('nome'), st = document.getElementById('status');
+    var C = window.IDEIASLAB || {}, remoto = !!(C.SUPABASE_URL && C.SUPABASE_KEY);
+    var form = document.getElementById('form'), msg = document.getElementById('msg'), nome = document.getElementById('nome');
+    var st = document.getElementById('status'), botao = document.getElementById('enviar'), nota = document.getElementById('nota');
+    if (remoto) nota.textContent = 'Seu feedback passa por aprovação antes de aparecer na página de feedbacks.';
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var texto = msg.value.trim();
+      var texto = msg.value.trim(), quem = nome.value.trim();
       if (!texto) { st.textContent = 'Escreva uma mensagem antes de enviar.'; msg.focus(); return; }
+      if (remoto) {
+        var ultimo = 0;
+        try { ultimo = Number(localStorage.getItem('ideiaslab-ultimo-envio')) || 0; } catch (err) {}
+        if (Date.now() - ultimo < 30000) { st.textContent = 'Espere alguns segundos antes de enviar outro.'; return; }
+        var h = { apikey: C.SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' };
+        if (C.SUPABASE_KEY.indexOf('eyJ') === 0) h.Authorization = 'Bearer ' + C.SUPABASE_KEY;
+        botao.disabled = true; st.textContent = 'Enviando…';
+        fetch(C.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/feedbacks', { method: 'POST', headers: h, body: JSON.stringify({ nome: quem || null, mensagem: texto }) })
+          .then(function (r) {
+            if (!r.ok) throw new Error(r.status);
+            try { localStorage.setItem('ideiaslab-ultimo-envio', String(Date.now())); } catch (err) {}
+            form.reset();
+            st.textContent = 'Obrigado! Seu feedback foi enviado e aparece na página de feedbacks depois de aprovado.';
+          })
+          .catch(function () { st.textContent = 'Não consegui enviar agora. Tente de novo daqui a pouco.'; })
+          .then(function () { botao.disabled = false; });
+        return;
+      }
       var lista = [];
       try { lista = JSON.parse(localStorage.getItem('ideiaslab-feedbacks') || '[]'); if (!Array.isArray(lista)) lista = []; } catch (err) { lista = []; }
-      lista.unshift({ nome: nome.value.trim() || 'Anônimo', msg: texto, data: new Date().toISOString() });
+      lista.unshift({ nome: quem || 'Anônimo', msg: texto, data: new Date().toISOString() });
       try { localStorage.setItem('ideiaslab-feedbacks', JSON.stringify(lista.slice(0, 200))); } catch (err) { st.textContent = 'Não consegui salvar neste aparelho.'; return; }
       form.reset();
       st.textContent = 'Obrigado! Seu feedback foi salvo.';
