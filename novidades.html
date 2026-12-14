@@ -288,6 +288,27 @@
   /* ====== sem o quadrado azul do navegador ao tocar ====== */
   :root, a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transparent; }
 
+  /* ====== v0.8: quiz, meu celular, busca e painel que rola ====== */
+  #menu-baixo-painel { max-height: calc(100dvh - 190px); overflow-y: auto; overscroll-behavior: contain; }
+  button.botao { border: 0; font: inherit; font-weight: 500; cursor: pointer; }
+  .botao-sec { font: inherit; font-weight: 500; color: var(--texto); background: transparent; border: 1px solid var(--linha); border-radius: 8px; padding: 10px 16px; cursor: pointer; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+  .quiz-progresso { color: var(--suave); font-size: .9rem; margin: 0 0 8px; }
+  .opcao { display: block; width: 100%; text-align: left; font: inherit; color: var(--texto); background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 12px 14px; margin: 0 0 10px; cursor: pointer; transition: border-color .2s, background .2s, transform .15s; }
+  .opcao:active { transform: scale(.985); }
+  .opcao:focus-visible, .botao-sec:focus-visible, .sug:focus-visible { outline: 3px solid var(--destaque-texto); outline-offset: 2px; }
+  .opcao.certa { border-color: #2fbf71; background: rgba(47,191,113,.16); }
+  .opcao.errada { border-color: #ff6b6b; background: rgba(255,107,107,.16); }
+  .opcao[disabled] { cursor: default; color: var(--texto); }
+  .explica { color: var(--suave); margin: 4px 0 14px; }
+  .placar { font-family: var(--fonte-titulo); font-size: 4rem; line-height: 1; margin: 0 0 8px; }
+  .linha-info { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+  .linha-info:last-child { border-bottom: 0; }
+  .linha-info span:first-child { color: var(--suave); }
+  .linha-info span:last-child { text-align: right; overflow-wrap: anywhere; }
+  .sug { font: inherit; color: var(--texto); background: var(--cartao); border: 1px solid var(--linha); border-radius: 999px; padding: 8px 14px; margin: 0 8px 8px 0; cursor: pointer; }
+  .resultado { display: block; color: inherit; text-decoration: none; }
+
   /* ====== FORMULÁRIO DE FEEDBACK ====== */
   .form { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 18px 20px; }
   .form label { display: block; font-size: .9rem; color: var(--suave); margin: 0 0 6px; }
@@ -320,8 +341,12 @@
   <div class="menu-veu" id="menu-veu" aria-hidden="true"></div>
 <nav class="menu-baixo" id="menu-baixo-painel" aria-label="Mais seções">
   <a href="glossario.html" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span><b>Glossário</b><small>Termos explicados</small></span></a>
-  <a href="#instalar" id="instalar" role="button" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
-  <a href="guias.html" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Guias</b><small>Passo a passo</small></span></a>
+  <a href="guias.html" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Guias</b><small>Passo a passo</small></span></a>
+  <a href="quiz.html" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span><b>Quiz</b><small>Teste seus conhecimentos</small></span></a>
+  <a href="celular.html" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><span><b>Meu celular</b><small>Dados e testes do aparelho</small></span></a>
+  <a href="buscar.html" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><span><b>Buscar</b><small>Dicas, termos e guias</small></span></a>
+  <a href="#compartilhar" id="compartilhar-site" role="button" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span><b>Compartilhar o site</b><small>Envie para alguém</small></span></a>
+  <a href="#instalar" id="instalar" role="button" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
 </nav>
 <div class="flutuante" role="navigation" aria-label="Menu principal">
     <a class="item" href="index.html#dicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Dicas</span></a>
@@ -547,6 +572,14 @@
     aviso(/iphone|ipad|ipod/i.test(navigator.userAgent)
       ? 'No iPhone: toque em Compartilhar e depois em “Adicionar à Tela de Início”.'
       : 'Abra o menu do navegador (⋮) e escolha “Instalar app” ou “Adicionar à tela inicial”.');
+  });
+  var cs = document.getElementById('compartilhar-site');
+  if (cs) cs.addEventListener('click', function (e) {
+    e.preventDefault();
+    var d = { title: 'IdeiasLab', text: 'Dicas e projetos de tecnologia, testados na prática.', url: location.origin + '/' };
+    if (navigator.share) { navigator.share(d).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(d.url).then(function () { aviso('Link do site copiado.'); }, function () { aviso('Não consegui copiar o link.'); });
+    else aviso('Seu navegador não permite compartilhar por aqui.');
   });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
