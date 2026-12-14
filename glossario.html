@@ -309,6 +309,30 @@
   .sug { font: inherit; color: var(--texto); background: var(--cartao); border: 1px solid var(--linha); border-radius: 999px; padding: 8px 14px; margin: 0 8px 8px 0; cursor: pointer; }
   .resultado { display: block; color: inherit; text-decoration: none; }
 
+  /* ====== v0.8: logo animado, trilhos, ferramentas, diagnóstico e termos ====== */
+  html.logo-canto .logo { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 19px); left: calc(env(safe-area-inset-left, 0px) + 14px); z-index: 50; font-size: 1.05rem; padding: 7px 14px; border-radius: 999px; background: var(--nav-bg); border: 1px solid var(--nav-borda); -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6); box-shadow: 0 8px 32px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.28); }
+  html.logo-canto .logo span { padding: 0 6px; border-radius: 4px; }
+  .trilho { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 4px 20px 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .trilho::-webkit-scrollbar { display: none; }
+  .marco { flex: 0 0 78%; max-width: 320px; scroll-snap-align: center; background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 18px 20px; color: inherit; text-decoration: none; display: block; }
+  .marco p { color: var(--suave); margin: 0; }
+  .ano { display: block; font-family: var(--fonte-titulo); font-size: 3.2rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.6px var(--contorno-num); }
+  .marco .ico { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; margin: 12px 0; color: var(--destaque-texto); background: color-mix(in srgb, var(--destaque) 20%, var(--cartao)); }
+  .marco .ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ferr { flex-basis: 70%; }
+  .form select { width: 100%; font: inherit; color: var(--texto); background: var(--fundo); border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px; margin-bottom: 16px; }
+  .form input[type=range] { padding: 0; }
+  .form input[type=checkbox] { width: auto; margin: 0; }
+  .ck { display: flex !important; align-items: center; gap: 10px; color: var(--texto) !important; margin: 0 0 10px !important; }
+  .form input[readonly] { font-family: ui-monospace, monospace; font-size: 1.05rem; }
+  .res-calc { background: var(--fundo); border: 1px solid var(--linha); border-radius: 8px; padding: 12px 14px; }
+  .termo { font: inherit; color: var(--destaque-texto); background: none; border: 0; border-bottom: 1px dashed currentColor; padding: 0; cursor: pointer; }
+  .termo-pop { position: fixed; z-index: 60; padding: 14px 16px; border-radius: 18px; background: var(--nav-bg); border: 1px solid var(--nav-borda); -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6); color: var(--nav-texto); box-shadow: 0 8px 32px rgba(0,0,0,.28); opacity: 0; visibility: hidden; transform: translateY(6px) scale(.96); transition: opacity .2s, transform .35s cubic-bezier(.22,1.25,.36,1), visibility 0s .35s; }
+  .termo-pop.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .termo-pop p { margin: 6px 0 8px; font-size: .92rem; }
+  .termo-pop a { color: var(--destaque-texto); font-size: .9rem; }
+  @media (prefers-reduced-motion: reduce) { .termo-pop { transition: opacity .01s; transform: none; } }
+
   /* ====== FORMULÁRIO DE FEEDBACK ====== */
   .form { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 18px 20px; }
   .form label { display: block; font-size: .9rem; color: var(--suave); margin: 0 0 6px; }
@@ -323,6 +347,16 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IdeiasLab">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Glossário | IdeiasLab">
+<meta property="og:description" content="Termos de Android explicados de forma simples.">
+<meta property="og:url" content="https://ideiaslab.github.io/glossario.html">
+<meta property="og:image" content="https://ideiaslab.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <div class="menu-veu" id="menu-veu-topo" aria-hidden="true"></div>
@@ -343,10 +377,11 @@
   <a href="glossario.html" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span><b>Glossário</b><small>Termos explicados</small></span></a>
   <a href="guias.html" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Guias</b><small>Passo a passo</small></span></a>
   <a href="quiz.html" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span><b>Quiz</b><small>Teste seus conhecimentos</small></span></a>
-  <a href="celular.html" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><span><b>Meu celular</b><small>Dados e testes do aparelho</small></span></a>
-  <a href="buscar.html" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><span><b>Buscar</b><small>Dicas, termos e guias</small></span></a>
-  <a href="#compartilhar" id="compartilhar-site" role="button" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span><b>Compartilhar o site</b><small>Envie para alguém</small></span></a>
-  <a href="#instalar" id="instalar" role="button" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
+  <a href="ferramentas.html" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span><span><b>Ferramentas</b><small>Diagnóstico, bateria e senhas</small></span></a>
+  <a href="linha-do-tempo.html" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><b>Linha do tempo</b><small>A história dos celulares</small></span></a>
+  <a href="buscar.html" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><span><b>Buscar</b><small>Dicas, termos e guias</small></span></a>
+  <a href="#compartilhar" id="compartilhar-site" role="button" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span><b>Compartilhar o site</b><small>Envie para alguém</small></span></a>
+  <a href="#instalar" id="instalar" role="button" style="--i:7"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
 </nav>
 <div class="flutuante" role="navigation" aria-label="Menu principal">
     <a class="item" href="index.html#dicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Dicas</span></a>
@@ -598,6 +633,29 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(d.url).then(function () { aviso('Link do site copiado.'); }, function () { aviso('Não consegui copiar o link.'); });
     else aviso('Seu navegador não permite compartilhar por aqui.');
   });
+  window.ideiasAviso = aviso;
+  window.addEventListener('offline', function () { aviso('Você está offline. Mostrando a versão salva do site.'); });
+  window.addEventListener('online', function () { aviso('Conexão de volta.'); });
+  (function () {
+    var logo = document.querySelector('header .logo'), cab = document.querySelector('header'), raiz = document.documentElement, canto = false;
+    if (!logo || !cab) return;
+    var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function mover(vai) {
+      if (vai && !cab.style.minHeight) { cab.style.boxSizing = 'border-box'; cab.style.minHeight = cab.offsetHeight + 'px'; }
+      var a = logo.getBoundingClientRect();
+      raiz.classList.toggle('logo-canto', vai); canto = vai;
+      if (!vai) cab.style.minHeight = '';
+      if (reduz || !logo.animate) return;
+      var b = logo.getBoundingClientRect(), s = a.width / b.width;
+      logo.animate([
+        { transformOrigin: 'top left', transform: 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(' + s + ')' },
+        { transformOrigin: 'top left', transform: 'none' }
+      ], { duration: 480, easing: 'cubic-bezier(.22,1.25,.36,1)' });
+    }
+    function checar() { var y = window.scrollY; if (!canto && y > 80) mover(true); else if (canto && y < 20) mover(false); }
+    window.addEventListener('scroll', checar, { passive: true });
+    checar();
+  })();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
 </script>

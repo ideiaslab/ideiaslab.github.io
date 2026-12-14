@@ -307,6 +307,30 @@
   .sug { font: inherit; color: var(--texto); background: var(--cartao); border: 1px solid var(--linha); border-radius: 999px; padding: 8px 14px; margin: 0 8px 8px 0; cursor: pointer; }
   .resultado { display: block; color: inherit; text-decoration: none; }
 
+  /* ====== v0.8: logo animado, trilhos, ferramentas, diagnóstico e termos ====== */
+  html.logo-canto .logo { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 19px); left: calc(env(safe-area-inset-left, 0px) + 14px); z-index: 50; font-size: 1.05rem; padding: 7px 14px; border-radius: 999px; background: var(--nav-bg); border: 1px solid var(--nav-borda); -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6); box-shadow: 0 8px 32px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.28); }
+  html.logo-canto .logo span { padding: 0 6px; border-radius: 4px; }
+  .trilho { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 4px 20px 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .trilho::-webkit-scrollbar { display: none; }
+  .marco { flex: 0 0 78%; max-width: 320px; scroll-snap-align: center; background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 18px 20px; color: inherit; text-decoration: none; display: block; }
+  .marco p { color: var(--suave); margin: 0; }
+  .ano { display: block; font-family: var(--fonte-titulo); font-size: 3.2rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.6px var(--contorno-num); }
+  .marco .ico { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; margin: 12px 0; color: var(--destaque-texto); background: color-mix(in srgb, var(--destaque) 20%, var(--cartao)); }
+  .marco .ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ferr { flex-basis: 70%; }
+  .form select { width: 100%; font: inherit; color: var(--texto); background: var(--fundo); border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px; margin-bottom: 16px; }
+  .form input[type=range] { padding: 0; }
+  .form input[type=checkbox] { width: auto; margin: 0; }
+  .ck { display: flex !important; align-items: center; gap: 10px; color: var(--texto) !important; margin: 0 0 10px !important; }
+  .form input[readonly] { font-family: ui-monospace, monospace; font-size: 1.05rem; }
+  .res-calc { background: var(--fundo); border: 1px solid var(--linha); border-radius: 8px; padding: 12px 14px; }
+  .termo { font: inherit; color: var(--destaque-texto); background: none; border: 0; border-bottom: 1px dashed currentColor; padding: 0; cursor: pointer; }
+  .termo-pop { position: fixed; z-index: 60; padding: 14px 16px; border-radius: 18px; background: var(--nav-bg); border: 1px solid var(--nav-borda); -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6); color: var(--nav-texto); box-shadow: 0 8px 32px rgba(0,0,0,.28); opacity: 0; visibility: hidden; transform: translateY(6px) scale(.96); transition: opacity .2s, transform .35s cubic-bezier(.22,1.25,.36,1), visibility 0s .35s; }
+  .termo-pop.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .termo-pop p { margin: 6px 0 8px; font-size: .92rem; }
+  .termo-pop a { color: var(--destaque-texto); font-size: .9rem; }
+  @media (prefers-reduced-motion: reduce) { .termo-pop { transition: opacity .01s; transform: none; } }
+
   /* ====== v0.7.5 (home): logo maior e caixa de tópicos ====== */
   .logo { font-size: 1.9rem; }
   .logo span { padding: 0 9px; border-radius: 6px; }
@@ -321,12 +345,51 @@
   .topico-painel a { padding: 12px 14px; }
   .topico-painel a[aria-current="true"] { background: var(--nav-ativo); }
   .topico-painel a[aria-current="true"]::after { content: "✓"; margin-left: auto; }
+
+  /* ====== v0.8 (home) ====== */
+  .hero-arte { display: flex; justify-content: center; margin: 4px 0 6px; }
+  .hero-arte svg { width: min(320px, 86vw); height: auto; overflow: visible; }
+  .flutua { animation: flutua 5s ease-in-out infinite; }
+  .flutua.b2 { animation-delay: -1.7s; }
+  .flutua.b3 { animation-delay: -3.2s; }
+  @keyframes flutua { 50% { transform: translateY(-9px); } }
+  @media (prefers-reduced-motion: reduce) { .flutua { animation: none; } }
+  .banner-diag { display: flex; align-items: center; gap: 14px; margin: 10px 0 18px; padding: 14px 16px; border-radius: 14px; text-decoration: none; color: var(--texto); border: 1px solid var(--linha); background: linear-gradient(120deg, color-mix(in srgb, var(--destaque) 24%, var(--cartao)), var(--cartao)); }
+  .banner-diag b { display: block; }
+  .banner-diag small { color: var(--suave); }
+  .banner-diag .ico { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--destaque); color: #fff; }
+  .banner-diag svg, .tema-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .termo-dia { border-left: 4px solid var(--marca); margin-top: 12px; }
+  .termo-dia .data { font-weight: 600; }
+  .link-mini { display: inline-block; margin-top: 10px; color: var(--destaque-texto); text-decoration: none; font-size: .9rem; }
+  #temas { margin-top: 28px; }
+  #temas h2 { margin-bottom: 12px; }
+  .tema-card { flex: 0 0 136px; scroll-snap-align: start; font: inherit; color: var(--texto); text-align: left; cursor: pointer; border: 1px solid var(--linha); border-radius: 16px; padding: 14px; background: color-mix(in srgb, hsl(var(--h) 80% 55%) 14%, var(--cartao)); display: flex; flex-direction: column; gap: 6px; transition: transform .15s; }
+  .tema-card:active { transform: scale(.97); }
+  .tema-card:focus-visible { outline: 3px solid var(--destaque-texto); outline-offset: 2px; }
+  .tema-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, hsl(var(--h) 80% 55%) 28%, transparent); color: hsl(var(--h) 85% 62%); }
+  .tema-card small { color: var(--suave); }
+  .votos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--linha); font-size: .85rem; color: var(--suave); }
+  .voto { font: inherit; font-size: .85rem; color: var(--texto); background: transparent; border: 1px solid var(--linha); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .voto.on { border-color: var(--destaque-texto); color: var(--destaque-texto); }
+  .voto-img { margin-left: auto; }
+  .voto:focus-visible { outline: 3px solid var(--destaque-texto); outline-offset: 2px; }
 </style>
 <script>try{var t=localStorage.getItem("ideiaslab-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Syne:wght@800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IdeiasLab">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="IdeiasLab">
+<meta property="og:description" content="Dicas de tecnologia e projetos feitos na prática.">
+<meta property="og:url" content="https://ideiaslab.github.io/">
+<meta property="og:image" content="https://ideiaslab.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <div class="menu-veu" id="menu-veu-topo" aria-hidden="true"></div>
@@ -347,10 +410,11 @@
   <a href="glossario.html" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span><b>Glossário</b><small>Termos explicados</small></span></a>
   <a href="guias.html" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Guias</b><small>Passo a passo</small></span></a>
   <a href="quiz.html" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span><b>Quiz</b><small>Teste seus conhecimentos</small></span></a>
-  <a href="celular.html" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><span><b>Meu celular</b><small>Dados e testes do aparelho</small></span></a>
-  <a href="buscar.html" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><span><b>Buscar</b><small>Dicas, termos e guias</small></span></a>
-  <a href="#compartilhar" id="compartilhar-site" role="button" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span><b>Compartilhar o site</b><small>Envie para alguém</small></span></a>
-  <a href="#instalar" id="instalar" role="button" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
+  <a href="ferramentas.html" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span><span><b>Ferramentas</b><small>Diagnóstico, bateria e senhas</small></span></a>
+  <a href="linha-do-tempo.html" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><b>Linha do tempo</b><small>A história dos celulares</small></span></a>
+  <a href="buscar.html" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><span><b>Buscar</b><small>Dicas, termos e guias</small></span></a>
+  <a href="#compartilhar" id="compartilhar-site" role="button" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span><b>Compartilhar o site</b><small>Envie para alguém</small></span></a>
+  <a href="#instalar" id="instalar" role="button" style="--i:7"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
 </nav>
 <div class="flutuante" role="navigation" aria-label="Menu principal">
     <a class="item" href="#dicas" data-sec="dicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Dicas</span></a>
@@ -374,9 +438,23 @@
       <a class="botao" href="#dicas">Ver dicas</a>
     </div>
 
+    <div class="hero-arte" aria-hidden="true"><svg viewBox="0 0 320 250"><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--destaque-texto)"/><stop offset="1" style="stop-color:var(--marca)"/></linearGradient></defs><ellipse cx="160" cy="236" rx="78" ry="7" style="fill:var(--linha)"/><g class="flutua"><rect x="112" y="18" width="96" height="200" rx="18" style="fill:var(--cartao);stroke:url(#ga);stroke-width:3"/><rect x="121" y="36" width="78" height="164" rx="8" style="fill:var(--fundo)"/><rect x="144" y="24" width="32" height="5" rx="2.5" style="fill:var(--linha)"/><rect x="130" y="52" width="60" height="8" rx="4" style="fill:var(--marca)"/><rect x="130" y="70" width="44" height="6" rx="3" style="fill:var(--linha)"/><rect x="130" y="84" width="52" height="6" rx="3" style="fill:var(--linha)"/><rect x="130" y="108" width="60" height="38" rx="8" style="fill:var(--destaque);opacity:.85"/><rect x="130" y="154" width="60" height="38" rx="8" style="fill:var(--linha)"/></g><g class="flutua b2"><circle cx="64" cy="76" r="26" style="fill:var(--cartao);stroke:var(--linha);stroke-width:2"/><g transform="translate(52 64)" style="fill:none;stroke:var(--marca);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/></g></g><g class="flutua b3"><circle cx="260" cy="104" r="26" style="fill:var(--cartao);stroke:var(--linha);stroke-width:2"/><g transform="translate(248 92)" style="fill:none;stroke:var(--destaque-texto);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></g></g><g class="flutua b3"><circle cx="70" cy="178" r="26" style="fill:var(--cartao);stroke:var(--linha);stroke-width:2"/><g transform="translate(58 166)" style="fill:none;stroke:var(--destaque-texto);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></g></g></svg></div>
+    <a class="banner-diag" href="diagnostico.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span><b>Diagnóstico guiado</b><small>Seu celular está com algum problema? Responda 2 perguntas.</small></span></a>
+
+    
+
     <!-- ====== DICAS: copie um bloco "cartao" para cada dica nova ====== -->
     <section id="dica-do-dia" aria-label="Dica do dia">
       <article class="cartao dica-dia"><span class="data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Dica do dia</span><h3 id="dd-t">Reinicie de vez em quando</h3><p id="dd-p">Reiniciar o celular uma vez por semana libera memória e costuma resolver travadinhas.</p></article>
+    </section>
+
+    <section id="termo-do-dia" aria-label="Termo do dia">
+      <article class="cartao termo-dia"><span class="data">Termo do dia</span><h3 id="td-t"></h3><p id="td-p"></p><a class="link-mini" href="glossario.html">Ver o glossário</a></article>
+    </section>
+
+    <section id="temas" aria-label="Explore por tema">
+      <h2>Explore por tema</h2>
+      <div class="trilho"><button type="button" class="tema-card" data-valor="bateria" style="--h:140"><span class="tema-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/></svg></span><b>Bateria</b><small>5 dicas</small></button><button type="button" class="tema-card" data-valor="desempenho" style="--h:28"><span class="tema-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.3 17a10 10 0 1 1 17.4 0"/></svg></span><b>Desempenho</b><small>5 dicas</small></button><button type="button" class="tema-card" data-valor="customização" style="--h:285"><span class="tema-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><b>Customização</b><small>4 dicas</small></button><button type="button" class="tema-card" data-valor="software" style="--h:215"><span class="tema-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><b>Software</b><small>7 dicas</small></button><button type="button" class="tema-card" data-valor="segurança" style="--h:350"><span class="tema-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><b>Segurança</b><small>4 dicas</small></button><button type="button" class="tema-card" data-valor="armazenamento" style="--h:190"><span class="tema-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></span><b>Armazenamento</b><small>4 dicas</small></button><button type="button" class="tema-card" data-valor="câmera" style="--h:48"><span class="tema-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><b>Câmera</b><small>4 dicas</small></button></div>
     </section>
 
     <section id="dicas">
@@ -811,6 +889,29 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(d.url).then(function () { aviso('Link do site copiado.'); }, function () { aviso('Não consegui copiar o link.'); });
     else aviso('Seu navegador não permite compartilhar por aqui.');
   });
+  window.ideiasAviso = aviso;
+  window.addEventListener('offline', function () { aviso('Você está offline. Mostrando a versão salva do site.'); });
+  window.addEventListener('online', function () { aviso('Conexão de volta.'); });
+  (function () {
+    var logo = document.querySelector('header .logo'), cab = document.querySelector('header'), raiz = document.documentElement, canto = false;
+    if (!logo || !cab) return;
+    var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function mover(vai) {
+      if (vai && !cab.style.minHeight) { cab.style.boxSizing = 'border-box'; cab.style.minHeight = cab.offsetHeight + 'px'; }
+      var a = logo.getBoundingClientRect();
+      raiz.classList.toggle('logo-canto', vai); canto = vai;
+      if (!vai) cab.style.minHeight = '';
+      if (reduz || !logo.animate) return;
+      var b = logo.getBoundingClientRect(), s = a.width / b.width;
+      logo.animate([
+        { transformOrigin: 'top left', transform: 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(' + s + ')' },
+        { transformOrigin: 'top left', transform: 'none' }
+      ], { duration: 480, easing: 'cubic-bezier(.22,1.25,.36,1)' });
+    }
+    function checar() { var y = window.scrollY; if (!canto && y > 80) mover(true); else if (canto && y < 20) mover(false); }
+    window.addEventListener('scroll', checar, { passive: true });
+    checar();
+  })();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
 </script>
@@ -867,7 +968,108 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && painel.classList.contains('aberta')) { fechar(); btn.focus(); } });
   window.addEventListener('scroll', fechar, { passive: true });
   window.addEventListener('resize', fechar);
+  var CH = 'ideiaslab-filtros';
+  try {
+    var salvo = JSON.parse(localStorage.getItem(CH) || '{}') || {};
+    Object.keys(salvo).forEach(function (g) {
+      var c = document.querySelector('.chip[data-grupo="' + g + '"][data-valor="' + salvo[g] + '"]');
+      if (c && c.getAttribute('aria-pressed') !== 'true') c.click();
+    });
+  } catch (e) {}
+  document.addEventListener('click', function (ev) {
+    if (!ev.target.closest('.chip')) return;
+    setTimeout(function () {
+      var o = {};
+      document.querySelectorAll('.chip[aria-pressed="true"]').forEach(function (c) { o[c.dataset.grupo] = c.dataset.valor; });
+      try { localStorage.setItem(CH, JSON.stringify(o)); } catch (e) {}
+    }, 0);
+  });
+  window.ideiasSincTopico = sincronizar;
   sincronizar();
+})();
+</script>
+<script>
+(function () {
+  var G = [["ADB", "Ferramenta de linha de comando do computador para conversar com o celular por cabo USB, depois de ativar a depuração USB."], ["APK", "Arquivo de instalação de apps Android. Instalar APKs de fontes desconhecidas é arriscado, então baixe só de sites confiáveis."], ["Bootloader", "Programa que roda quando o celular liga e carrega o sistema. Vem bloqueado de fábrica, e desbloqueá-lo costuma apagar todos os dados."], ["Brick", "Celular que não liga nem responde, como um tijolo. O soft brick tem conserto por software, e o hard brick costuma precisar de assistência."], ["Fastboot", "Modo do celular, ligado ao bootloader, em que o computador envia arquivos e comandos para as partições do aparelho."], ["Flash", "Gravar um arquivo, como uma ROM, um kernel ou um recovery, direto na memória do aparelho."], ["Kernel", "O núcleo do sistema, que faz a ponte entre o hardware e o Android. Cada modelo tem o seu."], ["KernelSU", "Solução de root que funciona dentro do kernel e libera o acesso de administrador só para os apps que você autorizar. Exige um kernel compatível."], ["Knox", "Plataforma de segurança da Samsung. Mexer no sistema pode disparar o contador Knox e desativar recursos como o Samsung Pay e a Pasta Segura."], ["OTA", "Atualização enviada “pelo ar” pelo fabricante. Em aparelhos modificados, ela pode falhar ou desfazer alterações."], ["Recovery", "Modo de recuperação, separado do Android, usado para restaurar o aparelho de fábrica e instalar atualizações."], ["ROM", "Versão do sistema instalada no celular. A stock é a original do fabricante, e a custom é feita pela comunidade, como a LineageOS."], ["Root", "Acesso de administrador ao sistema Android. Permite mexer em partes protegidas, mas pode anular a garantia e bloquear apps de banco."], ["TWRP", "Recovery personalizado muito conhecido, usado para fazer backup completo e instalar arquivos. Não existe para todos os modelos."]], C = window.IDEIASLAB || {}, remoto = !!(C.SUPABASE_URL && C.SUPABASE_KEY);
+  function av(m) { if (window.ideiasAviso) window.ideiasAviso(m); }
+  var dia = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5), td = G[(dia + 5) % G.length];
+  var t = document.getElementById('td-t'), p = document.getElementById('td-p');
+  if (t && p && td) { t.textContent = td[0]; p.textContent = td[1]; }
+  document.querySelectorAll('.tema-card').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var chip = document.querySelector('#tema-chips .chip[data-valor="' + b.dataset.valor + '"]');
+      if (chip) chip.click();
+      if (window.ideiasSincTopico) window.ideiasSincTopico();
+      var d = document.getElementById('dicas'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  function cab(extra) { var h = { apikey: C.SUPABASE_KEY }; if (C.SUPABASE_KEY.indexOf('eyJ') === 0) h.Authorization = 'Bearer ' + C.SUPABASE_KEY; for (var k in extra) h[k] = extra[k]; return h; }
+  function slug(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70); }
+  var base = remoto ? C.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/' : '', meus = {}, cont = {};
+  try { meus = JSON.parse(localStorage.getItem('ideiaslab-votos') || '{}') || {}; } catch (e) {}
+  function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); ctx.fill(); }
+  function quebrar(ctx, txt, max) { var pal = txt.split(' '), lin = [], at = ''; pal.forEach(function (w) { var s = at ? at + ' ' + w : w; if (ctx.measureText(s).width > max && at) { lin.push(at); at = w; } else at = s; }); if (at) lin.push(at); return lin; }
+  function imagem(c) {
+    var titulo = c.querySelector('h3').textContent.trim(), texto = (c.querySelector('p') || {}).textContent || '', tag = c.querySelector('.data');
+    var rot = tag ? tag.textContent.trim() : 'Dica', W = 1080, H = 1920, cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+    cv.width = W; cv.height = H;
+    var fontes = ['120px Anton', '700 60px "Space Grotesk"'].map(function (f) { return document.fonts ? document.fonts.load(f) : Promise.resolve(); });
+    Promise.all(fontes).catch(function () {}).then(function () {
+      var g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#13141b'); g.addColorStop(1, '#1b2147'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(255,255,255,.045)'; ctx.lineWidth = 2;
+      for (var x = 0; x < W; x += 90) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (var y = 0; y < H; y += 90) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      ctx.textBaseline = 'top'; ctx.font = '700 64px "Space Grotesk", sans-serif'; ctx.fillStyle = '#f5f7fb'; ctx.fillText('Ideias', 90, 110);
+      var w = ctx.measureText('Ideias').width; ctx.fillStyle = '#ffd84a'; rr(ctx, 90 + w + 8, 104, 146, 82, 12); ctx.fillStyle = '#16202e'; ctx.fillText('Lab', 90 + w + 30, 110);
+      ctx.fillStyle = '#ffd84a'; ctx.font = '700 46px "Space Grotesk", sans-serif'; ctx.fillText(rot.toUpperCase(), 90, 560);
+      ctx.fillStyle = '#ffffff'; ctx.font = '130px Anton, Impact, sans-serif'; var yy = 650;
+      quebrar(ctx, titulo.toUpperCase(), W - 180).forEach(function (l) { ctx.fillText(l, 90, yy); yy += 146; });
+      yy += 40; ctx.fillStyle = '#c5c9da'; ctx.font = '52px "Space Grotesk", sans-serif';
+      quebrar(ctx, texto, W - 180).forEach(function (l) { ctx.fillText(l, 90, yy); yy += 76; });
+      ctx.fillStyle = '#ffd84a'; ctx.fillRect(90, H - 230, 170, 8); ctx.font = '700 46px "Space Grotesk", sans-serif'; ctx.fillText('ideiaslab.github.io', 90, H - 190);
+      cv.toBlob(function (blob) {
+        var f = new File([blob], 'dica-ideiaslab.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: titulo }).catch(function () {});
+        else { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'dica-ideiaslab.png'; document.body.appendChild(a); a.click(); a.remove(); av('Imagem salva no aparelho.'); }
+      }, 'image/png');
+    });
+  }
+  function votar(c, util, bs, bn) {
+    var id = slug(c.querySelector('h3').textContent);
+    if (meus[id] !== undefined) { av('Você já votou nesta dica.'); return; }
+    fetch(base + 'votos', { method: 'POST', headers: cab({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }), body: JSON.stringify({ dica: id, util: util }) })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        meus[id] = util; try { localStorage.setItem('ideiaslab-votos', JSON.stringify(meus)); } catch (e) {}
+        var n = cont[id] || { sim: 0, nao: 0 }; n[util ? 'sim' : 'nao']++; cont[id] = n; pintar(c, bs, bn);
+        av('Obrigado pelo voto!');
+      }).catch(function () { av('Não consegui registrar o voto agora.'); });
+  }
+  function pintar(c, bs, bn) {
+    var id = slug(c.querySelector('h3').textContent), n = cont[id] || { sim: 0, nao: 0 }, v = meus[id];
+    bs.textContent = '👍 Sim' + (n.sim ? ' · ' + n.sim : ''); bn.textContent = '👎 Não' + (n.nao ? ' · ' + n.nao : '');
+    bs.classList.toggle('on', v === true); bn.classList.toggle('on', v === false);
+  }
+  var cards = document.querySelectorAll('#dicas .cartao, #dica-do-dia .cartao'), pintores = [];
+  cards.forEach(function (c) {
+    var linha = document.createElement('div'), bi = document.createElement('button');
+    linha.className = 'votos'; bi.type = 'button'; bi.className = 'voto voto-img'; bi.textContent = '🖼 Gerar imagem';
+    bi.addEventListener('click', function () { imagem(c); });
+    if (remoto) {
+      var rot = document.createElement('span'), bs = document.createElement('button'), bn = document.createElement('button');
+      rot.textContent = 'Essa dica ajudou?'; bs.type = bn.type = 'button'; bs.className = bn.className = 'voto';
+      bs.addEventListener('click', function () { votar(c, true, bs, bn); }); bn.addEventListener('click', function () { votar(c, false, bs, bn); });
+      linha.appendChild(rot); linha.appendChild(bs); linha.appendChild(bn);
+      pintores.push(function () { pintar(c, bs, bn); }); pintar(c, bs, bn);
+    }
+    linha.appendChild(bi); c.appendChild(linha);
+  });
+  if (remoto) {
+    fetch(base + 'votos_contagem?select=dica,sim,nao', { headers: cab() }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (l) { l.forEach(function (x) { cont[x.dica] = { sim: x.sim, nao: x.nao }; }); pintores.forEach(function (f) { f(); }); }).catch(function () {});
+    var obs = new MutationObserver(function () { pintores.forEach(function (f) { f(); }); });
+    var dd = document.getElementById('dd-t'); if (dd) obs.observe(dd, { childList: true, characterData: true, subtree: true });
+  }
 })();
 </script>
 </body>
