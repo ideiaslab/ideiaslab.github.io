@@ -1,0 +1,83 @@
+{
+ "sobre": "Lista de páginas usada pela busca. As dicas, curiosidades, termos e guias vêm das próprias páginas.",
+ "paginas": [
+  {
+   "tipo": "Página",
+   "titulo": "Projetos",
+   "texto": "Os projetos que eu construo e testo, com o que aprendi em cada um.",
+   "link": "projetos.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Quiz",
+   "texto": "Teste seus conhecimentos sobre celular e Android, com sequência de dias.",
+   "link": "quiz.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Meu celular",
+   "texto": "Anote o modelo do seu aparelho e veja informações úteis do sistema.",
+   "link": "celular.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Diagnóstico guiado",
+   "texto": "Responda 2 perguntas e descubra o que fazer com o seu problema.",
+   "link": "diagnostico.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Ferramentas",
+   "texto": "Calculadora de bateria, de espaço e de internet, gerador de senhas e testes de toque e de áudio.",
+   "link": "ferramentas.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Linha do tempo",
+   "texto": "A história dos celulares, dos aparelhos grandes até os de hoje.",
+   "link": "linha-do-tempo.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Novidades",
+   "texto": "As notas de cada versão do site.",
+   "link": "novidades.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Sobre",
+   "texto": "Quem está por trás do laboratório e como eu trabalho.",
+   "link": "sobre.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Glossário",
+   "texto": "Os termos de Android explicados sem complicar.",
+   "link": "glossario.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Guias",
+   "texto": "Passo a passo do simples ao avançado.",
+   "link": "guias.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Dar feedback",
+   "texto": "Mande uma ideia, um elogio ou um erro que você achou.",
+   "link": "feedback.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Ver feedbacks",
+   "texto": "O que as pessoas já mandaram sobre o site.",
+   "link": "feedbacks.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Buscar",
+   "texto": "Ache dicas, curiosidades, termos do glossário e guias.",
+   "link": "buscar.html"
+  }
+ ]
+}

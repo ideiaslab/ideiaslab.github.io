@@ -36,7 +36,9 @@ Nunca use a chave **secret** ou **service_role**: ela dá acesso total ao seu ba
 ## 4. Colocar no site
 Abra o arquivo `feedback-config.js`, cole a URL e a chave entre as aspas e suba o arquivo no GitHub junto com as páginas.
 
-## 5. Limitar a quantidade de envios
+## 5. Limitar a quantidade de envios (opcional)
+Você aprova cada feedback antes de publicar, então este passo pode ficar de fora. Faça só se quiser um limite automático no banco.
+
 A página já espera 30 segundos entre um envio e outro. Isso vale para quem usa o site normalmente, mas não barra um programa que chame o banco direto. Para travar no servidor, abra **SQL Editor** e rode:
 
 ```sql

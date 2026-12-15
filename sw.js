@@ -1,6 +1,6 @@
 // Service worker: guarda uma cópia do site para abrir sem internet. Com internet, sempre busca a versão mais nova.
-const VERSAO = 'ideiaslab-202612151900';
-const ARQUIVOS = ["./", "buscar.html", "celular.html", "diagnostico.html", "estilo.css", "feedback-config.js", "feedback.html", "feedbacks.html", "ferramentas.html", "glossario.html", "guias.html", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "linha-do-tempo.html", "manifest.webmanifest", "novidades.html", "projetos.html", "quiz.html", "sobre.html"];
+const VERSAO = 'ideiaslab-202612160900';
+const ARQUIVOS = ["./", "buscar.html", "celular.html", "dados.json", "diagnostico.html", "estilo.css", "feedback-config.js", "feedback.html", "feedbacks.html", "ferramentas.html", "glossario.html", "guia-adb.html", "guia-backup-fotos-contatos.html", "guia-bateria-durando-mais.html", "guia-checklist-antes-de-mexer.html", "guia-liberar-espaco.html", "guia-opcoes-desenvolvedor.html", "guia-root.html", "guias.html", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "linha-do-tempo.html", "manifest.webmanifest", "novidades.html", "projetos.html", "quiz.html", "site.js", "sobre.html"];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSAO).then(function (c) { return Promise.all(ARQUIVOS.map(function (a) { return c.add(a).catch(function () {}); })); }).then(function () { return self.skipWaiting(); }));
@@ -17,7 +17,11 @@ self.addEventListener('fetch', function (e) {
   if (!mesmo && !fonte) return;
   if (mesmo) {
     e.respondWith(fetch(req).then(function (r) { return guardar(req, r); }).catch(function () {
-      return caches.match(req, { ignoreSearch: true }).then(function (r) { return r || caches.match('index.html'); });
+      return caches.match(req, { ignoreSearch: true }).then(function (r) {
+        if (r) return r;
+        if (req.mode === 'navigate') return caches.match('index.html');
+        return new Response('Sem conexão.', { status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      });
     }));
   } else {
     e.respondWith(caches.match(req).then(function (h) {
