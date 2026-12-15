@@ -1,5 +1,5 @@
 // Service worker: guarda uma cópia do site para abrir sem internet. Com internet, sempre busca a versão mais nova.
-const VERSAO = 'ideiaslab-202612142144';
+const VERSAO = 'ideiaslab-202612150354';
 const ARQUIVOS = ["./", "buscar.html", "celular.html", "diagnostico.html", "feedback-config.js", "feedback.html", "feedbacks.html", "ferramentas.html", "glossario.html", "guias.html", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "linha-do-tempo.html", "manifest.webmanifest", "novidades.html", "og-image.png", "projetos.html", "quiz.html", "sobre.html"];
 
 self.addEventListener('install', function (e) {

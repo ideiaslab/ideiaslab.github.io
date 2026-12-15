@@ -331,6 +331,31 @@
   .termo-pop a { color: var(--destaque-texto); font-size: .9rem; }
   @media (prefers-reduced-motion: reduce) { .termo-pop { transition: opacity .01s; transform: none; } }
 
+  /* ====== v0.8.9.5 ====== */
+  .acc { margin-bottom: 12px; }
+  .acc summary { cursor: pointer; list-style: none; position: relative; padding-right: 34px; }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc summary::after { content: "+"; position: absolute; right: 0; top: 2px; font-size: 1.5rem; line-height: 1; color: var(--suave); }
+  .acc[open] summary::after { content: "–"; }
+  .acc summary h3 { margin: 0; }
+  .acc-corpo { margin-top: 14px; }
+  .res-calc { white-space: pre-line; }
+  .nums { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .num { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 14px 16px; }
+  .num b { display: block; font-family: var(--fonte-titulo); font-weight: 400; font-size: 2.8rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.6px var(--contorno-num); }
+  .num span { color: var(--suave); font-size: .9rem; }
+  .ver { font-size: 1.9rem; }
+  .arte-lab { display: flex; justify-content: center; margin: 0 0 10px; }
+  .arte-lab svg { width: min(220px, 60vw); height: auto; overflow: visible; }
+  .bolha { animation: sobe-bolha 3.2s ease-in infinite; }
+  .bolha.b2 { animation-delay: -1.1s; }
+  .bolha.b3 { animation-delay: -2.1s; }
+  @keyframes sobe-bolha { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-46px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .bolha { animation: none; opacity: 1; } }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag { font-size: .85rem; color: var(--texto); background: var(--cartao); border: 1px solid var(--linha); border-radius: 999px; padding: 6px 12px; }
+  #contato .resultado, #modulos + section { margin-bottom: 12px; }
+
   /* ====== v0.7.5 (home): logo maior e caixa de tópicos ====== */
   .logo { font-size: 1.9rem; }
   .logo span { padding: 0 9px; border-radius: 6px; }
@@ -401,7 +426,7 @@
   <a href="feedback.html" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Dar feedback</span></a>
   <a href="feedbacks.html" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Ver feedbacks</span></a>
   <a href="https://www.instagram.com/1_bryan_14/" target="_blank" rel="noopener noreferrer" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram do autor</span></a>
-  <a class="versao" href="novidades.html" style="--i:3">V_0.7.3-Alpha</a>
+  <a class="versao" href="novidades.html" style="--i:3">V_0.8.9.5-Alpha</a>
 </nav>
 <div class="pagina">
 
