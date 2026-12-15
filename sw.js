@@ -1,6 +1,6 @@
 // Service worker: guarda uma cópia do site para abrir sem internet. Com internet, sempre busca a versão mais nova.
-const VERSAO = 'ideiaslab-202612150354';
-const ARQUIVOS = ["./", "buscar.html", "celular.html", "diagnostico.html", "feedback-config.js", "feedback.html", "feedbacks.html", "ferramentas.html", "glossario.html", "guias.html", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "linha-do-tempo.html", "manifest.webmanifest", "novidades.html", "og-image.png", "projetos.html", "quiz.html", "sobre.html"];
+const VERSAO = 'ideiaslab-202612151900';
+const ARQUIVOS = ["./", "buscar.html", "celular.html", "diagnostico.html", "estilo.css", "feedback-config.js", "feedback.html", "feedbacks.html", "ferramentas.html", "glossario.html", "guias.html", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "linha-do-tempo.html", "manifest.webmanifest", "novidades.html", "projetos.html", "quiz.html", "sobre.html"];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSAO).then(function (c) { return Promise.all(ARQUIVOS.map(function (a) { return c.add(a).catch(function () {}); })); }).then(function () { return self.skipWaiting(); }));

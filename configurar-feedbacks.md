@@ -36,7 +36,26 @@ Nunca use a chave **secret** ou **service_role**: ela dá acesso total ao seu ba
 ## 4. Colocar no site
 Abra o arquivo `feedback-config.js`, cole a URL e a chave entre as aspas e suba o arquivo no GitHub junto com as páginas.
 
-## 5. Aprovar os feedbacks
+## 5. Limitar a quantidade de envios
+A página já espera 30 segundos entre um envio e outro. Isso vale para quem usa o site normalmente, mas não barra um programa que chame o banco direto. Para travar no servidor, abra **SQL Editor** e rode:
+
+```sql
+create or replace function public.limitar_envios() returns trigger
+language plpgsql security definer as $$
+begin
+  if (select count(*) from public.feedbacks where criado_em > now() - interval '1 minute') >= 20 then
+    raise exception 'Muitos envios em pouco tempo. Tente de novo mais tarde.';
+  end if;
+  return new;
+end $$;
+
+create trigger limitar_envios before insert on public.feedbacks
+for each row execute function public.limitar_envios();
+```
+
+Assim, o banco recusa mais de 20 feedbacks por minuto no site inteiro. Se o seu site crescer, aumente esse número.
+
+## 6. Aprovar os feedbacks
 Cada feedback novo chega escondido. Para publicar, abra **Table Editor > feedbacks** e marque `aprovado` na linha. Para apagar um, é só excluir a linha.
 
 Se preferir que tudo apareça sem aprovação, troque `default false` por `default true` na criação da tabela e `aprovado = false` por `true` na política de envio. Eu não recomendo, porque qualquer pessoa poderia publicar qualquer texto no seu site.
