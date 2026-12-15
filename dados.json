@@ -3,6 +3,24 @@
  "paginas": [
   {
    "tipo": "Página",
+   "titulo": "Checklist de segurança",
+   "texto": "Doze conferências rápidas para proteger o celular e as contas.",
+   "link": "checklist-seguranca.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Minhas dicas",
+   "texto": "As dicas e os guias que você salvou neste aparelho.",
+   "link": "salvos.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Comece por aqui",
+   "texto": "A trilha de 5 passos para quem chegou agora: celular, backup, espaço, contas e um pouco mais.",
+   "link": "comecar.html"
+  },
+  {
+   "tipo": "Página",
    "titulo": "Projetos",
    "texto": "Os projetos que eu construo e testo, com o que aprendi em cada um.",
    "link": "projetos.html"

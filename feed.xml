@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>IdeiasLab — novidades</title>
+  <link>https://ideiaslab.github.io/novidades.html</link>
+  <description>As notas de cada versão do site IdeiasLab.</description>
+  <language>pt-BR</language>
+  <atom:link href="https://ideiaslab.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <lastBuildDate>Tue, 15 Dec 2026 09:00:00 -0300</lastBuildDate>
+  <item>
+    <title>V_0.9.0-Alpha: modo de leitura, guias novos e favoritos</title>
+    <link>https://ideiaslab.github.io/novidades.html#v090</link>
+    <guid>https://ideiaslab.github.io/novidades.html#v090</guid>
+    <pubDate>Tue, 15 Dec 2026 09:00:00 -0300</pubDate>
+    <description>Botão de leitura na barra de cima, cinco guias novos com tempo e nível de risco, checklist de segurança, trilha de 5 passos, busca com filtros e feed RSS.</description>
+  </item>
+  <item>
+    <title>V_0.8.9.6-Alpha: guias com endereço próprio e busca mais ampla</title>
+    <link>https://ideiaslab.github.io/novidades.html#v0896</link>
+    <guid>https://ideiaslab.github.io/novidades.html#v0896</guid>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 -0300</pubDate>
+    <description>Cada guia ganhou uma página própria, a busca passou a ler as próprias páginas, e o site ganhou mapa do site, robots e dados estruturados.</description>
+  </item>
+  <item>
+    <title>V_0.8.9.5-Alpha: ferramentas e visual novo</title>
+    <link>https://ideiaslab.github.io/novidades.html</link>
+    <guid>https://ideiaslab.github.io/novidades.html</guid>
+    <pubDate>Sat, 12 Dec 2026 09:00:00 -0300</pubDate>
+    <description>Calculadoras de bateria, espaço e internet, gerador de senhas, teste de toque e de áudio.</description>
+  </item>
+</channel>
+</rss>

@@ -11,7 +11,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13141b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="estilo.css">
 <style>
@@ -63,8 +63,8 @@
 .voto:focus-visible { outline: 3px solid var(--destaque-texto); outline-offset: 2px; }
 </style>
 <script>try{var t=localStorage.getItem("ideiaslab-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Syne:wght@800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Novidades do IdeiasLab" href="https://ideiaslab.github.io/feed.xml">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta property="og:type" content="website">
@@ -73,9 +73,10 @@
 <meta property="og:title" content="IdeiasLab | Dicas de tecnologia">
 <meta property="og:description" content="Dicas de tecnologia e projetos feitos na prática.">
 <meta property="og:url" content="https://ideiaslab.github.io/">
-<meta property="og:image" content="https://ideiaslab.github.io/og-image.jpg">
+<meta property="og:image" content="https://ideiaslab.github.io/og/index.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IdeiasLab | Dicas de tecnologia | IdeiasLab">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -124,20 +125,22 @@
   <a href="feedback.html" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Dar feedback</span></a>
   <a href="feedbacks.html" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Ver feedbacks</span></a>
   <a href="https://www.instagram.com/1_bryan_14/" target="_blank" rel="noopener noreferrer" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram do autor</span></a>
-  <a class="versao" href="novidades.html" style="--i:3">V_0.8.9.5-Alpha</a>
+  <a class="versao" href="novidades.html" style="--i:3">V_0.9.0-Alpha</a>
 </nav>
 <div class="pagina">
 
   <div class="menu-veu" id="menu-veu" aria-hidden="true"></div>
 <nav class="menu-baixo" id="menu-baixo-painel" aria-label="Mais seções">
-  <a href="glossario.html" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span><b>Glossário</b><small>Termos explicados</small></span></a>
-  <a href="guias.html" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Guias</b><small>Passo a passo</small></span></a>
-  <a href="quiz.html" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span><b>Quiz</b><small>Teste seus conhecimentos</small></span></a>
-  <a href="ferramentas.html" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span><span><b>Ferramentas</b><small>Diagnóstico, bateria e senhas</small></span></a>
-  <a href="linha-do-tempo.html" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><b>Linha do tempo</b><small>A história dos celulares</small></span></a>
-  <a href="buscar.html" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><span><b>Buscar</b><small>Dicas, termos e guias</small></span></a>
-  <a href="#compartilhar" id="compartilhar-site" role="button" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span><b>Compartilhar o site</b><small>Envie para alguém</small></span></a>
-  <a href="#instalar" id="instalar" role="button" style="--i:7"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
+  <a href="comecar.html" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h13l-2 4 2 4H5"/></svg></span><span><b>Comece por aqui</b><small>A trilha de 5 passos</small></span></a>
+  <a href="salvos.html" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span><b>Minhas dicas</b><small>O que você salvou</small></span></a>
+  <a href="glossario.html" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span><b>Glossário</b><small>Termos explicados</small></span></a>
+  <a href="guias.html" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Guias</b><small>Passo a passo</small></span></a>
+  <a href="quiz.html" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span><b>Quiz</b><small>Teste seus conhecimentos</small></span></a>
+  <a href="ferramentas.html" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span><span><b>Ferramentas</b><small>Diagnóstico, bateria e senhas</small></span></a>
+  <a href="linha-do-tempo.html" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><b>Linha do tempo</b><small>A história dos celulares</small></span></a>
+  <a href="buscar.html" style="--i:7"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><span><b>Buscar</b><small>Dicas, termos e guias</small></span></a>
+  <a href="#compartilhar" id="compartilhar-site" role="button" style="--i:8"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span><b>Compartilhar o site</b><small>Envie para alguém</small></span></a>
+  <a href="#instalar" id="instalar" role="button" style="--i:9"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
 </nav>
 <div class="flutuante" role="navigation" aria-label="Menu principal">
     <a class="item" href="#dicas" data-sec="dicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Dicas</span></a>
@@ -162,6 +165,13 @@
     </div>
 
     <div class="hero-arte" aria-hidden="true"><svg viewBox="0 0 320 250"><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--destaque-texto)"/><stop offset="1" style="stop-color:var(--marca)"/></linearGradient></defs><ellipse cx="160" cy="236" rx="78" ry="7" style="fill:var(--linha)"/><g class="flutua"><rect x="112" y="18" width="96" height="200" rx="18" style="fill:var(--cartao);stroke:url(#ga);stroke-width:3"/><rect x="121" y="36" width="78" height="164" rx="8" style="fill:var(--fundo)"/><rect x="144" y="24" width="32" height="5" rx="2.5" style="fill:var(--linha)"/><rect x="130" y="52" width="60" height="8" rx="4" style="fill:var(--marca)"/><rect x="130" y="70" width="44" height="6" rx="3" style="fill:var(--linha)"/><rect x="130" y="84" width="52" height="6" rx="3" style="fill:var(--linha)"/><rect x="130" y="108" width="60" height="38" rx="8" style="fill:var(--destaque);opacity:.85"/><rect x="130" y="154" width="60" height="38" rx="8" style="fill:var(--linha)"/></g><g class="flutua b2"><circle cx="64" cy="76" r="26" style="fill:var(--cartao);stroke:var(--linha);stroke-width:2"/><g transform="translate(52 64)" style="fill:none;stroke:var(--marca);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/></g></g><g class="flutua b3"><circle cx="260" cy="104" r="26" style="fill:var(--cartao);stroke:var(--linha);stroke-width:2"/><g transform="translate(248 92)" style="fill:none;stroke:var(--destaque-texto);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></g></g><g class="flutua b3"><circle cx="70" cy="178" r="26" style="fill:var(--cartao);stroke:var(--linha);stroke-width:2"/><g transform="translate(58 166)" style="fill:none;stroke:var(--destaque-texto);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></g></g></svg></div>
+
+    <div class="querer">
+      <a href="diagnostico.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><b>Meu celular está com problema</b><small>Responda 2 perguntas e veja o que fazer.</small></a>
+      <a href="comecar.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h13l-2 4 2 4H5"/></svg></span><b>Sou novo por aqui</b><small>A trilha de 5 passos, na ordem certa.</small></a>
+      <a href="guias.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><b>Quero um passo a passo</b><small>12 guias com tempo e nível de risco.</small></a>
+    </div>
+
     <a class="banner-diag" href="diagnostico.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span><b>Diagnóstico guiado</b><small>Seu celular está com algum problema? Responda 2 perguntas.</small></span></a>
 
 
@@ -184,231 +194,262 @@
       <p class="aviso">Os nomes dos menus mudam conforme o modelo e a versão do sistema. Se não achar, use a busca em Configurações.</p>
       <div class="filtros" role="group" aria-label="Filtrar por marca"><button class="chip" data-grupo="marca" data-valor="geral" aria-pressed="true">Geral</button><button class="chip" data-grupo="marca" data-valor="samsung" aria-pressed="false">Samsung</button><button class="chip" data-grupo="marca" data-valor="motorola" aria-pressed="false">Motorola</button><button class="chip" data-grupo="marca" data-valor="xiaomi" aria-pressed="false">Xiaomi</button><button class="chip" data-grupo="marca" data-valor="realme" aria-pressed="false">Realme</button></div>
       <div class="filtros" id="tema-chips" style="display:none" role="group" aria-label="Filtrar por tema"><button class="chip" data-grupo="tema" data-valor="todos" aria-pressed="true">Todos</button><button class="chip" data-grupo="tema" data-valor="bateria" aria-pressed="false">Bateria</button><button class="chip" data-grupo="tema" data-valor="desempenho" aria-pressed="false">Desempenho</button><button class="chip" data-grupo="tema" data-valor="customização" aria-pressed="false">Customização</button><button class="chip" data-grupo="tema" data-valor="software" aria-pressed="false">Software</button><button class="chip" data-grupo="tema" data-valor="segurança" aria-pressed="false">Segurança</button><button class="chip" data-grupo="tema" data-valor="armazenamento" aria-pressed="false">Armazenamento</button><button class="chip" data-grupo="tema" data-valor="câmera" aria-pressed="false">Câmera</button></div>
+      <div class="filtros" role="group" aria-label="Filtrar por nível"><button class="chip" data-grupo="nivel" data-valor="todos" aria-pressed="true">Todos os níveis</button><button class="chip" data-grupo="nivel" data-valor="simples" aria-pressed="false">Simples</button><button class="chip" data-grupo="nivel" data-valor="medio" aria-pressed="false">Médio</button><button class="chip" data-grupo="nivel" data-valor="avancado" aria-pressed="false">Avançado</button></div>
       <div class="filtros"><button type="button" class="topico-btn" id="topico-btn" aria-haspopup="true" aria-expanded="false" aria-controls="topico-painel"><span id="topico-rotulo">Tópico: Todos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
-      <article class="cartao" data-marca="geral" data-tema="software">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="software">
         <span class="data">Geral, software</span>
         <h3>Ative a verificação em duas etapas</h3>
         <p>Mesmo que alguém descubra sua senha, ainda precisa do código do seu celular. Ative em todas as contas importantes.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="bateria">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="bateria">
         <span class="data">Geral, bateria</span>
         <h3>Feche o que você não usa</h3>
         <p>Apps abertos em segundo plano gastam bateria e dados. Revise quais têm permissão de rodar sozinhos.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="desempenho">
+      <article class="cartao" data-nivel="medio" data-marca="geral" data-tema="desempenho">
         <span class="data">Geral, desempenho</span>
         <h3>Reduza as animações</h3>
         <p>Nas Opções do desenvolvedor, deixe as escalas de animação em 0,5x e o celular parece mais rápido. Para liberar o menu, toque 7 vezes em Número da versão, em Sobre o telefone.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="software">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="software">
         <span class="data">Geral, software</span>
         <h3>Mantenha o sistema atualizado</h3>
         <p>Atualizações trazem correções de segurança e de erros. Procure em Configurações, Atualização de software.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="software">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="software">
         <span class="data">Geral, estudo</span>
         <h3>Peça para a IA explicar, não só responder</h3>
         <p>Pergunte “por quê?” e peça um exemplo. Você aprende mais do que copiando a resposta pronta.</p>
       </article>
-      <article class="cartao" data-marca="samsung" data-tema="bateria">
+      <article class="cartao" data-nivel="medio" data-marca="samsung" data-tema="bateria">
         <span class="data">Samsung, bateria</span>
         <h3>Limite a carga em 85%</h3>
         <p>Em modelos e versões recentes, a Proteção da bateria limita a carga em 85% e ajuda a bateria a durar mais anos. Procure em Bateria.</p>
       </article>
-      <article class="cartao" data-marca="samsung" data-tema="desempenho">
+      <article class="cartao" data-nivel="simples" data-marca="samsung" data-tema="desempenho">
         <span class="data">Samsung, desempenho</span>
         <h3>Use o Cuidado do dispositivo</h3>
         <p>O botão Otimizar agora libera memória e fecha apps parados. Também mostra o que está ocupando seu armazenamento.</p>
       </article>
-      <article class="cartao" data-marca="samsung" data-tema="customização">
+      <article class="cartao" data-nivel="medio" data-marca="samsung" data-tema="customização">
         <span class="data">Samsung, customização</span>
         <h3>Teste o Good Lock</h3>
         <p>App da própria Samsung, na Galaxy Store (se disponível na sua região). Muda tela de bloqueio, painel rápido e multitarefa.</p>
       </article>
-      <article class="cartao" data-marca="samsung" data-tema="software">
+      <article class="cartao" data-nivel="medio" data-marca="samsung" data-tema="software">
         <span class="data">Samsung, software</span>
         <h3>Crie Modos e Rotinas</h3>
         <p>Automatize o celular: ao chegar em casa liga o Wi-Fi, à noite ativa o Não perturbe. Fica em Configurações, Modos e Rotinas.</p>
       </article>
-      <article class="cartao" data-marca="motorola" data-tema="bateria">
+      <article class="cartao" data-nivel="simples" data-marca="motorola" data-tema="bateria">
         <span class="data">Motorola, bateria</span>
         <h3>Economia automática</h3>
         <p>Na Economia de bateria, em muitos modelos dá para programar que ligue sozinha ao chegar em 15% ou 20%.</p>
       </article>
-      <article class="cartao" data-marca="motorola" data-tema="desempenho">
+      <article class="cartao" data-nivel="simples" data-marca="motorola" data-tema="desempenho">
         <span class="data">Motorola, desempenho</span>
         <h3>Libere espaço</h3>
         <p>Celular quase cheio fica lento. Em Armazenamento, use Liberar espaço para apagar o que você não precisa mais.</p>
       </article>
-      <article class="cartao" data-marca="motorola" data-tema="customização">
+      <article class="cartao" data-nivel="simples" data-marca="motorola" data-tema="customização">
         <span class="data">Motorola, customização</span>
         <h3>Mude cores, ícones e fonte</h3>
         <p>Segure na tela inicial e abra Papel de parede e estilo. O caminho pode variar conforme o modelo.</p>
       </article>
-      <article class="cartao" data-marca="motorola" data-tema="software">
+      <article class="cartao" data-nivel="simples" data-marca="motorola" data-tema="software">
         <span class="data">Motorola, software</span>
         <h3>Use os Gestos Moto</h3>
         <p>No app Moto, ative gestos como o golpe duas vezes para ligar a lanterna e girar o pulso duas vezes para abrir a câmera.</p>
       </article>
-      <article class="cartao" data-marca="xiaomi" data-tema="bateria">
+      <article class="cartao" data-nivel="medio" data-marca="xiaomi" data-tema="bateria">
         <span class="data">Xiaomi, bateria</span>
         <h3>App não notifica?</h3>
         <p>O sistema fecha apps para poupar bateria. Em Apps, Gerenciar apps, abra o app e deixe a economia em Sem restrições. Ative também o Início automático.</p>
       </article>
-      <article class="cartao" data-marca="xiaomi" data-tema="desempenho">
+      <article class="cartao" data-nivel="simples" data-marca="xiaomi" data-tema="desempenho">
         <span class="data">Xiaomi, desempenho</span>
         <h3>Limpe pelo app Segurança</h3>
         <p>Ele tem ferramenta para limpar cache e arquivos inúteis. Use de vez em quando, sem exagerar.</p>
       </article>
-      <article class="cartao" data-marca="xiaomi" data-tema="customização">
+      <article class="cartao" data-nivel="simples" data-marca="xiaomi" data-tema="customização">
         <span class="data">Xiaomi, customização</span>
         <h3>Troque o visual no app Temas</h3>
         <p>Muda papel de parede, ícones e fontes. Baixe só de fontes oficiais.</p>
       </article>
-      <article class="cartao" data-marca="xiaomi" data-tema="software">
+      <article class="cartao" data-nivel="medio" data-marca="xiaomi" data-tema="software">
         <span class="data">Xiaomi, software</span>
         <h3>Segundo espaço</h3>
         <p>Se o seu modelo tiver, cria uma área separada com apps e arquivos próprios. Procure por Segundo espaço em Configurações.</p>
       </article>
-      <article class="cartao" data-marca="realme" data-tema="bateria">
+      <article class="cartao" data-nivel="simples" data-marca="realme" data-tema="bateria">
         <span class="data">Realme, bateria</span>
         <h3>Modo Super economia</h3>
         <p>Deixa só o essencial ligado e estica a bateria no fim do dia. Fica em Bateria. Use em emergências, não o dia todo.</p>
       </article>
-      <article class="cartao" data-marca="realme" data-tema="desempenho">
+      <article class="cartao" data-nivel="medio" data-marca="realme" data-tema="desempenho">
         <span class="data">Realme, desempenho</span>
         <h3>Modo alto desempenho</h3>
         <p>Alguns modelos têm esse modo em Bateria, bom para jogos. Gasta mais bateria, então use só quando precisar.</p>
       </article>
-      <article class="cartao" data-marca="realme" data-tema="customização">
+      <article class="cartao" data-nivel="simples" data-marca="realme" data-tema="customização">
         <span class="data">Realme, customização</span>
         <h3>Personalização</h3>
         <p>Em Personalização, mude papel de parede, cores, ícones e Always-On Display. O nome do menu pode variar.</p>
       </article>
-      <article class="cartao" data-marca="realme" data-tema="software">
+      <article class="cartao" data-nivel="medio" data-marca="realme" data-tema="software">
         <span class="data">Realme, software</span>
         <h3>Barra lateral inteligente</h3>
         <p>Atalho na borda da tela para abrir apps em janela flutuante e ferramentas rápidas. Procure pelo nome nas configurações.</p>
       </article>
-            <article class="cartao" data-marca="geral" data-tema="segurança">
+            <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="segurança">
         <span class="data">Geral, segurança</span>
         <h3>Use um bloqueio de tela forte</h3>
         <p>PIN de 6 dígitos ou mais, senha ou biometria protegem muito mais que um padrão simples de desenhar.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="segurança">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="segurança">
         <span class="data">Geral, segurança</span>
         <h3>Instale apps só de fontes confiáveis</h3>
         <p>Prefira a loja oficial. Arquivos APK de sites desconhecidos podem trazer vírus e roubar seus dados.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="segurança">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="segurança">
         <span class="data">Geral, segurança</span>
         <h3>Cuidado com Wi-Fi público</h3>
         <p>Evite entrar no banco ou digitar senhas em redes abertas. Nesses lugares, prefira os dados móveis.</p>
       </article>
-      <article class="cartao" data-marca="samsung" data-tema="segurança">
+      <article class="cartao" data-nivel="medio" data-marca="samsung" data-tema="segurança">
         <span class="data">Samsung, segurança</span>
         <h3>Guarde o que é privado na Pasta Segura</h3>
         <p>Fotos, arquivos e apps ficam protegidos por senha ou biometria. Procure por Pasta Segura em Configurações.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="armazenamento">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="armazenamento">
         <span class="data">Geral, armazenamento</span>
         <h3>Limpe a pasta Downloads</h3>
         <p>Ela acumula arquivos esquecidos. Abra o gerenciador de arquivos e apague o que você não precisa mais.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="armazenamento">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="armazenamento">
         <span class="data">Geral, armazenamento</span>
         <h3>Envie fotos e vídeos para a nuvem</h3>
         <p>Depois de conferir que o backup terminou, apague do celular e recupere gigas de espaço.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="armazenamento">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="armazenamento">
         <span class="data">Geral, armazenamento</span>
         <h3>Veja o que mais ocupa espaço</h3>
         <p>Em Configurações > Armazenamento, confira a lista por categoria e comece pelos itens maiores.</p>
       </article>
-      <article class="cartao" data-marca="samsung" data-tema="armazenamento">
+      <article class="cartao" data-nivel="simples" data-marca="samsung" data-tema="armazenamento">
         <span class="data">Samsung, armazenamento</span>
         <h3>Limpe o espaço pelo Cuidado do dispositivo</h3>
         <p>Em Configurações, procure por Cuidado do dispositivo e toque em Armazenamento para ver o que pode ser limpo.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="câmera">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="câmera">
         <span class="data">Geral, câmera</span>
         <h3>Limpe a lente da câmera</h3>
         <p>Os dedos deixam gordura que embaça as fotos. Passe um pano macio e seco antes de fotografar.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="câmera">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="câmera">
         <span class="data">Geral, câmera</span>
         <h3>Ative a grade e o HDR</h3>
         <p>A grade ajuda a enquadrar reto, e o HDR equilibra cenas com muita luz e muita sombra.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="câmera">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="câmera">
         <span class="data">Geral, câmera</span>
         <h3>Toque para focar e ajuste a luz</h3>
         <p>Toque no assunto da foto e arraste o brilho para clarear ou escurecer antes de tirar.</p>
       </article>
-      <article class="cartao" data-marca="samsung" data-tema="câmera">
+      <article class="cartao" data-nivel="medio" data-marca="samsung" data-tema="câmera">
         <span class="data">Samsung, câmera</span>
         <h3>Experimente o modo Pro</h3>
         <p>No app Câmera, toque em Mais e escolha Pro para ajustar foco, ISO e velocidade do obturador.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="bateria">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="bateria">
         <span class="data">Geral, bateria</span>
         <h3>Carregue entre 20% e 80%</h3>
         <p>A bateria de lítio sofre menos nessa faixa. Se der, evite passar a noite toda com o celular na tomada.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="bateria">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="bateria">
         <span class="data">Geral, bateria</span>
         <h3>Use o brilho automático</h3>
         <p>O sensor ajusta a tela à luz do lugar e gasta menos que deixar o brilho no máximo o tempo todo.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="desempenho">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="desempenho">
         <span class="data">Geral, desempenho</span>
         <h3>Reinicie depois de atualizar</h3>
         <p>Uma reinicialização depois de cada atualização do sistema limpa os restos da instalação e evita engasgos.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="customização">
+      <article class="cartao" data-nivel="medio" data-marca="geral" data-tema="customização">
         <span class="data">Geral, customização</span>
         <h3>Troque os ícones com um launcher</h3>
         <p>Um launcher muda ícones, grade de apps e gestos sem mexer no sistema. Baixe só da loja oficial.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="software">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="software">
         <span class="data">Geral, software</span>
         <h3>Use a busca das configurações</h3>
         <p>Em vez de procurar no menu, toque na lupa no topo das Configurações e digite o nome do ajuste.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="software">
+      <article class="cartao" data-nivel="medio" data-marca="geral" data-tema="software">
         <span class="data">Geral, software</span>
         <h3>Desative os apps que você não usa</h3>
         <p>Muitos apps vêm de fábrica e gastam bateria e espaço. Desative os que não puder desinstalar.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="segurança">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="segurança">
         <span class="data">Geral, segurança</span>
         <h3>Veja os aparelhos ligados à sua conta</h3>
         <p>Na conta Google, abra a lista de aparelhos e saia de todos os que você não reconhece.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="segurança">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="segurança">
         <span class="data">Geral, segurança</span>
         <h3>Confira quem usa sua localização</h3>
         <p>Em Configurações > Localização, veja os apps com permissão e troque para “só durante o uso”.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="armazenamento">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="armazenamento">
         <span class="data">Geral, armazenamento</span>
         <h3>Apague fotos e vídeos repetidos</h3>
         <p>Numa sequência de 20 fotos parecidas costuma ter uma boa. Apague as outras e recupere espaço.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="armazenamento">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="armazenamento">
         <span class="data">Geral, armazenamento</span>
         <h3>Guarde os vídeos grandes no computador</h3>
         <p>Vídeos longos ocupam gigas. Passe para o computador ou para um cartão e apague do celular.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="câmera">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="câmera">
         <span class="data">Geral, câmera</span>
         <h3>Apoie o celular em fotos noturnas</h3>
         <p>Com pouca luz, a câmera demora mais para registrar. Apoie o aparelho em algo firme para a foto não sair tremida.</p>
       </article>
-      <article class="cartao" data-marca="geral" data-tema="câmera">
+      <article class="cartao" data-nivel="simples" data-marca="geral" data-tema="câmera">
         <span class="data">Geral, câmera</span>
         <h3>Filme na horizontal</h3>
         <p>Para vídeos, segure o celular deitado. O resultado fica melhor na TV e no computador.</p>
+      </article>
+      <article class="cartao" data-marca="geral" data-tema="segurança" data-nivel="simples">
+        <span class="data">Geral, segurança</span>
+        <h3>Guarde o IMEI em um lugar seguro</h3>
+        <p>O número do aparelho ajuda a bloquear o celular e a abrir um boletim de ocorrência. Veja em Configurações, Sobre o telefone.</p>
+      </article>
+      <article class="cartao" data-marca="geral" data-tema="segurança" data-nivel="simples">
+        <span class="data">Geral, segurança</span>
+        <h3>Ative o bloqueio de roubo</h3>
+        <p>Nas versões mais novas do Android, ele impede que o ladrão use o aparelho mesmo com a tela desbloqueada. Procure em Segurança do dispositivo.</p>
+      </article>
+      <article class="cartao" data-marca="geral" data-tema="segurança" data-nivel="simples">
+        <span class="data">Geral, segurança</span>
+        <h3>Use um gerenciador de senhas</h3>
+        <p>Ele cria uma senha diferente para cada conta e você só decora a do gerenciador.</p>
+      </article>
+      <article class="cartao" data-marca="geral" data-tema="software" data-nivel="avancado">
+        <span class="data">Geral, software</span>
+        <h3>Ligue a depuração USB só quando precisar</h3>
+        <p>Com ela ligada, qualquer computador autorizado conversa com o celular. Desligue ao terminar o trabalho com ADB.</p>
+      </article>
+      <article class="cartao" data-marca="geral" data-tema="software" data-nivel="avancado">
+        <span class="data">Geral, software</span>
+        <h3>Não instale módulo de root sem saber o que ele faz</h3>
+        <p>Um módulo errado pode travar o aparelho. Leia o tópico do seu modelo e teste um por vez.</p>
+      </article>
+      <article class="cartao" data-marca="geral" data-tema="software" data-nivel="avancado">
+        <span class="data">Geral, software</span>
+        <h3>Confira a versão do recovery antes de instalar uma ROM</h3>
+        <p>Recovery antigo com ROM nova costuma falhar. Use a versão indicada pelo projeto da ROM.</p>
       </article>
       <p id="vazio" class="aviso" hidden>Ainda não tem dica nessa combinação.</p>
     </section>
@@ -440,14 +481,15 @@
 </div>
 <script>
 (function () {
-  var f = { marca: 'geral', tema: 'todos' };
+  var f = { marca: 'geral', tema: 'todos', nivel: 'todos' };
   var cards = document.querySelectorAll('#dicas .cartao');
   var vazio = document.getElementById('vazio');
   function aplicar() {
     var n = 0;
     cards.forEach(function (c) {
       var ok = (f.marca === 'todas' || c.dataset.marca === f.marca) &&
-               (f.tema === 'todos' || c.dataset.tema === f.tema);
+               (f.tema === 'todos' || c.dataset.tema === f.tema) &&
+               (f.nivel === 'todos' || c.dataset.nivel === f.nivel);
       c.hidden = !ok;
       if (ok) n++;
     });

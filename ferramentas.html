@@ -11,28 +11,12 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13141b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="estilo.css">
-<style>
-.chip {
-    font: inherit; font-size: .9rem; cursor: pointer; padding: 6px 14px; border-radius: 99px;
-    border: 1px solid var(--linha); background: var(--cartao); color: var(--texto);
-  }
-.cartao.alerta { border-left: 4px solid var(--marca); }
-.voltar { display: inline-block; margin-top: 24px; color: var(--destaque-texto); text-decoration: none; }
-/* ====== FORMULÁRIO DE FEEDBACK ====== */
-  .form { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 18px 20px; }
-.form label { display: block; font-size: .9rem; color: var(--suave); margin: 0 0 6px; }
-.form input, .form textarea { width: 100%; font: inherit; color: var(--texto); background: var(--fundo); border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px; margin-bottom: 16px; }
-.form textarea { resize: vertical; min-height: 120px; }
-.form input:focus-visible, .form textarea:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
-.form .botao { border: 0; font: inherit; font-weight: 500; cursor: pointer; }
-.form .aviso { margin: 12px 0 0; }
-</style>
 <script>try{var t=localStorage.getItem("ideiaslab-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Syne:wght@800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Novidades do IdeiasLab" href="https://ideiaslab.github.io/feed.xml">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta property="og:type" content="website">
@@ -41,9 +25,10 @@
 <meta property="og:title" content="Ferramentas | IdeiasLab">
 <meta property="og:description" content="Diagnóstico, calculadora de bateria e gerador de senhas.">
 <meta property="og:url" content="https://ideiaslab.github.io/ferramentas.html">
-<meta property="og:image" content="https://ideiaslab.github.io/og-image.jpg">
+<meta property="og:image" content="https://ideiaslab.github.io/og/ferramentas.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ferramentas | IdeiasLab">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -57,20 +42,22 @@
   <a href="feedback.html" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Dar feedback</span></a>
   <a href="feedbacks.html" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Ver feedbacks</span></a>
   <a href="https://www.instagram.com/1_bryan_14/" target="_blank" rel="noopener noreferrer" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram do autor</span></a>
-  <a class="versao" href="novidades.html" style="--i:3">V_0.8.9.5-Alpha</a>
+  <a class="versao" href="novidades.html" style="--i:3">V_0.9.0-Alpha</a>
 </nav>
 <div class="pagina">
 
   <div class="menu-veu" id="menu-veu" aria-hidden="true"></div>
 <nav class="menu-baixo" id="menu-baixo-painel" aria-label="Mais seções">
-  <a href="glossario.html" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span><b>Glossário</b><small>Termos explicados</small></span></a>
-  <a href="guias.html" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Guias</b><small>Passo a passo</small></span></a>
-  <a href="quiz.html" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span><b>Quiz</b><small>Teste seus conhecimentos</small></span></a>
-  <a href="ferramentas.html" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span><span><b>Ferramentas</b><small>Diagnóstico, bateria e senhas</small></span></a>
-  <a href="linha-do-tempo.html" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><b>Linha do tempo</b><small>A história dos celulares</small></span></a>
-  <a href="buscar.html" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><span><b>Buscar</b><small>Dicas, termos e guias</small></span></a>
-  <a href="#compartilhar" id="compartilhar-site" role="button" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span><b>Compartilhar o site</b><small>Envie para alguém</small></span></a>
-  <a href="#instalar" id="instalar" role="button" style="--i:7"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
+  <a href="comecar.html" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h13l-2 4 2 4H5"/></svg></span><span><b>Comece por aqui</b><small>A trilha de 5 passos</small></span></a>
+  <a href="salvos.html" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span><b>Minhas dicas</b><small>O que você salvou</small></span></a>
+  <a href="glossario.html" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span><b>Glossário</b><small>Termos explicados</small></span></a>
+  <a href="guias.html" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Guias</b><small>Passo a passo</small></span></a>
+  <a href="quiz.html" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span><b>Quiz</b><small>Teste seus conhecimentos</small></span></a>
+  <a href="ferramentas.html" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span><span><b>Ferramentas</b><small>Diagnóstico, bateria e senhas</small></span></a>
+  <a href="linha-do-tempo.html" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><b>Linha do tempo</b><small>A história dos celulares</small></span></a>
+  <a href="buscar.html" style="--i:7"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><span><b>Buscar</b><small>Dicas, termos e guias</small></span></a>
+  <a href="#compartilhar" id="compartilhar-site" role="button" style="--i:8"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span><b>Compartilhar o site</b><small>Envie para alguém</small></span></a>
+  <a href="#instalar" id="instalar" role="button" style="--i:9"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
 </nav>
 <div class="flutuante" role="navigation" aria-label="Menu principal">
     <a class="item" href="index.html#dicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Dicas</span></a>
@@ -106,6 +93,7 @@
     </section>
     <section>
       <details class="acc form" id="bateria" open><summary><span class="data">Calculadora</span><h3>Calculadora de bateria</h3></summary><div class="acc-corpo"><label for="mah">Capacidade da bateria (mAh)</label><input id="mah" type="number" inputmode="numeric" min="500" max="20000" value="5000"><label for="watts">Potência do carregador (W)</label><input id="watts" type="number" inputmode="decimal" min="1" max="240" value="25"><label for="uso">Tipo de uso</label><select id="uso"><option value="250">Leve (mensagens e redes)</option><option value="450" selected>Médio (vídeos e navegação)</option><option value="800">Pesado (jogos e câmera)</option></select><div class="res-calc" id="res-bat" role="status"></div></div></details>
+      <details class="acc form" id="comparar"><summary><span class="data">Calculadora</span><h3>Comparar dois carregadores</h3></summary><div class="acc-corpo"><p class="aviso" style="margin:0 0 12px">Compare dois carregadores para o mesmo celular.</p><div class="comparar"><div><label for="c1-mah">Carregador 1 · bateria (mAh)</label><input id="c1-mah" type="number" inputmode="numeric" min="500" max="20000" value="5000"><label for="c1-w">Carregador 1 · potência (W)</label><input id="c1-w" type="number" inputmode="decimal" min="1" max="240" value="18"></div><div><label for="c2-mah">Carregador 2 · bateria (mAh)</label><input id="c2-mah" type="number" inputmode="numeric" min="500" max="20000" value="5000"><label for="c2-w">Carregador 2 · potência (W)</label><input id="c2-w" type="number" inputmode="decimal" min="1" max="240" value="67"></div></div><div class="comparar"><div class="res-calc" id="cmp1" role="status"></div><div class="res-calc" id="cmp2" role="status"></div></div><p class="aviso">Estimativa. O celular só usa a potência que aceita, então um carregador de 120 W pode carregar igual a um de 33 W no seu aparelho.</p></div></details>
       <details class="acc form" id="senhas"><summary><span class="data">Segurança</span><h3>Gerador de senhas</h3></summary><div class="acc-corpo"><label for="tam">Tamanho: <span id="tam-v">16</span> caracteres</label><input id="tam" type="range" min="8" max="32" value="16"><label class="ck"><input type="checkbox" id="c-mai" checked> Letras maiúsculas</label><label class="ck"><input type="checkbox" id="c-min" checked> Letras minúsculas</label><label class="ck"><input type="checkbox" id="c-num" checked> Números</label><label class="ck"><input type="checkbox" id="c-sim" checked> Símbolos</label><input id="senha" type="text" readonly aria-label="Senha gerada" style="margin-top:8px"><div class="acoes" style="margin:0"><button class="botao" type="button" id="gerar">Gerar outra</button><button class="botao-sec" type="button" id="copiar">Copiar</button></div><p class="aviso" id="forca" role="status"></p></div></details>
       <details class="acc form" id="toque"><summary><span class="data">Teste</span><h3>Teste de toque</h3></summary><div class="acc-corpo"><p class="aviso" style="margin:0 0 12px">Toque em vários pontos ao mesmo tempo e veja quantos dedos a tela reconhece. Os pontos deixam um rastro colorido.</p><button class="botao" type="button" id="toque-abrir">Abrir o teste</button></div></details>
       <details class="acc form" id="audio"><summary><span class="data">Teste</span><h3>Teste de áudio</h3></summary><div class="acc-corpo"><p class="aviso" style="margin:0 0 12px">Abaixe o volume antes de testar. Cada botão toca um tom curto.</p><label for="freq">Frequência: <span id="freq-v">440</span> Hz</label><input id="freq" type="range" min="200" max="2000" step="10" value="440"><div class="acoes" style="margin:0"><button class="botao-sec" type="button" id="som-e">Esquerdo</button><button class="botao-sec" type="button" id="som-d">Direito</button><button class="botao" type="button" id="som-2">Os dois</button></div></div></details>
@@ -224,6 +212,37 @@
 
 <script src="feedback-config.js"></script>
 <script src="site.js"></script>
+
+<script>
+(function () {
+  /* comparar dois carregadores */
+  var ids = ['c1-mah','c1-w','c2-mah','c2-w'], a = document.getElementById('cmp1'), b = document.getElementById('cmp2');
+  function horas(mah, w) { return (Number(mah) || 0) / 1000 / (Number(w) || 1) * 1.15; }
+  function fmt(h) { var m = Math.round(h * 60); return Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min'; }
+  function calc() {
+    if (!a || !b) return;
+    var c1 = horas(document.getElementById('c1-mah').value, document.getElementById('c1-w').value);
+    var c2 = horas(document.getElementById('c2-mah').value, document.getElementById('c2-w').value);
+    a.textContent = 'Carregador 1: cerca de ' + fmt(c1);
+    b.textContent = 'Carregador 2: cerca de ' + fmt(c2);
+    a.classList.toggle('melhor', c1 < c2); b.classList.toggle('melhor', c2 < c1);
+  }
+  ids.forEach(function (id) { var e = document.getElementById(id); if (e) e.addEventListener('input', calc); });
+  calc();
+  /* botao de copiar em cada resultado */
+  document.querySelectorAll('.res-calc').forEach(function (r) {
+    var b2 = document.createElement('button');
+    b2.type = 'button'; b2.className = 'copiar-res'; b2.textContent = 'Copiar resultado';
+    b2.addEventListener('click', function () {
+      var t = r.textContent.trim();
+      if (!t) return;
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { if (window.ideiasAviso) window.ideiasAviso('Resultado copiado.'); }, function () {});
+      else if (window.ideiasAviso) window.ideiasAviso('Seu navegador não permite copiar.');
+    });
+    r.insertAdjacentElement('afterend', b2);
+  });
+})();
+</script>
 
 </body>
 </html>

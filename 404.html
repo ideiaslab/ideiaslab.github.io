@@ -11,7 +11,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13141b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/estilo.css">
 </head>
 <body>
@@ -23,12 +23,21 @@
   <main id="conteudo" tabindex="-1">
     <div class="hero">
       <h1>Página não encontrada</h1>
-      <p>O endereço que você abriu não existe ou mudou de lugar. Use o botão abaixo para voltar.</p>
-      <a class="botao" href="/index.html">Voltar ao início</a>
+      <p>O endereço que você abriu não existe ou mudou de lugar. Tente buscar, ou use um dos atalhos abaixo.</p>
+      <form action="/buscar.html" method="get" role="search">
+        <input class="busca" type="search" name="q" placeholder="Buscar no site" aria-label="Buscar no site">
+      </form>
+      <div class="atalhos">
+        <a class="botao" href="/index.html">Voltar ao início</a>
+        <a class="botao-sec" href="/buscar.html">Buscar</a>
+        <a class="botao-sec" href="/guias.html">Guias</a>
+        <a class="botao-sec" href="/glossario.html">Glossário</a>
+        <a class="botao-sec" href="/ferramentas.html">Ferramentas</a>
+        <a class="botao-sec" href="/comecar.html">Comece por aqui</a>
+      </div>
     </div>
   </main>
   <footer>
-    <p>Veja também: <a href="/guias.html">Guias</a> · <a href="/glossario.html">Glossário</a> · <a href="/ferramentas.html">Ferramentas</a> · <a href="/buscar.html">Buscar</a></p>
   </footer>
 </div>
 </body>

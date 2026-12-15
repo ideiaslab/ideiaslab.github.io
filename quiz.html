@@ -11,28 +11,12 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13141b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="estilo.css">
-<style>
-.chip {
-    font: inherit; font-size: .9rem; cursor: pointer; padding: 6px 14px; border-radius: 99px;
-    border: 1px solid var(--linha); background: var(--cartao); color: var(--texto);
-  }
-.cartao.alerta { border-left: 4px solid var(--marca); }
-.voltar { display: inline-block; margin-top: 24px; color: var(--destaque-texto); text-decoration: none; }
-/* ====== FORMULÁRIO DE FEEDBACK ====== */
-  .form { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 18px 20px; }
-.form label { display: block; font-size: .9rem; color: var(--suave); margin: 0 0 6px; }
-.form input, .form textarea { width: 100%; font: inherit; color: var(--texto); background: var(--fundo); border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px; margin-bottom: 16px; }
-.form textarea { resize: vertical; min-height: 120px; }
-.form input:focus-visible, .form textarea:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
-.form .botao { border: 0; font: inherit; font-weight: 500; cursor: pointer; }
-.form .aviso { margin: 12px 0 0; }
-</style>
 <script>try{var t=localStorage.getItem("ideiaslab-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Syne:wght@800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Novidades do IdeiasLab" href="https://ideiaslab.github.io/feed.xml">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta property="og:type" content="website">
@@ -41,9 +25,10 @@
 <meta property="og:title" content="Quiz | IdeiasLab">
 <meta property="og:description" content="Quiz de celulares e tecnologia.">
 <meta property="og:url" content="https://ideiaslab.github.io/quiz.html">
-<meta property="og:image" content="https://ideiaslab.github.io/og-image.jpg">
+<meta property="og:image" content="https://ideiaslab.github.io/og/quiz.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quiz | IdeiasLab">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -57,20 +42,22 @@
   <a href="feedback.html" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Dar feedback</span></a>
   <a href="feedbacks.html" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Ver feedbacks</span></a>
   <a href="https://www.instagram.com/1_bryan_14/" target="_blank" rel="noopener noreferrer" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram do autor</span></a>
-  <a class="versao" href="novidades.html" style="--i:3">V_0.8.9.5-Alpha</a>
+  <a class="versao" href="novidades.html" style="--i:3">V_0.9.0-Alpha</a>
 </nav>
 <div class="pagina">
 
   <div class="menu-veu" id="menu-veu" aria-hidden="true"></div>
 <nav class="menu-baixo" id="menu-baixo-painel" aria-label="Mais seções">
-  <a href="glossario.html" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span><b>Glossário</b><small>Termos explicados</small></span></a>
-  <a href="guias.html" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Guias</b><small>Passo a passo</small></span></a>
-  <a href="quiz.html" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span><b>Quiz</b><small>Teste seus conhecimentos</small></span></a>
-  <a href="ferramentas.html" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span><span><b>Ferramentas</b><small>Diagnóstico, bateria e senhas</small></span></a>
-  <a href="linha-do-tempo.html" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><b>Linha do tempo</b><small>A história dos celulares</small></span></a>
-  <a href="buscar.html" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><span><b>Buscar</b><small>Dicas, termos e guias</small></span></a>
-  <a href="#compartilhar" id="compartilhar-site" role="button" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span><b>Compartilhar o site</b><small>Envie para alguém</small></span></a>
-  <a href="#instalar" id="instalar" role="button" style="--i:7"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
+  <a href="comecar.html" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h13l-2 4 2 4H5"/></svg></span><span><b>Comece por aqui</b><small>A trilha de 5 passos</small></span></a>
+  <a href="salvos.html" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span><b>Minhas dicas</b><small>O que você salvou</small></span></a>
+  <a href="glossario.html" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span><b>Glossário</b><small>Termos explicados</small></span></a>
+  <a href="guias.html" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Guias</b><small>Passo a passo</small></span></a>
+  <a href="quiz.html" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span><b>Quiz</b><small>Teste seus conhecimentos</small></span></a>
+  <a href="ferramentas.html" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span><span><b>Ferramentas</b><small>Diagnóstico, bateria e senhas</small></span></a>
+  <a href="linha-do-tempo.html" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><b>Linha do tempo</b><small>A história dos celulares</small></span></a>
+  <a href="buscar.html" style="--i:7"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><span><b>Buscar</b><small>Dicas, termos e guias</small></span></a>
+  <a href="#compartilhar" id="compartilhar-site" role="button" style="--i:8"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span><b>Compartilhar o site</b><small>Envie para alguém</small></span></a>
+  <a href="#instalar" id="instalar" role="button" style="--i:9"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
 </nav>
 <div class="flutuante" role="navigation" aria-label="Menu principal">
     <a class="item" href="index.html#dicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Dicas</span></a>
@@ -92,6 +79,7 @@
       <p>Dez perguntas sobre celulares e tecnologia. Quanto você acerta?</p>
     </div>
     <section>
+      <div class="filtros" id="tema-quiz" role="group" aria-label="Escolher tema do quiz"><button class="chip" type="button" data-tema="todos" aria-pressed="true">Tudo</button><button class="chip" type="button" data-tema="curiosidades" aria-pressed="false">Curiosidades</button><button class="chip" type="button" data-tema="sistema" aria-pressed="false">Sistema</button></div>
       <div class="form" id="quiz"></div>
     </section>
     <a class="voltar" href="index.html">← Voltar ao início</a>
@@ -99,6 +87,17 @@
   <script>
 (function () {
   var Q = [{"p": "Quem fez a primeira ligação de um celular portátil, em 1973?", "o": ["Steve Jobs", "Martin Cooper", "Bill Gates", "Alexander Graham Bell"], "c": 1, "e": "Martin Cooper, engenheiro da Motorola, ligou de um protótipo em 1973."}, {"p": "O primeiro SMS da história, enviado em 1992, dizia o quê?", "o": ["Hello World", "Alô?", "Merry Christmas", "Feliz Ano Novo"], "c": 2, "e": "A mensagem foi “Merry Christmas”, enviada para um celular da Vodafone."}, {"p": "O nome Samsung vem do coreano e significa o quê?", "o": ["Três estrelas", "Grande tecnologia", "Sol nascente", "Mil ideias"], "c": 0, "e": "Em coreano, Samsung quer dizer “três estrelas”."}, {"p": "O nome Motorola junta “motor” com qual palavra?", "o": ["Rádio", "Vitrola (Victrola)", "Escola", "Rolamento"], "c": 1, "e": "Ele junta “motor” com Victrola, marca de toca-discos da época."}, {"p": "Em que país foram criados os primeiros emojis?", "o": ["Estados Unidos", "Coreia do Sul", "Japão", "Alemanha"], "c": 2, "e": "Foram criados no Japão, em 1999, por Shigetaka Kurita."}, {"p": "Qual sigla indica uma atualização de sistema enviada “pelo ar”?", "o": ["APK", "OTA", "ADB", "ROM"], "c": 1, "e": "OTA significa over-the-air, a atualização enviada pelo fabricante pela internet."}, {"p": "O que faz o bootloader?", "o": ["Carrega o sistema quando o celular liga", "Limpa o cache dos apps", "Controla a câmera", "Gerencia a bateria"], "c": 0, "e": "Ele é o programa que roda ao ligar e carrega o sistema."}, {"p": "Para liberar as Opções do desenvolvedor, você toca 7 vezes em quê?", "o": ["Brilho da tela", "Número da versão (ou da compilação)", "Nome do aparelho", "Versão do Wi-Fi"], "c": 1, "e": "Em Sobre o telefone, toque 7 vezes em Número da versão."}, {"p": "Qual faixa de carga costuma ajudar a bateria a durar mais anos?", "o": ["0% a 100%, sempre", "Só acima de 90%", "Cerca de 20% a 80%", "Só abaixo de 30%"], "c": 2, "e": "Evitar os extremos de 0% e de 100% tende a fazer a bateria durar mais."}, {"p": "O que é um arquivo APK?", "o": ["Um tipo de foto", "Um instalador de apps Android", "Uma senha do Wi-Fi", "Um backup da nuvem"], "c": 1, "e": "APK é o arquivo de instalação de apps Android. Só instale de fontes confiáveis."}], i = 0, pts = 0, el = document.getElementById('quiz');
+  function temaDe(q) {
+    var t = (q.p + ' ' + q.e).toLowerCase();
+    if (/1973|sms|samsung|motorola|emoji|bluetooth|wi-fi|htc|japão|curiosidade/.test(t)) return 'curiosidades';
+    return 'sistema';
+  }
+  var Q0 = Q.slice();
+  window.ideiasQuizTema = function (v) {
+    Q = v === 'todos' ? Q0.slice() : Q0.filter(function (q) { return temaDe(q) === v; });
+    if (!Q.length) Q = Q0.slice();
+    i = 0; pts = 0; render();
+  };
   function no(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
   function dia(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function sequencia(atualiza) {
@@ -164,6 +163,18 @@
 
 <script src="feedback-config.js"></script>
 <script src="site.js"></script>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('#tema-quiz .chip');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      chips.forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
+      if (window.ideiasQuizTema) window.ideiasQuizTema(c.dataset.tema);
+    });
+  });
+})();
+</script>
 
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* IdeiasLab — JavaScript comum a todas as páginas.
    Mude a versão só aqui: ela aparece no menu de todas as páginas. */
-var IDEIASLAB_VERSAO = 'V_0.8.9.6-Alpha';
+var IDEIASLAB_VERSAO = 'V_0.9.0-Alpha';
 
 /* ---- float ---- */
 (function () {
@@ -253,6 +253,9 @@ var IDEIASLAB_VERSAO = 'V_0.8.9.6-Alpha';
       var h = document.createElement('b'), p = document.createElement('p'), a = document.createElement('a');
       h.textContent = b.textContent; p.textContent = T[b.dataset.k]; a.href = 'glossario.html'; a.textContent = 'Ver no glossário';
       pop.appendChild(h); pop.appendChild(p); pop.appendChild(a);
+      var G = {'adb': ['guia-adb.html', 'Guia do ADB'], 'bootloader': ['guia-root.html', 'Guia do root'], 'kernel': ['guia-root.html', 'Guia do root'], 'kernelsu': ['guia-root.html', 'Guia do root'], 'recovery': ['guia-root.html', 'Guia do root'], 'twrp': ['guia-root.html', 'Guia do root'], 'flash': ['guia-root.html', 'Guia do root'], 'rom': ['guia-root.html', 'Guia do root'], 'root': ['guia-root.html', 'Guia do root'], 'ota': ['guia-checklist-antes-de-mexer.html', 'Checklist antes de mexer'], 'knox': ['guia-checklist-antes-de-mexer.html', 'Checklist antes de mexer'], 'brick': ['guia-checklist-antes-de-mexer.html', 'Checklist antes de mexer']};
+      var g = G[b.dataset.k];
+      if (g) { var ag = document.createElement('a'); ag.href = g[0]; ag.textContent = g[1]; pop.appendChild(ag); }
       pop.style.width = w + 'px'; pop.style.left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12)) + 'px';
       pop.style.top = abaixo ? (r.bottom + 8) + 'px' : 'auto'; pop.style.bottom = abaixo ? 'auto' : (window.innerHeight - r.top + 8) + 'px';
       pop.classList.add('on');
@@ -272,4 +275,113 @@ var IDEIASLAB_VERSAO = 'V_0.8.9.6-Alpha';
     var s = b.querySelector('small');
     if (s && n) s.textContent = n + ' dicas';
   });
+})();
+
+/* ---- Botão de leitura na barra de cima (ao lado dos três pontinhos) ---- */
+(function () {
+  var barra = document.querySelector('.flutuante-topo'), menu = document.getElementById('menu-btn');
+  if (!barra || !menu) return;
+  var raiz = document.documentElement, CH = 'ideiaslab-leitura';
+  var b = document.createElement('button');
+  b.type = 'button'; b.id = 'ler';
+  b.innerHTML = '<span aria-hidden="true">A</span>';
+  b.setAttribute('aria-pressed', 'false');
+  b.setAttribute('aria-label', 'Aumentar o texto para leitura');
+  barra.insertBefore(b, menu);
+  var nivel = 0;
+  try { nivel = Number(localStorage.getItem(CH)) || 0; } catch (e) {}
+  function pintar() {
+    var rot = ['A', 'A+', 'A++'][nivel];
+    b.firstChild.textContent = rot;
+    b.setAttribute('aria-pressed', nivel ? 'true' : 'false');
+    b.setAttribute('aria-label', nivel ? 'Texto maior. Toque para ' + (nivel === 1 ? 'aumentar mais' : 'voltar ao normal') : 'Aumentar o texto para leitura');
+    if (nivel) raiz.setAttribute('data-leitura', String(nivel)); else raiz.removeAttribute('data-leitura');
+  }
+  b.addEventListener('click', function () {
+    nivel = (nivel + 1) % 3;
+    try { localStorage.setItem(CH, String(nivel)); } catch (e) {}
+    pintar();
+    if (window.ideiasAviso) window.ideiasAviso(nivel ? 'Texto em ' + ['', 'tamanho médio', 'tamanho grande'][nivel] + '. Toque de novo para mudar.' : 'Texto no tamanho normal.');
+  });
+  pintar();
+})();
+
+/* ---- Salvar dicas e guias no próprio aparelho ---- */
+(function () {
+  var CH = 'ideiaslab-salvos';
+  function ler() {
+    try { var l = JSON.parse(localStorage.getItem(CH) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; }
+  }
+  function gravar(l) { try { localStorage.setItem(CH, JSON.stringify(l)); } catch (e) {} }
+  function chave(t) { return location.pathname.split('/').pop() + '#' + t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').slice(0, 60); }
+  var ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+  function botao(card, titulo, texto, link) {
+    var k = chave(titulo), lista = ler(), salvo = lista.some(function (x) { return x.k === k; });
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'salvar'; b.innerHTML = ICO;
+    b.setAttribute('aria-pressed', salvo ? 'true' : 'false');
+    b.setAttribute('aria-label', (salvo ? 'Remover dos salvos: ' : 'Salvar: ') + titulo);
+    b.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var l = ler(), i = l.findIndex(function (x) { return x.k === k; });
+      if (i > -1) { l.splice(i, 1); b.setAttribute('aria-pressed', 'false'); if (window.ideiasAviso) window.ideiasAviso('Removido das suas dicas.'); }
+      else { l.unshift({ k: k, t: titulo, p: texto, u: link, d: new Date().toISOString().slice(0, 10) }); b.setAttribute('aria-pressed', 'true'); if (window.ideiasAviso) window.ideiasAviso('Salvo em Minhas dicas.'); }
+      gravar(l.slice(0, 200));
+    });
+    card.appendChild(b);
+  }
+  document.querySelectorAll('#dicas .cartao, #dica-do-dia .cartao').forEach(function (c) {
+    var h = c.querySelector('h3'), p = c.querySelector('p');
+    if (!h) return;
+    c.classList.add('com-salvar');
+    botao(c, h.textContent.trim(), p ? p.textContent.trim() : '', location.pathname.split('/').pop() + '#dicas');
+  });
+  var guia = document.querySelector('article.guia');
+  if (guia) {
+    var h1 = document.querySelector('main h1'), resumo = document.querySelector('.hero p');
+    if (h1) {
+      var k = chave(h1.textContent), lista = ler(), salvo = lista.some(function (x) { return x.k === k; });
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'salvar-fim'; b.innerHTML = ICO + '<span>' + (salvo ? 'Salvo em Minhas dicas' : 'Salvar este guia') + '</span>';
+      b.setAttribute('aria-pressed', salvo ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        var l = ler(), i = l.findIndex(function (x) { return x.k === k; });
+        if (i > -1) { l.splice(i, 1); b.querySelector('span').textContent = 'Salvar este guia'; b.setAttribute('aria-pressed', 'false'); if (window.ideiasAviso) window.ideiasAviso('Removido das suas dicas.'); }
+        else { l.unshift({ k: k, t: h1.textContent.trim(), p: resumo ? resumo.textContent.trim() : '', u: location.pathname.split('/').pop(), d: new Date().toISOString().slice(0, 10) }); b.querySelector('span').textContent = 'Salvo em Minhas dicas'; b.setAttribute('aria-pressed', 'true'); if (window.ideiasAviso) window.ideiasAviso('Guia salvo em Minhas dicas.'); }
+        gravar(l.slice(0, 200));
+      });
+      var fim = document.querySelector('.guia-fim');
+      if (fim) fim.appendChild(b); else guia.appendChild(b);
+    }
+  }
+  window.ideiasSalvos = { ler: ler, gravar: gravar };
+})();
+
+/* ---- Guias: barra de progresso e sumário dos passos ---- */
+(function () {
+  var guia = document.querySelector('article.guia'), corpo = guia && guia.querySelector('ol');
+  if (!corpo) return;
+  var passos = corpo.querySelectorAll('li');
+  var barra = document.createElement('div');
+  barra.className = 'progresso-leitura'; barra.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(barra);
+  function atualizar() {
+    var r = guia.getBoundingClientRect(), h = r.height, janela = window.innerHeight;
+    var visto = Math.min(Math.max(janela * 0.35 - r.top, 0), h);
+    barra.style.width = (h ? Math.round(visto / h * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', atualizar, { passive: true });
+  window.addEventListener('resize', atualizar);
+  atualizar();
+  if (passos.length < 3) return;
+  var det = document.createElement('details'), sum = document.createElement('summary'), ol = document.createElement('ol');
+  det.className = 'sumario'; sum.textContent = 'Ver os ' + passos.length + ' passos deste guia';
+  passos.forEach(function (li, i) {
+    if (!li.id) li.id = 'passo-' + (i + 1);
+    var a = document.createElement('a'), texto = li.textContent.trim();
+    a.href = '#' + li.id; a.textContent = texto.length > 72 ? texto.slice(0, 72).replace(/\s+\S*$/, '') + '…' : texto;
+    var item = document.createElement('li'); item.appendChild(a); ol.appendChild(item);
+  });
+  det.appendChild(sum); det.appendChild(ol);
+  guia.parentNode.insertBefore(det, guia);
 })();

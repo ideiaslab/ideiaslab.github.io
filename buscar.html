@@ -11,28 +11,12 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13141b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="estilo.css">
-<style>
-.chip {
-    font: inherit; font-size: .9rem; cursor: pointer; padding: 6px 14px; border-radius: 99px;
-    border: 1px solid var(--linha); background: var(--cartao); color: var(--texto);
-  }
-.cartao.alerta { border-left: 4px solid var(--marca); }
-.voltar { display: inline-block; margin-top: 24px; color: var(--destaque-texto); text-decoration: none; }
-/* ====== FORMULÁRIO DE FEEDBACK ====== */
-  .form { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 18px 20px; }
-.form label { display: block; font-size: .9rem; color: var(--suave); margin: 0 0 6px; }
-.form input, .form textarea { width: 100%; font: inherit; color: var(--texto); background: var(--fundo); border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px; margin-bottom: 16px; }
-.form textarea { resize: vertical; min-height: 120px; }
-.form input:focus-visible, .form textarea:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
-.form .botao { border: 0; font: inherit; font-weight: 500; cursor: pointer; }
-.form .aviso { margin: 12px 0 0; }
-</style>
 <script>try{var t=localStorage.getItem("ideiaslab-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Syne:wght@800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Novidades do IdeiasLab" href="https://ideiaslab.github.io/feed.xml">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta property="og:type" content="website">
@@ -41,9 +25,10 @@
 <meta property="og:title" content="Buscar | IdeiasLab">
 <meta property="og:description" content="Busca em dicas, curiosidades, glossário e guias.">
 <meta property="og:url" content="https://ideiaslab.github.io/buscar.html">
-<meta property="og:image" content="https://ideiaslab.github.io/og-image.jpg">
+<meta property="og:image" content="https://ideiaslab.github.io/og/buscar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Buscar | IdeiasLab">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -57,20 +42,22 @@
   <a href="feedback.html" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Dar feedback</span></a>
   <a href="feedbacks.html" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Ver feedbacks</span></a>
   <a href="https://www.instagram.com/1_bryan_14/" target="_blank" rel="noopener noreferrer" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram do autor</span></a>
-  <a class="versao" href="novidades.html" style="--i:3">V_0.8.9.5-Alpha</a>
+  <a class="versao" href="novidades.html" style="--i:3">V_0.9.0-Alpha</a>
 </nav>
 <div class="pagina">
 
   <div class="menu-veu" id="menu-veu" aria-hidden="true"></div>
 <nav class="menu-baixo" id="menu-baixo-painel" aria-label="Mais seções">
-  <a href="glossario.html" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span><b>Glossário</b><small>Termos explicados</small></span></a>
-  <a href="guias.html" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Guias</b><small>Passo a passo</small></span></a>
-  <a href="quiz.html" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span><b>Quiz</b><small>Teste seus conhecimentos</small></span></a>
-  <a href="ferramentas.html" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span><span><b>Ferramentas</b><small>Diagnóstico, bateria e senhas</small></span></a>
-  <a href="linha-do-tempo.html" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><b>Linha do tempo</b><small>A história dos celulares</small></span></a>
-  <a href="buscar.html" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><span><b>Buscar</b><small>Dicas, termos e guias</small></span></a>
-  <a href="#compartilhar" id="compartilhar-site" role="button" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span><b>Compartilhar o site</b><small>Envie para alguém</small></span></a>
-  <a href="#instalar" id="instalar" role="button" style="--i:7"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
+  <a href="comecar.html" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h13l-2 4 2 4H5"/></svg></span><span><b>Comece por aqui</b><small>A trilha de 5 passos</small></span></a>
+  <a href="salvos.html" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span><b>Minhas dicas</b><small>O que você salvou</small></span></a>
+  <a href="glossario.html" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span><b>Glossário</b><small>Termos explicados</small></span></a>
+  <a href="guias.html" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Guias</b><small>Passo a passo</small></span></a>
+  <a href="quiz.html" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span><b>Quiz</b><small>Teste seus conhecimentos</small></span></a>
+  <a href="ferramentas.html" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span><span><b>Ferramentas</b><small>Diagnóstico, bateria e senhas</small></span></a>
+  <a href="linha-do-tempo.html" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><b>Linha do tempo</b><small>A história dos celulares</small></span></a>
+  <a href="buscar.html" style="--i:7"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><span><b>Buscar</b><small>Dicas, termos e guias</small></span></a>
+  <a href="#compartilhar" id="compartilhar-site" role="button" style="--i:8"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span><b>Compartilhar o site</b><small>Envie para alguém</small></span></a>
+  <a href="#instalar" id="instalar" role="button" style="--i:9"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
 </nav>
 <div class="flutuante" role="navigation" aria-label="Menu principal">
     <a class="item" href="index.html#dicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Dicas</span></a>
@@ -89,12 +76,21 @@
   <main id="conteudo" tabindex="-1">
     <div class="hero">
       <h1>Buscar</h1>
-      <p>Ache dicas, curiosidades, termos do glossário e guias.</p>
+      <p>Ache dicas, curiosidades, termos do glossário, guias e páginas do site.</p>
     </div>
     <section>
       <input class="busca" id="q" type="search" placeholder="Digite uma palavra, como bateria ou root" aria-label="Buscar no site" autocomplete="off">
-      <div><button class="sug" type="button">bateria</button><button class="sug" type="button">root</button><button class="sug" type="button">câmera</button><button class="sug" type="button">segurança</button><button class="sug" type="button">armazenamento</button></div>
-      <p class="aviso" id="msg" role="status" style="margin:12px 0"></p>
+      <div class="filtros-busca" id="tipos" role="group" aria-label="Filtrar por tipo">
+        <button class="chip" type="button" data-tipo="todos" aria-pressed="true">Tudo</button>
+        <button class="chip" type="button" data-tipo="Dica" aria-pressed="false">Dicas</button>
+        <button class="chip" type="button" data-tipo="Curiosidade" aria-pressed="false">Curiosidades</button>
+        <button class="chip" type="button" data-tipo="Glossário" aria-pressed="false">Glossário</button>
+        <button class="chip" type="button" data-tipo="Guia" aria-pressed="false">Guias</button>
+        <button class="chip" type="button" data-tipo="Página" aria-pressed="false">Páginas</button>
+      </div>
+      <div class="hist" id="hist" hidden></div>
+      <p class="aviso" id="msg" role="status">Carregando o índice…</p>
+      <div class="sugestoes" id="sugestoes"><span class="aviso">Tente:</span> <button class="sug" type="button">bateria</button><button class="sug" type="button">root</button><button class="sug" type="button">câmera</button><button class="sug" type="button">segurança</button><button class="sug" type="button">armazenamento</button><button class="sug" type="button">backup</button></div>
       <div id="resultados"></div>
     </section>
     <a class="voltar" href="index.html">← Voltar ao início</a>
@@ -102,78 +98,136 @@
   <script>
 (function () {
   var q = document.getElementById('q'), msg = document.getElementById('msg'), res = document.getElementById('resultados');
+  var sugestoes = document.getElementById('sugestoes'), hist = document.getElementById('hist'), chips = document.querySelectorAll('#tipos .chip');
   if (!q || !msg || !res) return;
-  var D = [], pronto = false;
+  var D = [], pronto = false, tipo = 'todos', CH = 'ideiaslab-buscas';
   function n(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function curto(s, m) { return s.length > m ? s.slice(0, m).replace(/\s+\S*$/, '') + '…' : s; }
-  function add(tipo, titulo, texto, link) {
-    if (titulo) D.push([tipo, titulo.trim(), (texto || '').trim(), link]);
+  function add(tipoGrupo, rotulo, titulo, texto, link) {
+    if (titulo) D.push({ g: tipoGrupo, r: rotulo, t: titulo.trim(), p: (texto || '').trim(), u: link });
   }
   function ler(url, f) {
-    return fetch(url).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      return r.text();
-    }).then(function (t) {
-      f(new DOMParser().parseFromString(t, 'text/html'));
-    }).catch(function () {});
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (t) { f(new DOMParser().parseFromString(t, 'text/html')); }).catch(function () {});
   }
   Promise.all([
     ler('index.html', function (d) {
       d.querySelectorAll('#dicas .cartao').forEach(function (c) {
         var rot = c.querySelector('.data'), h = c.querySelector('h3'), p = c.querySelector('p');
-        add('Dica · ' + (rot ? rot.textContent.trim() : 'Geral'), h && h.textContent, p && p.textContent, 'index.html#dicas');
+        add('Dica', rot ? rot.textContent.trim() : 'Dica', h && h.textContent, p && p.textContent, 'index.html#dicas');
       });
       d.querySelectorAll('#curiosidades .cartao').forEach(function (c) {
         var p = c.querySelector('p');
-        add('Curiosidade', p && p.textContent, '', 'index.html#curiosidades');
+        add('Curiosidade', 'Curiosidade', p && p.textContent, '', 'index.html#curiosidades');
       });
     }),
     ler('glossario.html', function (d) {
       d.querySelectorAll('#lista .cartao').forEach(function (c) {
         var h = c.querySelector('h3'), p = c.querySelector('p');
-        add('Glossário', h && h.textContent, p && p.textContent, 'glossario.html');
+        add('Glossário', 'Glossário', h && h.textContent, p && p.textContent, 'glossario.html');
       });
     }),
     ler('guias.html', function (d) {
       d.querySelectorAll('main a.cartao').forEach(function (a) {
         var h = a.querySelector('h3'), p = a.querySelector('p'), rot = a.querySelector('.data');
-        add('Guia · ' + (rot ? rot.textContent.trim() : 'Passo a passo'), h && h.textContent, p && p.textContent, a.getAttribute('href'));
+        add('Guia', rot ? rot.textContent.trim() : 'Guia', h && h.textContent, p && p.textContent, a.getAttribute('href'));
       });
     })
   ]).then(function () {
-    return fetch('dados.json').then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    }).then(function (j) {
-      (j.paginas || []).forEach(function (x) { add(x.tipo, x.titulo, x.texto, x.link); });
-    }).catch(function () {});
+    return fetch('dados.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { (j.paginas || []).forEach(function (x) { add('Página', x.tipo, x.titulo, x.texto, x.link); }); })
+      .catch(function () {});
   }).then(function () { pronto = true; buscar(); });
+
+  /* marca as palavras achadas, mesmo com acento diferente */
+  function marcar(texto, termos) {
+    var base = texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), mapa = [], i, atual = '';
+    for (i = 0; i < texto.length; i++) {
+      var c = texto[i].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      for (var k = 0; k < c.length; k++) { mapa.push(i); }
+    }
+    var frag = document.createDocumentFragment(), ult = 0, achados = [];
+    termos.forEach(function (t) {
+      var de = 0, p;
+      while ((p = base.indexOf(t, de)) > -1) { achados.push([mapa[p], mapa[p + t.length - 1] + 1]); de = p + t.length; }
+    });
+    achados.sort(function (a, b) { return a[0] - b[0]; });
+    achados.forEach(function (r) {
+      if (r[0] < ult) return;
+      if (r[0] > ult) frag.appendChild(document.createTextNode(texto.slice(ult, r[0])));
+      var m = document.createElement('mark'); m.textContent = texto.slice(r[0], r[1]); frag.appendChild(m);
+      ult = r[1];
+    });
+    if (ult < texto.length) frag.appendChild(document.createTextNode(texto.slice(ult)));
+    return frag;
+  }
+
+  function recentes() {
+    try { var l = JSON.parse(localStorage.getItem(CH) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; }
+  }
+  function guardar(t) {
+    if (t.length < 3) return;
+    var l = recentes().filter(function (x) { return x !== t; });
+    l.unshift(t);
+    try { localStorage.setItem(CH, JSON.stringify(l.slice(0, 5))); } catch (e) {}
+    pintarHist();
+  }
+  function pintarHist() {
+    var l = recentes();
+    hist.textContent = '';
+    hist.hidden = !l.length;
+    if (!l.length) return;
+    var rot = document.createElement('span'); rot.textContent = 'Buscas recentes:'; hist.appendChild(rot);
+    l.forEach(function (t) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+      b.addEventListener('click', function () { q.value = t; buscar(); guardar(t); q.focus(); });
+      hist.appendChild(b);
+    });
+  }
+
   function buscar() {
-    var termos = n(q.value.trim()).split(/\s+/).filter(Boolean);
+    var bruto = q.value.trim(), termos = n(bruto).split(/\s+/).filter(Boolean);
     res.textContent = '';
-    if (!termos.length) { msg.textContent = 'Digite uma palavra para buscar em dicas, curiosidades, glossário e guias.'; return; }
+    sugestoes.hidden = !!termos.length;
+    if (!termos.length) { msg.textContent = pronto ? 'Digite uma palavra ou escolha uma sugestão.' : 'Carregando o índice…'; return; }
     if (!D.length) { msg.textContent = pronto ? 'Não consegui carregar o índice da busca. Tente de novo.' : 'Carregando o índice…'; return; }
     var ach = D.filter(function (d) {
-      var alvo = n(d[1] + ' ' + d[2]);
+      if (tipo !== 'todos' && d.g !== tipo) return false;
+      var alvo = n(d.t + ' ' + d.p + ' ' + d.r);
       return termos.every(function (t) { return alvo.indexOf(t) > -1; });
     });
-    msg.textContent = ach.length ? ach.length + (ach.length === 1 ? ' resultado' : ' resultados') : 'Nada encontrado. Tente outra palavra.';
+    msg.textContent = ach.length ? ach.length + (ach.length === 1 ? ' resultado' : ' resultados') + (tipo !== 'todos' ? ' em ' + tipo : '') : 'Nada encontrado' + (tipo !== 'todos' ? ' em ' + tipo : '') + '. Tente outra palavra.';
     ach.slice(0, 40).forEach(function (d) {
       var a = document.createElement('a'), t = document.createElement('span'), h = document.createElement('h3'), p = document.createElement('p');
-      a.className = 'cartao resultado visto'; a.href = d[3]; t.className = 'data'; t.textContent = d[0];
-      h.textContent = d[1]; p.textContent = curto(d[2], 140);
+      a.className = 'cartao resultado visto'; a.href = d.u; t.className = 'data'; t.textContent = d.r;
+      h.appendChild(marcar(d.t, termos)); p.appendChild(marcar(curto(d.p, 150), termos));
       a.appendChild(t); a.appendChild(h); a.appendChild(p); res.appendChild(a);
     });
   }
-  q.addEventListener('input', buscar);
+
+  var timer;
+  q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(buscar, 90); });
+  q.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); buscar(); guardar(q.value.trim()); }
+  });
+  q.addEventListener('blur', function () { if (q.value.trim().length > 2) guardar(q.value.trim()); });
   document.querySelectorAll('.sug').forEach(function (b) {
-    b.addEventListener('click', function () { q.value = b.textContent; buscar(); q.focus(); });
+    b.addEventListener('click', function () { q.value = b.textContent; buscar(); guardar(b.textContent); q.focus(); });
+  });
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      tipo = c.dataset.tipo;
+      chips.forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
+      buscar();
+    });
   });
   var inicial = new URLSearchParams(location.search).get('q');
   if (inicial) q.value = inicial;
+  pintarHist();
   buscar();
 })();
 </script>
+
 
   <footer>
     <span>© 2026 Lincoln Bryan. Todos os direitos reservados.</span>

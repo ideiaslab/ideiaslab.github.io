@@ -11,28 +11,12 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13141b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="estilo.css">
-<style>
-.chip {
-    font: inherit; font-size: .9rem; cursor: pointer; padding: 6px 14px; border-radius: 99px;
-    border: 1px solid var(--linha); background: var(--cartao); color: var(--texto);
-  }
-.cartao.alerta { border-left: 4px solid var(--marca); }
-.voltar { display: inline-block; margin-top: 24px; color: var(--destaque-texto); text-decoration: none; }
-/* ====== FORMULÁRIO DE FEEDBACK ====== */
-  .form { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 18px 20px; }
-.form label { display: block; font-size: .9rem; color: var(--suave); margin: 0 0 6px; }
-.form input, .form textarea { width: 100%; font: inherit; color: var(--texto); background: var(--fundo); border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px; margin-bottom: 16px; }
-.form textarea { resize: vertical; min-height: 120px; }
-.form input:focus-visible, .form textarea:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
-.form .botao { border: 0; font: inherit; font-weight: 500; cursor: pointer; }
-.form .aviso { margin: 12px 0 0; }
-</style>
 <script>try{var t=localStorage.getItem("ideiaslab-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Syne:wght@800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Novidades do IdeiasLab" href="https://ideiaslab.github.io/feed.xml">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta property="og:type" content="website">
@@ -41,9 +25,10 @@
 <meta property="og:title" content="Novidades de Versão | IdeiasLab">
 <meta property="og:description" content="O que mudou no IdeiasLab a cada versão.">
 <meta property="og:url" content="https://ideiaslab.github.io/novidades.html">
-<meta property="og:image" content="https://ideiaslab.github.io/og-image.jpg">
+<meta property="og:image" content="https://ideiaslab.github.io/og/novidades.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Novidades de Versão | IdeiasLab">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -57,20 +42,22 @@
   <a href="feedback.html" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Dar feedback</span></a>
   <a href="feedbacks.html" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Ver feedbacks</span></a>
   <a href="https://www.instagram.com/1_bryan_14/" target="_blank" rel="noopener noreferrer" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram do autor</span></a>
-  <a class="versao" href="novidades.html" style="--i:3">V_0.8.9.5-Alpha</a>
+  <a class="versao" href="novidades.html" style="--i:3">V_0.9.0-Alpha</a>
 </nav>
 <div class="pagina">
 
   <div class="menu-veu" id="menu-veu" aria-hidden="true"></div>
 <nav class="menu-baixo" id="menu-baixo-painel" aria-label="Mais seções">
-  <a href="glossario.html" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span><b>Glossário</b><small>Termos explicados</small></span></a>
-  <a href="guias.html" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Guias</b><small>Passo a passo</small></span></a>
-  <a href="quiz.html" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span><b>Quiz</b><small>Teste seus conhecimentos</small></span></a>
-  <a href="ferramentas.html" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span><span><b>Ferramentas</b><small>Diagnóstico, bateria e senhas</small></span></a>
-  <a href="linha-do-tempo.html" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><b>Linha do tempo</b><small>A história dos celulares</small></span></a>
-  <a href="buscar.html" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><span><b>Buscar</b><small>Dicas, termos e guias</small></span></a>
-  <a href="#compartilhar" id="compartilhar-site" role="button" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span><b>Compartilhar o site</b><small>Envie para alguém</small></span></a>
-  <a href="#instalar" id="instalar" role="button" style="--i:7"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
+  <a href="comecar.html" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h13l-2 4 2 4H5"/></svg></span><span><b>Comece por aqui</b><small>A trilha de 5 passos</small></span></a>
+  <a href="salvos.html" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span><b>Minhas dicas</b><small>O que você salvou</small></span></a>
+  <a href="glossario.html" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span><b>Glossário</b><small>Termos explicados</small></span></a>
+  <a href="guias.html" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>Guias</b><small>Passo a passo</small></span></a>
+  <a href="quiz.html" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span><b>Quiz</b><small>Teste seus conhecimentos</small></span></a>
+  <a href="ferramentas.html" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span><span><b>Ferramentas</b><small>Diagnóstico, bateria e senhas</small></span></a>
+  <a href="linha-do-tempo.html" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><b>Linha do tempo</b><small>A história dos celulares</small></span></a>
+  <a href="buscar.html" style="--i:7"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><span><b>Buscar</b><small>Dicas, termos e guias</small></span></a>
+  <a href="#compartilhar" id="compartilhar-site" role="button" style="--i:8"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span><b>Compartilhar o site</b><small>Envie para alguém</small></span></a>
+  <a href="#instalar" id="instalar" role="button" style="--i:9"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span><b>Instalar como app</b><small>Ícone na tela inicial</small></span></a>
 </nav>
 <div class="flutuante" role="navigation" aria-label="Menu principal">
     <a class="item" href="index.html#dicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Dicas</span></a>
@@ -92,7 +79,8 @@
       <p>O que mudou no site a cada versão.</p>
     </div>
     <section>
-      <article class="cartao dica-dia"><span class="data">V_0.8.9.6-Alpha</span><p>O JavaScript comum saiu das páginas e virou um arquivo só (site.js), e a versão agora aparece num lugar só. Cada guia ganhou página própria, com endereço para compartilhar e dados estruturados para o Google. A busca monta o índice sozinha a partir das páginas. Entraram sitemap.xml, robots.txt e dados estruturados no site. A página inicial ganhou 12 dicas e 6 curiosidades novas, contagem automática dos temas e link de pular para o conteúdo. Também corrigi erros de texto, o título repetido e os números da página Sobre.</p></article>
+      <article class="cartao dica-dia"><span class="data">V_0.9.0-Alpha</span><p>O menu de baixo ganhou "Comece por aqui" e "Minhas dicas". A barra de cima ganhou um botão de leitura, com três tamanhos de texto, e os guias ganharam barra de progresso, sumário dos passos e estilo de impressão. Entraram cinco guias novos, com tempo, nível de risco e "se der errado". Também chegaram a checklist de segurança, a trilha de 5 passos, o feed RSS, filtros na busca e no quiz, filtro por nível nas dicas, destaque do termo buscado, salvar dicas e guias no aparelho, comparador de carregadores e o botão de copiar o resultado das calculadoras. Cada página passou a ter a sua própria imagem de compartilhamento.</p></article>
+      <article class="cartao"><span class="data">V_0.8.9.6-Alpha</span><p>O JavaScript comum saiu das páginas e virou um arquivo só (site.js), e a versão agora aparece num lugar só. Cada guia ganhou página própria, com endereço para compartilhar e dados estruturados para o Google. A busca monta o índice sozinha a partir das páginas. Entraram sitemap.xml, robots.txt e dados estruturados no site. A página inicial ganhou 12 dicas e 6 curiosidades novas, contagem automática dos temas e link de pular para o conteúdo. Também corrigi erros de texto, o título repetido e os números da página Sobre.</p></article>
       <article class="cartao"><span class="data">V_0.8.9.5-Alpha</span><p>Entraram o Quiz com sequência de dias, a página Meu celular, a Busca, o compartilhar do site e o instalar como app, além do rodapé com créditos e WhatsApp. A página inicial ganhou ilustração, carrossel de temas, Termo do dia, dica como imagem, “essa dica ajudou?” e a caixa de tópicos com os novos temas Segurança, Armazenamento e Câmera. Chegaram o Diagnóstico guiado, a Linha do tempo e as Ferramentas, com calculadoras de bateria, espaço e internet, gerador de senhas, testes de toque e de áudio e o atalho para abrir o WhatsApp sem salvar o contato. O logo agora se move para o canto ao rolar, o site funciona offline, os termos do glossário são clicáveis nos guias e os links ganharam prévia. As páginas Sobre e Projetos foram ampliadas.</p></article>
       <article class="cartao"><span class="data">V_0.7.3-Alpha</span><p>O menu de cima ganhou as mesmas animações do de baixo, com escurecimento do fundo e os 3 pontinhos virando X. O botão de claro e escuro também ganhou animação, e a troca de tema agora tem uma transição em círculo. O modo escuro passou a ter uma paleta grafite, com azul mais fechado. Os títulos ganharam novas fontes e os guias passaram a ter números grandes com contorno. Os feedbacks ficaram prontos para serem salvos de verdade, com aprovação antes de aparecerem.</p></article>
       <article class="cartao"><span class="data">V_0.6.3-Alpha</span><p>Foi adicionado um glossário, guias e novidades de versão. Você acessa pela barra inferior, em “Menu”, com os 3 traços. Também entraram a Dica do dia na página inicial, o número da versão no menu de cima e os 3 pontinhos no botão desse menu.</p></article>
