@@ -1,6 +1,6 @@
 /* IdeiasLab — JavaScript comum a todas as páginas.
    Mude a versão só aqui: ela aparece no menu de todas as páginas. */
-var IDEIASLAB_VERSAO = 'V_0.9.8.7-Alpha';
+var IDEIASLAB_VERSAO = 'V_0.9.8.8-Alpha';
 
 /* ---- float ---- */
 (function () {
@@ -121,11 +121,17 @@ var IDEIASLAB_VERSAO = 'V_0.9.8.7-Alpha';
 (function () {
   var btn = document.getElementById('menu-baixo'), painel = document.getElementById('menu-baixo-painel'), veu = document.getElementById('menu-veu'), barra = document.querySelector('.flutuante');
   if (!btn || !painel || !barra) return;
+  var largo = window.matchMedia('(min-width: 900px)');
   function abrir() {
     var b = btn.getBoundingClientRect(), r = barra.getBoundingClientRect(), w = window.innerWidth, dir = Math.max(12, w - r.right);
-    painel.style.bottom = (window.innerHeight - r.top + 10) + 'px';
-    painel.style.right = dir + 'px';
-    painel.style.transformOrigin = 'calc(100% - ' + Math.max(0, (w - dir) - (b.left + b.width / 2)) + 'px) 100%';
+    if (largo.matches) {
+      /* no computador o painel abre para baixo da barra de cima, em duas colunas (CSS) */
+      painel.style.bottom = ''; painel.style.right = ''; painel.style.transformOrigin = '';
+    } else {
+      painel.style.bottom = (window.innerHeight - r.top + 10) + 'px';
+      painel.style.right = dir + 'px';
+      painel.style.transformOrigin = 'calc(100% - ' + Math.max(0, (w - dir) - (b.left + b.width / 2)) + 'px) 100%';
+    }
     painel.classList.add('aberta'); veu.classList.add('aberta');
     btn.setAttribute('aria-expanded', 'true');
   }
@@ -139,6 +145,14 @@ var IDEIASLAB_VERSAO = 'V_0.9.8.7-Alpha';
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && painel.classList.contains('aberta')) { fechar(); btn.focus(); } });
   window.addEventListener('scroll', fechar, { passive: true });
   window.addEventListener('resize', fechar);
+  /* marca no painel a pagina em que a pessoa esta */
+  (function () {
+    var aqui = (location.pathname.split('/').pop() || 'index.html');
+    painel.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href').split('#')[0].split('/').pop();
+      if (h && h === aqui) a.setAttribute('aria-current', 'page');
+    });
+  })();
 })();
 
 /* ---- share ---- */

@@ -787,3 +787,38 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 :root[data-theme="dark"] #modulos .trilho .marco:nth-child(3n+1) { --cor-card: #8ab4ff; --cor-fundo: rgba(47,91,255,.28); }
 :root[data-theme="dark"] #modulos .trilho .marco:nth-child(3n+2) { --cor-card: #ffd84a; --cor-fundo: rgba(255,216,74,.2); }
 :root[data-theme="dark"] #modulos .trilho .marco:nth-child(3n) { --cor-card: #6cd9a0; --cor-fundo: rgba(47,191,113,.24); }
+
+/* ====== v0.9.8.8: no computador o menu abre para baixo e em duas colunas ====== */
+@media screen and (min-width: 900px) {
+  #menu-baixo-painel {
+    top: 84px !important;
+    bottom: auto !important;
+    left: 50% !important;
+    right: auto !important;
+    translate: -50% 0;
+    width: min(640px, calc(100vw - 48px));
+    max-height: calc(100dvh - 108px);
+    padding: 10px;
+    border-radius: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, auto);
+    gap: 2px 6px;
+    align-content: start;
+    transform-origin: 50% 0 !important;
+    transform: translateY(-10px) scale(.97);
+  }
+  #menu-baixo-painel.aberta { transform: none; }
+  #menu-baixo-painel a { padding: 9px 10px; border-radius: 16px; }
+  #menu-baixo-painel .ico { width: 42px; height: 42px; }
+  #menu-baixo-painel b { font-size: .92rem; }
+  #menu-baixo-painel small { font-size: .74rem; }
+}
+
+/* ====== v0.9.8.8: fundo mais firme no painel do menu e destaque da pagina atual ====== */
+.menu-baixo { background: color-mix(in srgb, var(--fundo) 90%, transparent); }
+
+.menu-baixo a[aria-current="page"] { background: var(--nav-ativo); }
+.menu-baixo a[aria-current="page"] b { font-weight: 800; }
+.menu-baixo a[aria-current="page"] .ico { background: var(--destaque); color: #fff; }

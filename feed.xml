@@ -6,7 +6,14 @@
   <description>As notas de cada versão do site IdeiasLab.</description>
   <language>pt-BR</language>
   <atom:link href="https://ideiaslab.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Wed, 16 Dec 2026 19:30:00 -0300</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 21:00:00 -0300</lastBuildDate>
+  <item>
+    <title>V_0.9.8.8-Alpha: menu do computador para baixo, em duas colunas</title>
+    <link>https://ideiaslab.github.io/novidades.html#v0988</link>
+    <guid>https://ideiaslab.github.io/novidades.html#v0988</guid>
+    <pubDate>Wed, 16 Dec 2026 21:00:00 -0300</pubDate>
+    <description>O menu do computador abre para baixo da barra de cima, em duas colunas, e a pagina de erro saiu da busca.</description>
+  </item>
   <item>
     <title>V_0.9.8.7-Alpha: cartoes de Projetos coloridos e versao sempre certa</title>
     <link>https://ideiaslab.github.io/novidades.html#v0987</link>
