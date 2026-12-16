@@ -1,6 +1,6 @@
 /* IdeiasLab — JavaScript comum a todas as páginas.
    Mude a versão só aqui: ela aparece no menu de todas as páginas. */
-var IDEIASLAB_VERSAO = 'V_0.9.8.6-Alpha';
+var IDEIASLAB_VERSAO = 'V_0.9.8.7-Alpha';
 
 /* ---- float ---- */
 (function () {
@@ -244,6 +244,15 @@ var IDEIASLAB_VERSAO = 'V_0.9.8.6-Alpha';
 /* Mostra a versão em todos os lugares que usam a classe .versao */
 (function () {
   document.querySelectorAll('.versao').forEach(function (el) { el.textContent = IDEIASLAB_VERSAO; });
+})();
+
+/* Busca a versão publicada, para o menu não ficar com o número antigo guardado no cache */
+(function () {
+  if (!window.fetch) return;
+  fetch('versao.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j || !j.versao) return;
+    document.querySelectorAll('.versao').forEach(function (el) { el.textContent = j.versao; });
+  }).catch(function () {});
 })();
 
 /* ---- Termos do glossÃ¡rio clicÃ¡veis nos guias ---- */

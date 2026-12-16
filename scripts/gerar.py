@@ -79,7 +79,7 @@ def sitemap():
 # ---------- service worker ----------
 def sw():
     versao = 'ideiaslab-' + datetime.datetime.now().strftime('%Y%m%d%H%M')
-    extras = ['estilo.min.css', 'site.min.js', 'feedback-config.js', 'dados.json', 'manifest.webmanifest',
+    extras = ['estilo.min.css', 'site.min.js', 'feedback-config.js', 'dados.json', 'versao.json', 'manifest.webmanifest',
               'icon-180.png', 'icon-192.png', 'icon-512.png', 'og-image.jpg']
     arquivos = ['./'] + paginas() + extras
     lista = ', '.join('"%s"' % a for a in arquivos)
@@ -273,9 +273,20 @@ def minificar():
     print('site.js %d -> %d bytes' % (len(js.encode()), len(novo_js.encode())))
 
 
+def versao_json():
+    js = (SITE / 'site.js').read_text(encoding='utf-8')
+    m = re.search(r"IDEIASLAB_VERSAO = '([^']+)'", js)
+    if not m:
+        print('versao.json: versao nao encontrada em site.js')
+        return
+    (SITE / 'versao.json').write_text('{\n "versao": "%s"\n}\n' % m.group(1), encoding='utf-8')
+    print('versao.json:', m.group(1))
+
+
 def main():
     sitemap()
     og()
+    versao_json()
     minificar()
     sw()
 

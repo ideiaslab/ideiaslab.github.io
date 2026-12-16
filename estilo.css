@@ -762,3 +762,28 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .pagina main > .cartao, .pagina main > article.cartao, .pagina main > .sumario, .pagina main > .guia-proximo { max-width: 880px; }
   .guia li { max-width: 72ch; }
 }
+
+/* ====== v0.9.8.7: cartoes de Projetos, uma cor por card ====== */
+#modulos .trilho .marco {
+  display: grid; grid-template-columns: 44px 1fr; gap: 2px 14px; align-items: start;
+  padding: 16px; border-radius: 14px; border: 1px solid var(--linha);
+  border-left: 4px solid var(--cor-card, var(--destaque));
+  color: var(--texto); text-decoration: none;
+}
+#modulos .trilho .marco .ico { grid-row: 1 / span 3; width: 44px; height: 44px; margin: 0; border-radius: 12px; color: var(--cor-card, var(--destaque)); background: var(--cor-fundo, rgba(47,91,255,.14)); }
+#modulos .trilho .marco .ico svg { width: 22px; height: 22px; max-width: 22px; max-height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#modulos .trilho .marco > *:not(.ico) { grid-column: 2; min-width: 0; }
+#modulos .trilho .marco .selo { justify-self: start; margin: 0 0 4px; background: var(--cor-fundo, rgba(47,91,255,.14)); color: var(--cor-card, var(--destaque)); }
+#modulos .trilho .marco h3 { margin: 0; font-size: 1.02rem; line-height: 1.25; }
+#modulos .trilho .marco p { font-size: .9rem; line-height: 1.45; margin: 2px 0 0; }
+#modulos .trilho .marco:nth-child(3n+1) { --cor-card: #2f5bff; --cor-fundo: rgba(47,91,255,.14); }
+#modulos .trilho .marco:nth-child(3n+2) { --cor-card: #a86b00; --cor-fundo: rgba(255,216,74,.3); }
+#modulos .trilho .marco:nth-child(3n) { --cor-card: #1f8f56; --cor-fundo: rgba(47,191,113,.18); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #modulos .trilho .marco:nth-child(3n+1) { --cor-card: #8ab4ff; --cor-fundo: rgba(47,91,255,.28); }
+  :root:not([data-theme="light"]) #modulos .trilho .marco:nth-child(3n+2) { --cor-card: #ffd84a; --cor-fundo: rgba(255,216,74,.2); }
+  :root:not([data-theme="light"]) #modulos .trilho .marco:nth-child(3n) { --cor-card: #6cd9a0; --cor-fundo: rgba(47,191,113,.24); }
+}
+:root[data-theme="dark"] #modulos .trilho .marco:nth-child(3n+1) { --cor-card: #8ab4ff; --cor-fundo: rgba(47,91,255,.28); }
+:root[data-theme="dark"] #modulos .trilho .marco:nth-child(3n+2) { --cor-card: #ffd84a; --cor-fundo: rgba(255,216,74,.2); }
+:root[data-theme="dark"] #modulos .trilho .marco:nth-child(3n) { --cor-card: #6cd9a0; --cor-fundo: rgba(47,191,113,.24); }
