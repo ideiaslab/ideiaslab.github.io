@@ -79,7 +79,7 @@ def sitemap():
 # ---------- service worker ----------
 def sw():
     versao = 'ideiaslab-' + datetime.datetime.now().strftime('%Y%m%d%H%M')
-    extras = ['estilo.min.css', 'site.min.js', 'feedback-config.js', 'dados.json', 'versao.json', 'manifest.webmanifest',
+    extras = ['estilo.min.css', 'site.min.js', 'feedback-config.js', 'dados.json', 'versao.json', 'busca.json', 'manifest.webmanifest',
               'icon-180.png', 'icon-192.png', 'icon-512.png', 'og-image.jpg']
     arquivos = ['./'] + paginas() + extras
     lista = ', '.join('"%s"' % a for a in arquivos)
@@ -115,7 +115,10 @@ ROT = {'index.html': 'DICAS E PROJETOS', '404.html': 'PÁGINA NÃO ENCONTRADA',
        'linha-do-tempo.html': 'LINHA DO TEMPO', 'feedback.html': 'FEEDBACK', 'feedbacks.html': 'FEEDBACKS',
        'comecar.html': 'COMECE POR AQUI', 'salvos.html': 'MINHAS DICAS',
        'checklist-seguranca.html': 'SEGURANÇA', 'mitos.html': 'MITOS E VERDADES',
-       'comprar-usado.html': 'ANTES DE COMPRAR', 'dica-da-semana.html': 'DICA DA SEMANA'}
+       'comprar-usado.html': 'ANTES DE COMPRAR', 'dica-da-semana.html': 'DICA DA SEMANA',
+       'temas.html': 'TEMAS', 'tema-bateria.html': 'BATERIA E ENERGIA',
+       'tema-espaco.html': 'ESPAÇO E VELOCIDADE', 'tema-seguranca.html': 'SEGURANÇA E BACKUP',
+       'tema-sistema.html': 'SISTEMA E MANUTENÇÃO', 'tema-camera-tela.html': 'CÂMERA, TELA E ACESSÓRIOS'}
 
 
 def og():
@@ -283,11 +286,30 @@ def versao_json():
     print('versao.json:', m.group(1))
 
 
+# ---------- indice de busca no texto dos guias ----------
+def indice_busca():
+    """Grava busca.json com o texto dos passos de cada guia (usado por buscar.html)."""
+    import html
+    import json
+    itens = {}
+    for p in sorted(SITE.glob('guia-*.html')):
+        t = p.read_text(encoding='utf-8')
+        m = re.search(r'<article class="cartao guia">(.*?)</article>', t, re.S)
+        if not m:
+            continue
+        texto = re.sub(r'<[^>]+>', ' ', m.group(1))
+        texto = ' '.join(html.unescape(texto).split())
+        itens[p.name] = texto
+    (SITE / 'busca.json').write_text(json.dumps(itens, ensure_ascii=False, indent=' '), encoding='utf-8')
+    print('busca.json:', len(itens), 'guias')
+
+
 def main():
     sitemap()
     og()
     versao_json()
     minificar()
+    indice_busca()
     sw()
 
 

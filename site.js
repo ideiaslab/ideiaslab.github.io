@@ -1,6 +1,6 @@
 /* IdeiasLab — JavaScript comum a todas as páginas.
    Mude a versão só aqui: ela aparece no menu de todas as páginas. */
-var IDEIASLAB_VERSAO = 'V_0.9.8.8-Alpha';
+var IDEIASLAB_VERSAO = 'V_0.9.8.9-Alpha';
 
 /* ---- float ---- */
 (function () {
@@ -152,6 +152,11 @@ var IDEIASLAB_VERSAO = 'V_0.9.8.8-Alpha';
       var h = a.getAttribute('href').split('#')[0].split('/').pop();
       if (h && h === aqui) a.setAttribute('aria-current', 'page');
     });
+    if (!painel.querySelector('a[aria-current="page"]')) {
+      var secao = /^tema/.test(aqui) ? 'temas.html' : (/^guia-/.test(aqui) ? 'guias.html' : '');
+      var linkSecao = secao && painel.querySelector('a[href="' + secao + '"]');
+      if (linkSecao) linkSecao.setAttribute('aria-current', 'page');
+    }
   })();
 })();
 
@@ -408,6 +413,7 @@ var IDEIASLAB_VERSAO = 'V_0.9.8.8-Alpha';
   var guia = document.querySelector('article.guia'), corpo = guia && guia.querySelector('ol');
   if (!corpo) return;
   var passos = corpo.querySelectorAll('li');
+  document.body.classList.add('tem-guia');
   var barra = document.createElement('div');
   barra.className = 'progresso-leitura'; barra.setAttribute('aria-hidden', 'true');
   document.body.appendChild(barra);
@@ -429,5 +435,6 @@ var IDEIASLAB_VERSAO = 'V_0.9.8.8-Alpha';
     var item = document.createElement('li'); item.appendChild(a); ol.appendChild(item);
   });
   det.appendChild(sum); det.appendChild(ol);
+  if (window.matchMedia('(min-width: 1100px)').matches) det.open = true;
   guia.parentNode.insertBefore(det, guia);
 })();

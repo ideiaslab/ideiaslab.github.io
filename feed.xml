@@ -6,7 +6,14 @@
   <description>As notas de cada versão do site IdeiasLab.</description>
   <language>pt-BR</language>
   <atom:link href="https://ideiaslab.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Wed, 16 Dec 2026 21:00:00 -0300</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 21:30:00 -0300</lastBuildDate>
+  <item>
+    <title>V_0.9.8.9-Alpha: páginas por tema, busca no texto dos guias e rodapé com mapa do site</title>
+    <link>https://ideiaslab.github.io/novidades.html#v0989</link>
+    <guid>https://ideiaslab.github.io/novidades.html#v0989</guid>
+    <pubDate>Wed, 16 Dec 2026 21:30:00 -0300</pubDate>
+    <description>O site ganhou paginas por tema, a busca le o texto dos passos dos guias, o rodape tem um mapa do site, os guias tem indice fixo no computador e um teste automatico confere as paginas.</description>
+  </item>
   <item>
     <title>V_0.9.8.8-Alpha: menu do computador para baixo, em duas colunas</title>
     <link>https://ideiaslab.github.io/novidades.html#v0988</link>

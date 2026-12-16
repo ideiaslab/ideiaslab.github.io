@@ -822,3 +822,46 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .menu-baixo a[aria-current="page"] { background: var(--nav-ativo); }
 .menu-baixo a[aria-current="page"] b { font-weight: 800; }
 .menu-baixo a[aria-current="page"] .ico { background: var(--destaque); color: #fff; }
+
+/* ====== v0.9.8.9: rodape com mapa do site, indice fixo dos guias e paginas de tema ====== */
+footer { display: block; }
+.rodape-mapa { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px 24px; }
+.rodape-mapa > div { display: flex; flex-direction: column; min-width: 0; }
+.rodape-mapa b { color: var(--texto); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 4px; }
+.rodape-mapa a { color: var(--suave); text-decoration: none; font-size: .9rem; padding: 4px 0; line-height: 1.35; }
+.rodape-mapa a:hover, .rodape-mapa a:focus-visible { color: var(--destaque-texto); text-decoration: underline; }
+.rodape-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--linha); font-size: .85rem; }
+.rodape-base a { color: var(--destaque-texto); text-decoration: none; }
+.rodape-base a:hover, .rodape-base a:focus-visible { text-decoration: underline; }
+
+.tema-card-lista { display: grid; gap: 12px; margin: 0 0 8px; }
+@media (min-width: 640px) { .tema-card-lista { grid-template-columns: 1fr 1fr; } }
+.tema-card-lista a { display: grid; grid-template-columns: 44px 1fr; gap: 2px 14px; align-items: start; padding: 16px; border-radius: 14px; border: 1px solid var(--linha); background: var(--cartao); color: inherit; text-decoration: none; }
+.tema-card-lista a:active { transform: scale(.985); }
+.tema-card-lista .ico { grid-row: 1 / span 3; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--destaque) 16%, var(--cartao)); color: var(--destaque-texto); }
+.tema-card-lista .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tema-card-lista h3 { margin: 0; font-size: 1.05rem; line-height: 1.25; }
+.tema-card-lista p { margin: 0; color: var(--suave); font-size: .92rem; }
+.tema-card-lista small { color: var(--suave); font-size: .82rem; }
+.tema-titulo { margin: 0 0 4px; }
+
+/* no computador, o sumario do guia fica fixo na coluna da esquerda */
+@media screen and (min-width: 1100px) {
+  body.tem-guia main { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 10px 36px; align-items: start; }
+  body.tem-guia main > * { grid-column: 2; min-width: 0; }
+  body.tem-guia main > .hero { grid-column: 1 / -1; }
+  body.tem-guia main > .sumario {
+    grid-column: 1; grid-row: 2 / span 9; position: sticky; top: 100px;
+    margin: 0; padding: 12px 14px; max-width: none;
+    border: 1px solid var(--linha); border-radius: 14px; background: var(--cartao);
+  }
+  body.tem-guia main > .sumario summary { font-size: .9rem; min-height: 32px; }
+  body.tem-guia main > .sumario ol { padding-left: 18px; font-size: .84rem; line-height: 1.4; }
+  body.tem-guia main > .sumario li { margin: 0 0 8px; }
+  body.tem-guia main > .sumario a { display: block; color: var(--suave); padding: 2px 0; }
+  body.tem-guia main > .sumario a:hover, body.tem-guia main > .sumario a:focus-visible { color: var(--destaque-texto); text-decoration: underline; }
+  body.tem-guia main > article.cartao, body.tem-guia main > .guia-proximo { max-width: none; }
+}
+
+/* titulos de cartao com espaco entre linhas, sem letras coladas */
+.cartao h3, a.cartao h3, .tema-card-lista h3 { line-height: 1.4; }
