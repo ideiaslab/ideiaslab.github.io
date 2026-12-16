@@ -865,3 +865,6 @@ footer { display: block; }
 
 /* titulos de cartao com espaco entre linhas, sem letras coladas */
 .cartao h3, a.cartao h3, .tema-card-lista h3 { line-height: 1.4; }
+
+/* ====== v0.9.8.9-2: menus com a mesma cor do painel da lista ====== */
+.flutuante, .flutuante-topo, .menu-caixa { background: color-mix(in srgb, var(--fundo) 90%, transparent); }
