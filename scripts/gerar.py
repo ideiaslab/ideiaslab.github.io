@@ -23,7 +23,7 @@ import sys
 import urllib.request
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-SITE = RAIZ / 'site'
+SITE = RAIZ
 BASE = 'https://ideiaslab.github.io/'
 HOJE = datetime.date.today().isoformat()
 FONTES = {'Anton': 'https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf',

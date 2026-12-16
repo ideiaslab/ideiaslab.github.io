@@ -7,7 +7,7 @@ import pathlib
 import re
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-SITE = RAIZ / 'site'
+SITE = RAIZ
 BASE = 'https://ideiaslab.github.io/'
 
 

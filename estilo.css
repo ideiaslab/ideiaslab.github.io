@@ -696,3 +696,69 @@ a.cartao.guia-lista .data { margin-bottom: 2px; }
 .guia li, .cartao p, .cartao h3, .guia-meta span, .aviso { overflow-wrap: anywhere; }
 .quiz-dia-card { border-left: 4px solid var(--marca); }
 .quiz-dia-card .opcao { display: block; width: 100%; text-align: left; margin: 6px 0; }
+
+/* ====== v0.9.8.6: alvos de toque, telas pequenas e layout de computador ====== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* alvos de toque com pelo menos 44 px */
+.flutuante-topo button { height: 44px; min-width: 44px; }
+#ler { min-height: 44px; }
+.menu-caixa a, .menu-baixo a { min-height: 44px; }
+.flutuante .item { min-height: 46px; }
+.chip, .topico-btn, .voto, .copiar-res, .hist button, .salvar-fim, .compartilhar-fim { min-height: 44px; display: inline-flex; align-items: center; }
+.chip, .topico-btn { padding-top: 10px; padding-bottom: 10px; }
+.botao, .botao-sec { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; }
+.compartilhar, .salvar { width: 44px; height: 44px; }
+.salvar { right: 58px; }
+.com-share::before { width: 96px; }
+.topo { width: 44px; height: 44px; }
+.sumario summary { min-height: 44px; display: flex; align-items: center; }
+.ler, .link-mini, .voltar { display: inline-block; padding: 10px 0; }
+.menu-baixo small { opacity: .75; }
+
+/* telas pequenas: menos respiro e texto que nao estoura */
+@media screen and (max-width: 420px) {
+  .pagina { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: clamp(1.7rem, 8.5vw, 2.3rem); }
+  :root h1 { font-size: clamp(2rem, 11.5vw, 2.8rem); }
+  section { margin-top: 48px; }
+  .cartao { padding: 16px; }
+  .cartao h3 { font-size: 1.05rem; }
+  .flutuante { gap: 0; padding: 4px 2px; }
+  .flutuante .item { min-width: 0; padding: 6px 4px; font-size: .66rem; }
+  .trilho { margin: 0 -16px; padding: 4px 16px 16px; }
+  .guia li::before { flex-basis: 1.7rem; font-size: 2.1rem; }
+  .flutuante-topo { right: 10px; }
+}
+
+/* computador: menu de topo, pagina larga e cartoes em grade */
+@media screen and (min-width: 900px) {
+  html { scroll-padding-top: 100px; }
+  .pagina { max-width: 1120px; padding: 96px 32px 80px; }
+  .pagina > header { padding: 0; }
+  .pagina > header .logo, html.logo-canto .logo {
+    position: fixed; top: 16px; left: 24px; z-index: 50; font-size: 1.35rem;
+    padding: 9px 16px; border-radius: 999px; background: var(--nav-bg); border: 1px solid var(--nav-borda);
+    -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6);
+    box-shadow: 0 8px 32px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .flutuante { top: 16px; bottom: auto; gap: 4px; padding: 5px; }
+  .flutuante .item { flex-direction: row; gap: 8px; min-width: 0; padding: 0 14px; font-size: .95rem; }
+  .flutuante .item svg { width: 19px; height: 19px; }
+  .flutuante.escondida { opacity: 1; transform: translateX(-50%); pointer-events: auto; }
+  .topo { bottom: 24px; left: auto; right: 24px; transform: none; }
+  .topo.visivel { transform: none; }
+  .hero p { max-width: 54ch; }
+  .trilho { margin: 0; padding: 4px 0 16px; flex-wrap: wrap; overflow-x: visible; scroll-snap-type: none; }
+  .marco, .tema-card { flex-basis: 300px; }
+  .nums { grid-template-columns: repeat(6, 1fr); }
+  .pagina section {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 14px; align-content: start;
+  }
+  .pagina section > * { grid-column: 1 / -1; min-width: 0; }
+  .pagina section > .cartao, .pagina section > .guia-lista { grid-column: auto; margin: 0; max-width: 780px; }
+  .pagina section > .cartao.guia { max-width: 880px; }
+  .pagina main > .cartao, .pagina main > article.cartao, .pagina main > .sumario, .pagina main > .guia-proximo { max-width: 880px; }
+  .guia li { max-width: 72ch; }
+}
