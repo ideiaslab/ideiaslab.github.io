@@ -6,7 +6,14 @@
   <description>As notas de cada versão do site IdeiasLab.</description>
   <language>pt-BR</language>
   <atom:link href="https://ideiaslab.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Tue, 15 Dec 2026 09:00:00 -0300</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 09:00:00 -0300</lastBuildDate>
+  <item>
+    <title>V_0.9.8.5-Alpha: mitos, quiz do dia e dicas novas</title>
+    <link>https://ideiaslab.github.io/novidades.html#v0985</link>
+    <guid>https://ideiaslab.github.io/novidades.html#v0985</guid>
+    <pubDate>Wed, 16 Dec 2026 09:00:00 -0300</pubDate>
+    <description>Quatro guias novos, Mitos e verdades, Antes de comprar um celular usado, Dica da semana, Quiz do dia, exportar e importar dicas salvas e aviso de versão nova.</description>
+  </item>
   <item>
     <title>V_0.9.0-Alpha: modo de leitura, guias novos e favoritos</title>
     <link>https://ideiaslab.github.io/novidades.html#v090</link>

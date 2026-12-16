@@ -3,6 +3,48 @@
  "paginas": [
   {
    "tipo": "Página",
+   "titulo": "Mitos e verdades",
+   "texto": "Doze histórias sobre celular que muita gente repete. Veja o que é verdade.",
+   "link": "mitos.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Antes de comprar um celular usado",
+   "texto": "Doze conferências para não levar um problema para casa.",
+   "link": "comprar-usado.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Dica da semana",
+   "texto": "Uma dica curta por semana, para aplicar no mesmo dia.",
+   "link": "dica-da-semana.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Câmera embaçada",
+   "texto": "Como descobrir se o problema é sujeira, película ou defeito na lente.",
+   "link": "guia-camera-embacada.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Celular não liga",
+   "texto": "Testes na ordem certa, antes de pensar em assistência ou em perder os dados.",
+   "link": "guia-celular-nao-liga.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "WhatsApp sem espaço",
+   "texto": "Recupere espaço no celular sem perder as conversas que importam.",
+   "link": "guia-whatsapp-sem-espaco.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Trocar a tela do celular",
+   "texto": "Como escolher a assistência e o que conferir na hora de receber o aparelho.",
+   "link": "guia-trocar-tela.html"
+  },
+  {
+   "tipo": "Página",
    "titulo": "Checklist de segurança",
    "texto": "Doze conferências rápidas para proteger o celular e as contas.",
    "link": "checklist-seguranca.html"

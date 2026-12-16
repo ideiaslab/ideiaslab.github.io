@@ -1,6 +1,6 @@
 /* IdeiasLab — JavaScript comum a todas as páginas.
    Mude a versão só aqui: ela aparece no menu de todas as páginas. */
-var IDEIASLAB_VERSAO = 'V_0.9.0-Alpha';
+var IDEIASLAB_VERSAO = 'V_0.9.8.5-Alpha';
 
 /* ---- float ---- */
 (function () {
@@ -215,7 +215,30 @@ var IDEIASLAB_VERSAO = 'V_0.9.0-Alpha';
     window.addEventListener('scroll', checar, { passive: true });
     checar();
   })();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(function (reg) {
+      if (!navigator.serviceWorker.controller || !reg.waiting) return;
+      aviso('Versão nova pronta. Feche e abra o site para usar.');
+    }).catch(function () {});
+  }
+})();
+
+/* ---- Aviso de versão nova: aparece uma vez quando o site muda ---- */
+(function () {
+  var CH = 'ideiaslab-versao-vista', antes = null;
+  try { antes = localStorage.getItem(CH); localStorage.setItem(CH, IDEIASLAB_VERSAO); } catch (e) {}
+  if (!antes || antes === IDEIASLAB_VERSAO) return;
+  function mostrar() {
+    var caixa = document.createElement('div'), txt = document.createElement('span'), link = document.createElement('a'), fechar = document.createElement('button');
+    caixa.className = 'aviso-versao'; caixa.setAttribute('role', 'status');
+    txt.textContent = 'Site atualizado: ' + IDEIASLAB_VERSAO + '.';
+    link.href = 'novidades.html'; link.textContent = 'Ver o que mudou';
+    fechar.type = 'button'; fechar.textContent = 'Fechar'; fechar.setAttribute('aria-label', 'Fechar o aviso de versão nova');
+    fechar.addEventListener('click', function () { caixa.remove(); });
+    caixa.appendChild(txt); caixa.appendChild(link); caixa.appendChild(fechar);
+    document.body.appendChild(caixa);
+  }
+  setTimeout(mostrar, 1200);
 })();
 
 /* Mostra a versão em todos os lugares que usam a classe .versao */

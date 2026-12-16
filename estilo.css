@@ -642,8 +642,14 @@ a.cartao.guia-lista h3 { margin: 0; }
 .comparar .melhor { border-color: #2fbf71; }
 
 /* ====== v0.9: impressao dos guias ====== */
+@page { margin: 14mm; }
 @media print {
+  :root, :root[data-theme="dark"] { --fundo: #fff; --cartao: #fff; --texto: #000; --suave: #333; --linha: #bbb; --destaque: #000; --destaque-texto: #000; }
   body { background: #fff; color: #000; font-size: 12pt; }
+  .guia-meta span, .aviso, .nivel { color: #000; border-color: #666; }
+  h1, h2, h3 { page-break-after: avoid; }
+  .guia li { page-break-inside: avoid; }
+  .sumario summary { font-weight: 700; }
   .flutuante, .flutuante-topo, .menu-caixa, .menu-baixo, .menu-veu, .topo, .compartilhar, .salvar, .progresso-leitura, .toast, .pular, .voltar, .guia-fim, .termo-pop, footer { display: none !important; }
   .pagina { max-width: none; padding: 0; }
   .cartao { border: 1px solid #999; page-break-inside: avoid; }
@@ -669,3 +675,24 @@ a.cartao.guia-lista h3 { margin: 0; }
 /* ====== v0.9: títulos de cartão com respiro curto ====== */
 .cartao h3, a.cartao h3 { line-height: 1.25; }
 a.cartao.guia-lista .data { margin-bottom: 2px; }
+
+/* ====== v0.9.8: mitos, surpreenda, versão nova e minhas dicas ====== */
+.cartao.mito { border-left: 4px solid #e5484d; }
+.cartao.verdade { border-left: 4px solid #2fbf71; }
+.cartao.depende { border-left: 4px solid #f5a524; }
+.cartao.mito > .data { color: #c62b31; }
+.cartao.verdade > .data { color: #1f8f56; }
+.cartao.depende > .data { color: #a86b00; }
+[data-theme="dark"] .cartao.mito > .data { color: #ff9194; }
+[data-theme="dark"] .cartao.verdade > .data { color: #6cd9a0; }
+[data-theme="dark"] .cartao.depende > .data { color: #f0b552; }
+#dicas.limitada .cartao.dica-extra { display: none; }
+.cartao.destacada { outline: 3px solid var(--destaque); outline-offset: 4px; }
+.acoes-salvos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.aviso-versao { position: fixed; left: 12px; right: 12px; bottom: 96px; z-index: 70; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 14px; border-radius: 12px; background: var(--cartao); border: 1px solid var(--destaque-texto); box-shadow: 0 10px 30px rgba(0, 0, 0, .22); font-size: .92rem; }
+.aviso-versao span { flex: 1 1 160px; }
+.aviso-versao a { color: var(--destaque-texto); font-weight: 600; }
+.aviso-versao button { font: inherit; cursor: pointer; border: 0; background: transparent; color: var(--suave); padding: 4px 6px; }
+.guia li, .cartao p, .cartao h3, .guia-meta span, .aviso { overflow-wrap: anywhere; }
+.quiz-dia-card { border-left: 4px solid var(--marca); }
+.quiz-dia-card .opcao { display: block; width: 100%; text-align: left; margin: 6px 0; }
