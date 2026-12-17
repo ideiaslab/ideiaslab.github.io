@@ -198,8 +198,8 @@ var IDEIASLAB_VERSAO = 'V_0.9.9.0-Alpha-1';
   function por(el, anima) {
     if (!el) { barra.classList.remove('com-pilula'); return; }
     if (!anima) pilula.style.transition = 'none';
-    var base = pilula.offsetWidth || barra.clientWidth || 1;
-    pilula.style.transform = 'translateX(' + el.offsetLeft + 'px) scaleX(' + (el.offsetWidth / base) + ')';
+    pilula.style.width = el.offsetWidth + 'px';
+    pilula.style.transform = 'translateX(' + el.offsetLeft + 'px)';
     barra.classList.add('com-pilula');
     if (!anima) { void pilula.offsetWidth; pilula.style.transition = ''; }
   }

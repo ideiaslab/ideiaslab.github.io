@@ -959,11 +959,11 @@ html.tema-trocando .flutuante, html.tema-trocando .flutuante-topo, html.tema-tro
 /* barra de progresso da leitura: anima só o transform */
 .progresso-leitura { width: 100%; transform: scaleX(0); transform-origin: 0 50%; transition: transform .1s linear; will-change: transform; }
 
-/* pílula do menu de baixo: largura certa sem animar width */
+/* pílula do menu de baixo: mantém a largura e o deslocamento para o arredondamento não achatar */
 .flutuante .pilula {
-  width: 100%; transform-origin: 0 50%; transform: translateX(0) scaleX(0);
-  transition: transform .45s cubic-bezier(.32, .72, .28, 1.06), opacity .2s ease;
-  will-change: transform;
+  width: 0; transform-origin: 0 50%; transform: translateX(0);
+  transition: transform .45s cubic-bezier(.32, .72, .28, 1.06), width .45s cubic-bezier(.32, .72, .28, 1), opacity .2s ease;
+  will-change: transform, width;
 }
 
 /* bolhas do topo: pausa quando a ilustração sai da tela */
