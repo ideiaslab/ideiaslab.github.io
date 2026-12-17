@@ -349,20 +349,25 @@ var IDEIASLAB_VERSAO = 'V_0.9.9.0-Alpha-1';
     pop.className = 'termo-pop'; pop.setAttribute('role', 'dialog'); document.body.appendChild(pop);
     function fechar() { pop.classList.remove('on'); }
     document.querySelectorAll('.guia li').forEach(function (li) {
-      var texto = li.textContent, usados = {}, ult = 0, frag = document.createDocumentFragment(), m;
-      re.lastIndex = 0;
-      while ((m = re.exec(texto))) {
-        var k = m[1].toLowerCase();
-        if (usados[k]) continue;
-        usados[k] = 1;
-        frag.appendChild(document.createTextNode(texto.slice(ult, m.index)));
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'termo'; b.textContent = m[1]; b.dataset.k = k;
-        frag.appendChild(b); ult = m.index + m[1].length;
-      }
-      if (ult) {
-        frag.appendChild(document.createTextNode(texto.slice(ult)));
-        var w = document.createElement('span'); w.appendChild(frag); li.textContent = ''; li.appendChild(w);
-      }
+      var usados = {}, andar = document.createTreeWalker(li, NodeFilter.SHOW_TEXT, null), nos = [], n;
+      while ((n = andar.nextNode())) nos.push(n);
+      nos.forEach(function (no) {
+        var texto = no.nodeValue, ult = 0, frag, m;
+        re.lastIndex = 0;
+        while ((m = re.exec(texto))) {
+          var k = m[1].toLowerCase();
+          if (usados[k]) continue;
+          usados[k] = 1;
+          if (!frag) frag = document.createDocumentFragment();
+          frag.appendChild(document.createTextNode(texto.slice(ult, m.index)));
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'termo'; b.textContent = m[1]; b.dataset.k = k;
+          frag.appendChild(b); ult = m.index + m[1].length;
+        }
+        if (frag) {
+          frag.appendChild(document.createTextNode(texto.slice(ult)));
+          no.parentNode.replaceChild(frag, no);
+        }
+      });
     });
     document.addEventListener('click', function (e) {
       var b = e.target.closest('.termo');
@@ -370,7 +375,7 @@ var IDEIASLAB_VERSAO = 'V_0.9.9.0-Alpha-1';
       var r = b.getBoundingClientRect(), w = Math.min(300, window.innerWidth - 24), abaixo = window.innerHeight - r.bottom > 220;
       pop.textContent = '';
       var h = document.createElement('b'), p = document.createElement('p'), a = document.createElement('a');
-      h.textContent = b.textContent; p.textContent = T[b.dataset.k]; a.href = 'glossario.html'; a.textContent = 'Ver no glossário';
+      h.textContent = b.textContent; p.textContent = T[b.dataset.k]; a.href = 'glossario.html#' + b.dataset.k; a.textContent = 'Ver no glossário';
       pop.appendChild(h); pop.appendChild(p); pop.appendChild(a);
       var G = {'adb': ['guia-adb.html', 'Guia do ADB'], 'bootloader': ['guia-root.html', 'Guia do root'], 'kernel': ['guia-root.html', 'Guia do root'], 'kernelsu': ['guia-root.html', 'Guia do root'], 'recovery': ['guia-root.html', 'Guia do root'], 'twrp': ['guia-root.html', 'Guia do root'], 'flash': ['guia-root.html', 'Guia do root'], 'rom': ['guia-root.html', 'Guia do root'], 'root': ['guia-root.html', 'Guia do root'], 'ota': ['guia-checklist-antes-de-mexer.html', 'Checklist antes de mexer'], 'knox': ['guia-checklist-antes-de-mexer.html', 'Checklist antes de mexer'], 'brick': ['guia-checklist-antes-de-mexer.html', 'Checklist antes de mexer']};
       var g = G[b.dataset.k];

@@ -1005,3 +1005,21 @@ html.tema-animando .flutuante, html.tema-animando .flutuante-topo, html.tema-ani
   .chip:hover, .botao-sec:hover, .opcao:hover, .sug:hover, .guia-proximo:hover, .querer a:hover, .tema-card-lista a:hover, a.cartao.guia-lista:hover, .marco:hover { transform: none; }
   details::details-content { transition: none; }
 }
+
+/* ====== v0.10: ferramentas e "pare se" nos guias, caminho do menu em destaque e termos do glossário ====== */
+.guia-pre { display: grid; gap: 12px; margin: 0 0 18px; }
+@media (min-width: 720px) { .guia-pre { grid-template-columns: 1fr 1fr; align-items: start; } }
+.guia-pre .ferramentas, .guia-pre .pare-se { padding: 12px 14px; border: 1px solid var(--linha); border-radius: 12px; background: color-mix(in srgb, var(--destaque) 5%, var(--cartao)); font-size: .92rem; }
+.guia-pre .pare-se { border-left: 4px solid #e0a300; background: color-mix(in srgb, #e0a300 9%, var(--cartao)); }
+.guia-pre b { display: flex; align-items: center; gap: 7px; font-family: var(--fonte-sub); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--texto); }
+.guia-pre b svg { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.guia-pre .pare-se b { color: #b88600; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .guia-pre .pare-se b { color: #ffd84a; } }
+:root[data-theme="dark"] .guia-pre .pare-se b { color: #ffd84a; }
+.guia-pre ul { margin: 8px 0 0; padding-left: 18px; color: var(--suave); list-style: disc; }
+.guia .guia-pre li { counter-increment: none; display: list-item; margin: 0 0 4px; padding: 0; border-top: 0; }
+.guia .guia-pre li::before { content: none; }
+.guia-pre li:last-child { margin-bottom: 0; }
+.guia li b.caminho { font-weight: 700; color: var(--texto); }
+.cartao:target { border-color: var(--destaque); box-shadow: 0 0 0 3px color-mix(in srgb, var(--destaque) 22%, transparent); scroll-margin-top: 80px; }
+.cartao:target h3 { color: var(--destaque-texto); }
