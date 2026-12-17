@@ -1,6 +1,6 @@
 /* IdeiasLab — JavaScript comum a todas as páginas.
    Mude a versão só aqui: ela aparece no menu de todas as páginas. */
-var IDEIASLAB_VERSAO = 'V_0.9.8.9-Alpha-2';
+var IDEIASLAB_VERSAO = 'V_0.9.8.9-Alpha-3';
 
 /* ---- float ---- */
 (function () {
@@ -158,6 +158,60 @@ var IDEIASLAB_VERSAO = 'V_0.9.8.9-Alpha-2';
       if (linkSecao) linkSecao.setAttribute('aria-current', 'page');
     }
   })();
+})();
+
+/* ---- pilula do menu de baixo: desliza entre os itens e de uma pagina para outra ---- */
+(function () {
+  var barra = document.querySelector('.flutuante');
+  if (!barra) return;
+  var itens = barra.querySelectorAll('.item');
+  if (!itens.length) return;
+  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var aqui = (location.pathname.split('/').pop() || 'index.html');
+  if (aqui !== 'index.html' && !barra.querySelector('.item[aria-current]')) {
+    barra.querySelectorAll('a.item').forEach(function (a) {
+      var h = (a.getAttribute('href') || '').split('#')[0].split('/').pop();
+      if (h && h === aqui) a.setAttribute('aria-current', 'true');
+    });
+  }
+  var pilula = document.createElement('span');
+  pilula.className = 'pilula'; pilula.setAttribute('aria-hidden', 'true');
+  barra.insertBefore(pilula, barra.firstChild);
+  var CH = 'ideiaslab-menu-anterior';
+  function ativo() {
+    return barra.querySelector('.item[aria-expanded="true"]') || barra.querySelector('.item[aria-current="true"]');
+  }
+  function por(el, anima) {
+    if (!el) { barra.classList.remove('com-pilula'); return; }
+    if (!anima) pilula.style.transition = 'none';
+    pilula.style.width = el.offsetWidth + 'px';
+    pilula.style.transform = 'translateX(' + el.offsetLeft + 'px)';
+    barra.classList.add('com-pilula');
+    if (!anima) { void pilula.offsetWidth; pilula.style.transition = ''; }
+  }
+  var atual = ativo(), anterior = null, antigo = null;
+  try { anterior = sessionStorage.getItem(CH); } catch (e) {}
+  if (anterior) itens.forEach(function (a) { if ((a.getAttribute('href') || '') === anterior) antigo = a; });
+  if (antigo && antigo !== atual && !reduz) {
+    por(antigo, false);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { por(atual, true); }); });
+  } else {
+    por(atual, false);
+  }
+  var agendado = false;
+  function atualizar() {
+    if (agendado) return; agendado = true;
+    requestAnimationFrame(function () { agendado = false; por(ativo(), true); });
+  }
+  if (window.MutationObserver) itens.forEach(function (el) {
+    new MutationObserver(atualizar).observe(el, { attributes: true, attributeFilter: ['aria-current', 'aria-expanded'] });
+  });
+  barra.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.item');
+    if (a) { try { sessionStorage.setItem(CH, a.getAttribute('href')); } catch (err) {} }
+  });
+  window.addEventListener('resize', function () { por(ativo(), false); });
+  window.addEventListener('load', function () { por(ativo(), false); });
 })();
 
 /* ---- share ---- */

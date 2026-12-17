@@ -868,3 +868,72 @@ footer { display: block; }
 
 /* ====== v0.9.8.9-2: menus com a mesma cor do painel da lista ====== */
 .flutuante, .flutuante-topo, .menu-caixa { background: color-mix(in srgb, var(--fundo) 90%, transparent); }
+
+/* ====== v0.9.8.9-3: menus de vidro fosco estilo iOS ====== */
+:root {
+  --vidro-bg: color-mix(in srgb, var(--fundo) 60%, transparent);
+  --vidro-borda: rgba(22, 32, 46, .12);
+  --vidro-brilho: rgba(255, 255, 255, .6);
+  --vidro-profundidade: rgba(22, 32, 46, .04);
+  --vidro-sombra: 0 16px 38px rgba(22, 32, 46, .18), 0 2px 8px rgba(22, 32, 46, .08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --vidro-borda: rgba(255, 255, 255, .16);
+    --vidro-brilho: rgba(255, 255, 255, .14);
+    --vidro-profundidade: rgba(0, 0, 0, .28);
+    --vidro-sombra: 0 18px 44px rgba(0, 0, 0, .5), 0 2px 8px rgba(0, 0, 0, .32);
+  }
+}
+:root[data-theme="dark"] {
+  --vidro-borda: rgba(255, 255, 255, .16);
+  --vidro-brilho: rgba(255, 255, 255, .14);
+  --vidro-profundidade: rgba(0, 0, 0, .28);
+  --vidro-sombra: 0 18px 44px rgba(0, 0, 0, .5), 0 2px 8px rgba(0, 0, 0, .32);
+}
+.flutuante, .flutuante-topo, .menu-caixa, .menu-baixo, .topo, .toast, .termo-pop, html.logo-canto .logo {
+  background:
+    linear-gradient(180deg, var(--vidro-brilho) 0%, transparent 46%, var(--vidro-profundidade) 100%),
+    var(--vidro-bg);
+  border-color: var(--vidro-borda);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: var(--vidro-sombra), inset 0 1px 0 var(--vidro-brilho);
+}
+@media screen and (min-width: 900px) {
+  .pagina > header .logo {
+    background:
+      linear-gradient(180deg, var(--vidro-brilho) 0%, transparent 46%, var(--vidro-profundidade) 100%),
+      var(--vidro-bg);
+    border-color: var(--vidro-borda);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    backdrop-filter: blur(26px) saturate(180%);
+    box-shadow: var(--vidro-sombra), inset 0 1px 0 var(--vidro-brilho);
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --vidro-bg: color-mix(in srgb, var(--fundo) 97%, transparent); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --vidro-bg: var(--fundo); }
+}
+
+/* toque estilo iOS: o item afunda de leve ao apertar */
+.flutuante .item, .flutuante-topo button, .menu-caixa a { transition: background .25s ease, color .2s ease, transform .18s ease, opacity .2s ease; }
+.flutuante .item:active, .flutuante-topo button:active, .menu-caixa a:active { transform: scale(.94); }
+
+/* pilula que desliza no menu de baixo */
+.flutuante .item { position: relative; z-index: 1; }
+.flutuante .pilula {
+  position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px;
+  background: var(--nav-ativo);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 1px 3px rgba(0, 0, 0, .12);
+  opacity: 0; pointer-events: none; will-change: transform, width;
+  transition: transform .45s cubic-bezier(.32, .72, .28, 1.06), width .45s cubic-bezier(.32, .72, .28, 1), opacity .2s ease;
+}
+.flutuante.com-pilula .pilula { opacity: 1; }
+.flutuante.com-pilula .item[aria-current="true"], .flutuante.com-pilula .item[aria-expanded="true"] { background: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .flutuante .pilula { transition: none; }
+  .flutuante .item:active, .flutuante-topo button:active, .menu-caixa a:active { transform: none; }
+}
