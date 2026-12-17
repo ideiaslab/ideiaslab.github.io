@@ -1,6 +1,6 @@
 /* IdeiasLab — JavaScript comum a todas as páginas.
    Mude a versão só aqui: ela aparece no menu de todas as páginas. */
-var IDEIASLAB_VERSAO = 'V_0.9.8.9-Alpha-3';
+var IDEIASLAB_VERSAO = 'V_0.9.9.0-Alpha-1';
 
 /* ---- float ---- */
 (function () {
@@ -57,6 +57,16 @@ var IDEIASLAB_VERSAO = 'V_0.9.8.9-Alpha-3';
   } catch (e) { mostrarTudo(); }
 })();
 
+/* ---- bolha: pausa a animação quando a ilustração sai da tela ---- */
+(function () {
+  var artes = document.querySelectorAll('.arte-lab');
+  if (!artes.length || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) { e.target.classList.toggle('pausado', !e.isIntersecting); });
+  });
+  artes.forEach(function (a) { io.observe(a); });
+})();
+
 /* ---- theme ---- */
 (function () {
   var raiz = document.documentElement, tema = document.getElementById('tema'), btn = document.getElementById('menu-btn');
@@ -80,7 +90,11 @@ var IDEIASLAB_VERSAO = 'V_0.9.8.9-Alpha-3';
     if (document.startViewTransition) {
       var r = tema.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
       var raio = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      function limpar() { raiz.classList.remove('tema-trocando'); }
+      raiz.classList.add('tema-trocando');
       var t = document.startViewTransition(function () { aplicar(novo); });
+      if (t.finished) t.finished.then(limpar, limpar);
+      setTimeout(limpar, 900);
       t.ready.then(function () {
         raiz.animate(
           { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + raio + 'px at ' + x + 'px ' + y + 'px)'] },
@@ -184,8 +198,8 @@ var IDEIASLAB_VERSAO = 'V_0.9.8.9-Alpha-3';
   function por(el, anima) {
     if (!el) { barra.classList.remove('com-pilula'); return; }
     if (!anima) pilula.style.transition = 'none';
-    pilula.style.width = el.offsetWidth + 'px';
-    pilula.style.transform = 'translateX(' + el.offsetLeft + 'px)';
+    var base = pilula.offsetWidth || barra.clientWidth || 1;
+    pilula.style.transform = 'translateX(' + el.offsetLeft + 'px) scaleX(' + (el.offsetWidth / base) + ')';
     barra.classList.add('com-pilula');
     if (!anima) { void pilula.offsetWidth; pilula.style.transition = ''; }
   }
@@ -474,7 +488,7 @@ var IDEIASLAB_VERSAO = 'V_0.9.8.9-Alpha-3';
   function atualizar() {
     var r = guia.getBoundingClientRect(), h = r.height, janela = window.innerHeight;
     var visto = Math.min(Math.max(janela * 0.35 - r.top, 0), h);
-    barra.style.width = (h ? Math.round(visto / h * 100) : 0) + '%';
+    barra.style.transform = 'scaleX(' + (h ? (visto / h).toFixed(4) : 0) + ')';
   }
   window.addEventListener('scroll', atualizar, { passive: true });
   window.addEventListener('resize', atualizar);

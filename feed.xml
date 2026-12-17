@@ -6,7 +6,14 @@
   <description>As notas de cada versão do site IdeiasLab.</description>
   <language>pt-BR</language>
   <atom:link href="https://ideiaslab.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Thu, 17 Dec 2026 18:00:00 -0300</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 20:00:00 -0300</lastBuildDate>
+  <item>
+    <title>V_0.9.9.0-Alpha-1: transicoes leves entre paginas e animacoes mais suaves</title>
+    <link>https://ideiaslab.github.io/novidades.html#v0990</link>
+    <guid>https://ideiaslab.github.io/novidades.html#v0990</guid>
+    <pubDate>Thu, 17 Dec 2026 20:00:00 -0300</pubDate>
+    <description>Troca suave entre paginas, menu e logo continuos, animacoes so com transform, bolhas pausadas fora da tela, transitions nos botoes, hover so com mouse, details com altura suave e vidro que acompanha o tema.</description>
+  </item>
   <item>
     <title>V_0.9.8.9-Alpha-3: menus de vidro fosco estilo iOS e pilula no menu de baixo</title>
     <link>https://ideiaslab.github.io/novidades.html#v09893</link>

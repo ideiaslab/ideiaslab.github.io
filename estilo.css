@@ -937,3 +937,71 @@ footer { display: block; }
   .flutuante .pilula { transition: none; }
   .flutuante .item:active, .flutuante-topo button:active, .menu-caixa a:active { transform: none; }
 }
+
+/* ====== v0.9.9.0-1: transições leves entre páginas, animações só com transform e toque/hover refinados ====== */
+
+/* troca entre páginas: a página nova aparece suave por cima da anterior */
+@view-transition { navigation: auto; }
+html:not(.tema-trocando)::view-transition-new(root) { animation: pagina-entra .28s ease both; }
+@keyframes pagina-entra { from { opacity: 0; } to { opacity: 1; } }
+
+/* menu e logo continuam no lugar de uma página para outra */
+.flutuante { view-transition-name: barra-menu; }
+.flutuante-topo { view-transition-name: barra-topo; }
+.logo { view-transition-name: logo-site; }
+html.tema-trocando .flutuante, html.tema-trocando .flutuante-topo, html.tema-trocando .logo { view-transition-name: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  html:not(.tema-trocando)::view-transition-new(root) { animation: none; }
+}
+
+/* barra de progresso da leitura: anima só o transform */
+.progresso-leitura { width: 100%; transform: scaleX(0); transform-origin: 0 50%; transition: transform .1s linear; will-change: transform; }
+
+/* pílula do menu de baixo: largura certa sem animar width */
+.flutuante .pilula {
+  width: 100%; transform-origin: 0 50%; transform: translateX(0) scaleX(0);
+  transition: transform .45s cubic-bezier(.32, .72, .28, 1.06), opacity .2s ease;
+  will-change: transform;
+}
+
+/* bolhas do topo: pausa quando a ilustração sai da tela */
+.arte-lab.pausado .bolha { animation-play-state: paused; }
+
+/* respostas dos <details> abrem e fecham com altura suave (Chrome, Edge e Safari novos) */
+@supports selector(::details-content) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content {
+    block-size: 0; overflow-y: clip;
+    transition: block-size .3s ease, content-visibility .3s allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; }
+}
+
+/* transições nos botões, chips e cartões clicáveis */
+.chip, .botao, .botao-sec, .opcao, .sug, .guia-proximo, .querer a, .tema-card-lista a, .copiar-res, .hist button, .marco, a.cartao.guia-lista {
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .18s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+/* hover com elevação só em aparelhos com mouse */
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover, .botao-sec:hover, .opcao:hover, .sug:hover, .guia-proximo:hover, .querer a:hover, .tema-card-lista a:hover, a.cartao.guia-lista:hover, .marco:hover { transform: translateY(-2px); }
+  .querer a:hover, .tema-card-lista a:hover, .guia-proximo:hover, a.cartao.guia-lista:hover, .marco:hover { box-shadow: 0 8px 22px rgba(0, 0, 0, .14); }
+  .opcao:active, .querer a:active, .tema-card-lista a:active { transform: scale(.985); }
+}
+
+/* vidro: as cores do vidro mudam junto com o tema, sem pulo, quando não há transição de visualização */
+@property --vidro-bg { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --vidro-borda { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --vidro-brilho { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --vidro-profundidade { syntax: '<color>'; inherits: true; initial-value: transparent; }
+html.tema-animando .flutuante, html.tema-animando .flutuante-topo, html.tema-animando .menu-caixa, html.tema-animando .menu-baixo, html.tema-animando .topo, html.tema-animando .toast, html.tema-animando .termo-pop, html.tema-animando .logo {
+  transition: --vidro-bg .5s ease, --vidro-borda .5s ease, --vidro-brilho .5s ease, --vidro-profundidade .5s ease, background-color .5s ease, color .5s ease, border-color .5s ease, box-shadow .5s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip, .botao, .botao-sec, .opcao, .sug, .guia-proximo, .querer a, .tema-card-lista a, .copiar-res, .hist button, .marco, a.cartao.guia-lista { transition-duration: .01s; }
+  .chip:hover, .botao-sec:hover, .opcao:hover, .sug:hover, .guia-proximo:hover, .querer a:hover, .tema-card-lista a:hover, a.cartao.guia-lista:hover, .marco:hover { transform: none; }
+  details::details-content { transition: none; }
+}
