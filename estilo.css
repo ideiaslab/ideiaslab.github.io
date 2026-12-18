@@ -885,6 +885,7 @@ footer { display: block; }
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --vidro-bg: color-mix(in srgb, #1f2029 72%, transparent);
     --vidro-borda: rgba(255, 255, 255, .16);
     --vidro-brilho: rgba(255, 255, 255, .14);
     --vidro-profundidade: rgba(0, 0, 0, .28);
@@ -892,6 +893,7 @@ footer { display: block; }
   }
 }
 :root[data-theme="dark"] {
+  --vidro-bg: color-mix(in srgb, #1f2029 72%, transparent);
   --vidro-borda: rgba(255, 255, 255, .16);
   --vidro-brilho: rgba(255, 255, 255, .14);
   --vidro-profundidade: rgba(0, 0, 0, .28);
