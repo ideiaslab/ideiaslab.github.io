@@ -654,7 +654,7 @@ a.cartao.guia-lista h3 { margin: 0; }
   h1, h2, h3 { page-break-after: avoid; }
   .guia li { page-break-inside: avoid; }
   .sumario summary { font-weight: 700; }
-  .flutuante, .flutuante-topo, .menu-caixa, .menu-baixo, .menu-veu, .topo, .compartilhar, .salvar, .progresso-leitura, .toast, .pular, .voltar, .guia-fim, .termo-pop, footer { display: none !important; }
+  .flutuante, .flutuante-topo, .menu-caixa, .menu-baixo, .menu-veu, .topo, .compartilhar, .salvar, .progresso-leitura, .toast, .pular, .voltar, .guia-fim, .guia-ajudou, .guia-ferramenta, .nao-resolveu, .termo-pop, footer { display: none !important; }
   .pagina { max-width: none; padding: 0; }
   .cartao { border: 1px solid #999; page-break-inside: avoid; }
   .guia li::before { color: #000; -webkit-text-stroke: 0; }
@@ -1054,4 +1054,34 @@ html.tema-animando .flutuante, html.tema-animando .flutuante-topo, html.tema-ani
 :root[data-theme="light"] .guia-meta .risco-alto { color: #c23434; }
 :root[data-theme="light"] .guia-pre .pare-se b { color: #8a6000; }
 :root[data-theme="light"] .cartao.depende > .data { color: #8a6000; }
+
+/* ====== v0.10: resposta rápida, ferramenta do guia e convite para compartilhar ====== */
+.resposta-rapida { margin: 0 0 18px; padding: 14px 16px; border: 1px solid var(--linha); border-left: 4px solid var(--destaque); border-radius: 12px; background: color-mix(in srgb, var(--destaque) 7%, var(--cartao)); box-shadow: var(--sombra-cartao); }
+body.tem-guia main > .resposta-rapida { grid-column: 2; max-width: 880px; }
+.resposta-rapida b { display: block; margin-bottom: 4px; font-family: var(--fonte-sub); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--destaque-texto); }
+.resposta-rapida p { margin: 0; }
+.guia-ajudou { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--linha); color: var(--suave); font-size: .95rem; }
+.guia-ajudou b { font-family: var(--fonte-sub); color: var(--texto); }
+.nao-resolveu { margin: 16px 0 0; padding: 14px 16px; border: 1px solid var(--linha); border-radius: 12px; background: var(--cartao); box-shadow: var(--sombra-cartao); }
+.nao-resolveu > b { display: block; font-family: var(--fonte-sub); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--texto); }
+.nao-resolveu p { margin: 6px 0 8px; font-size: .92rem; color: var(--suave); }
+.nao-resolveu ul { margin: 0; padding-left: 18px; list-style: disc; }
+.nao-resolveu li { margin: 0 0 6px; }
+.nao-resolveu li:last-child { margin-bottom: 0; }
+.nao-resolveu a { color: var(--destaque-texto); font-weight: 600; }
+body.tem-guia main > .nao-resolveu { grid-column: 2; max-width: 880px; }
+.guia-ferramenta { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 16px; border: 1px solid var(--linha); border-radius: 12px; background: var(--cartao); box-shadow: var(--sombra-cartao); text-decoration: none; color: inherit; }
+.guia-ferramenta .ico { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--destaque) 16%, var(--cartao)); color: var(--destaque-texto); }
+.guia-ferramenta .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.guia-ferramenta small { display: block; font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; color: var(--suave); }
+.guia-ferramenta b { display: block; font-family: var(--fonte-sub); }
+.guia-ferramenta p { margin: 2px 0 0; font-size: .9rem; color: var(--suave); }
+.guia-ferramenta:hover, .guia-ferramenta:focus-visible { border-color: var(--destaque-texto); }
+@media screen and (min-width: 900px) {
+  .pagina main > .resposta-rapida, .pagina main > .guia-ferramenta { max-width: 880px; }
+  .pagina section > .cartao.largo { grid-column: 1 / -1; max-width: 880px; }
+}
+@media print {
+  .guia-ajudou, .guia-ferramenta, .nao-resolveu { display: none !important; }
+}
 

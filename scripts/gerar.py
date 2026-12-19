@@ -54,7 +54,7 @@ def prioridade(link):
         return '1'
     if link.startswith('guia-'):
         return '.8'
-    if link in ('guias.html', 'comecar.html', 'mitos.html', 'comprar-usado.html', 'dica-da-semana.html'):
+    if link in ('guias.html', 'comecar.html', 'mitos.html', 'comprar-usado.html', 'celular-novo.html', 'dica-da-semana.html'):
         return '.7'
     return '.6'
 

@@ -460,7 +460,7 @@ var IDEIASLAB_VERSAO = 'V_0.9.9.0-Alpha-1';
     c.classList.add('com-salvar');
     botao(c, h.textContent.trim(), p ? p.textContent.trim() : '', location.pathname.split('/').pop() + '#dicas');
   });
-  var guia = document.querySelector('article.guia');
+  var guia = document.querySelector('main > article.guia');
   if (guia) {
     var h1 = document.querySelector('main h1'), resumo = document.querySelector('.hero p');
     if (h1) {
@@ -483,7 +483,7 @@ var IDEIASLAB_VERSAO = 'V_0.9.9.0-Alpha-1';
 
 /* ---- Guias: barra de progresso e sumário dos passos ---- */
 (function () {
-  var guia = document.querySelector('article.guia'), corpo = guia && guia.querySelector('ol');
+  var guia = document.querySelector('main > article.guia'), corpo = guia && guia.querySelector('ol');
   if (!corpo) return;
   var passos = corpo.querySelectorAll('li');
   document.body.classList.add('tem-guia');

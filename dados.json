@@ -15,6 +15,12 @@
   },
   {
    "tipo": "Página",
+   "titulo": "Celular novo",
+   "texto": "O que fazer nos primeiros dias com o celular novo e o que resolver no antigo antes de guardar ou vender.",
+   "link": "celular-novo.html"
+  },
+  {
+   "tipo": "Página",
    "titulo": "Dica da semana",
    "texto": "Uma dica curta por semana, para aplicar no mesmo dia.",
    "link": "dica-da-semana.html"
