@@ -1085,3 +1085,62 @@ body.tem-guia main > .nao-resolveu { grid-column: 2; max-width: 880px; }
   .guia-ajudou, .guia-ferramenta, .nao-resolveu { display: none !important; }
 }
 
+/* ====== v0.10: tema do print do celular (grafite neutro, cartoes mais arredondados) ====== */
+:root {
+  --fundo: #f3f3f4;
+  --linha: #e2e2e4;
+  --grade: #e9e9ea;
+  --texto: #141416;
+  --suave: #56565e;
+  --cartao: #ffffff;
+  --chip-bg: #e6e6e8;
+  --chip-texto: var(--texto);
+  --raio-card: 16px;
+  --sombra-cartao: 0 1px 2px rgba(20, 20, 22, .05), 0 10px 26px -18px rgba(20, 20, 22, .28);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #151515;
+    --linha: #2c2c2e;
+    --grade: #202020;
+    --texto: #f4f4f5;
+    --suave: #b8b8bc;
+    --cartao: #1e1e20;
+    --chip-bg: #3a3a3d;
+    --chip-texto: #f4f4f5;
+    --sombra-cartao: none;
+  }
+}
+
+:root[data-theme="light"] {
+  --fundo: #f3f3f4; --linha: #e2e2e4; --grade: #e9e9ea; --texto: #141416; --suave: #56565e;
+  --cartao: #ffffff; --chip-bg: #e6e6e8; --chip-texto: #141416;
+  --sombra-cartao: 0 1px 2px rgba(20, 20, 22, .05), 0 10px 26px -18px rgba(20, 20, 22, .28);
+}
+
+:root[data-theme="dark"] {
+  --fundo: #151515; --linha: #2c2c2e; --grade: #202020; --texto: #f4f4f5; --suave: #b8b8bc;
+  --cartao: #1e1e20; --chip-bg: #3a3a3d; --chip-texto: #f4f4f5;
+  --sombra-cartao: none;
+}
+
+/* cartoes, listas e caixas com o canto maior do print */
+.cartao, .marco, .form, .num, .guia-proximo, .querer a, .tema-card-lista a, a.cartao.guia-lista,
+.guia-pre .ferramentas, .guia-pre .pare-se, .resposta-rapida, .nao-resolveu, .guia-ferramenta,
+.opcao, .res-calc, .banner-diag, .aviso-versao { border-radius: var(--raio-card); }
+
+/* botoes e campos com canto medio */
+.botao, .botao-sec, .busca, .form input, .form textarea, .form select, .copiar-res { border-radius: 12px; }
+
+/* filtros cheios de cinza, como no print (o escolhido continua azul) */
+.chip, .topico-btn, .tag, .sug, .hist button {
+  background: var(--chip-bg);
+  border-color: transparent;
+  color: var(--chip-texto);
+}
+.chip:hover, .topico-btn:hover, .hist button:hover { border-color: var(--linha); color: var(--texto); }
+.chip[aria-pressed="true"], .topico-btn.ativo, .topico-btn[aria-pressed="true"] {
+  background: var(--destaque); border-color: var(--destaque); color: #fff;
+}
+
