@@ -96,6 +96,16 @@
     <priority>.8</priority>
   </url>
   <url>
+    <loc>https://ideiaslab.github.io/guia-celular-esquentando.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/guia-celular-lento.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
     <loc>https://ideiaslab.github.io/guia-celular-nao-liga.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>.8</priority>
@@ -116,6 +126,11 @@
     <priority>.8</priority>
   </url>
   <url>
+    <loc>https://ideiaslab.github.io/guia-notificacoes-nao-chegam.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
     <loc>https://ideiaslab.github.io/guia-opcoes-desenvolvedor.html</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>.8</priority>
@@ -123,6 +138,11 @@
   <url>
     <loc>https://ideiaslab.github.io/guia-root.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/guia-som-baixo.html</loc>
+    <lastmod>2026-12-20</lastmod>
     <priority>.8</priority>
   </url>
   <url>
@@ -143,6 +163,11 @@
   <url>
     <loc>https://ideiaslab.github.io/guia-wifi-lento.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/guia-wifi-nao-conecta.html</loc>
+    <lastmod>2026-12-20</lastmod>
     <priority>.8</priority>
   </url>
   <url>

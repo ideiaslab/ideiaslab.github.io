@@ -118,7 +118,10 @@ ROT = {'index.html': 'DICAS E PROJETOS', '404.html': 'PÁGINA NÃO ENCONTRADA',
        'comprar-usado.html': 'ANTES DE COMPRAR', 'dica-da-semana.html': 'DICA DA SEMANA',
        'temas.html': 'TEMAS', 'tema-bateria.html': 'BATERIA E ENERGIA',
        'tema-espaco.html': 'ESPAÇO E VELOCIDADE', 'tema-seguranca.html': 'SEGURANÇA E BACKUP',
-       'tema-sistema.html': 'SISTEMA E MANUTENÇÃO', 'tema-camera-tela.html': 'CÂMERA, TELA E ACESSÓRIOS'}
+       'tema-sistema.html': 'SISTEMA E MANUTENÇÃO', 'tema-camera-tela.html': 'CÂMERA, TELA E ACESSÓRIOS',
+       'guia-celular-esquentando.html': 'CELULAR ESQUENTANDO', 'guia-celular-lento.html': 'CELULAR LENTO',
+       'guia-wifi-nao-conecta.html': 'WI-FI NÃO CONECTA', 'guia-som-baixo.html': 'SOM BAIXO',
+       'guia-notificacoes-nao-chegam.html': 'NOTIFICAÇÕES NÃO CHEGAM'}
 
 
 def og():

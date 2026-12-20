@@ -21,6 +21,36 @@
   },
   {
    "tipo": "Página",
+   "titulo": "Celular esquentando",
+   "texto": "Por que o aparelho aquece, o que é normal e quando já é defeito.",
+   "link": "guia-celular-esquentando.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Celular lento",
+   "texto": "Espaço livre, apps em segundo plano e o que testar antes de trocar de aparelho.",
+   "link": "guia-celular-lento.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Wi-Fi não conecta",
+   "texto": "A rede aparece, mas o celular não entra: o que testar na ordem certa.",
+   "link": "guia-wifi-nao-conecta.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Som baixo no celular",
+   "texto": "Sujeira, ajuste ou defeito no alto-falante: como descobrir.",
+   "link": "guia-som-baixo.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Notificações não chegam",
+   "texto": "Por que o app fica quieto e o que liberar para ele avisar.",
+   "link": "guia-notificacoes-nao-chegam.html"
+  },
+  {
+   "tipo": "Página",
    "titulo": "Dica da semana",
    "texto": "Uma dica curta por semana, para aplicar no mesmo dia.",
    "link": "dica-da-semana.html"
