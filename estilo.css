@@ -1134,13 +1134,13 @@ body.tem-guia main > .nao-resolveu { grid-column: 2; max-width: 880px; }
 .botao, .botao-sec, .busca, .form input, .form textarea, .form select, .copiar-res { border-radius: 12px; }
 
 /* filtros cheios de cinza, como no print (o escolhido continua azul) */
-.chip, .topico-btn, .tag, .sug, .hist button {
+body .chip, body .topico-btn, body .tag, body .sug, body .hist button {
   background: var(--chip-bg);
   border-color: transparent;
   color: var(--chip-texto);
 }
-.chip:hover, .topico-btn:hover, .hist button:hover { border-color: var(--linha); color: var(--texto); }
-.chip[aria-pressed="true"], .topico-btn.ativo, .topico-btn[aria-pressed="true"] {
+body .chip:hover, body .topico-btn:hover, body .hist button:hover { border-color: var(--linha); color: var(--texto); }
+body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-pressed="true"] {
   background: var(--destaque); border-color: var(--destaque); color: #fff;
 }
 
