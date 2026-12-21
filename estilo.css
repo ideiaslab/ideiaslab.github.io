@@ -1144,3 +1144,138 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
   background: var(--destaque); border-color: var(--destaque); color: #fff;
 }
 
+
+/* ====== v0.11: menus com vidro em camadas e entrada estilo iOS ====== */
+:root {
+  --vidro-bg: color-mix(in srgb, #ffffff 58%, transparent);
+  --vidro-camada: color-mix(in srgb, #ffffff 46%, transparent);
+  --vidro-camada-borda: rgba(255, 255, 255, .78);
+  --vidro-borda: rgba(255, 255, 255, .72);
+  --vidro-brilho: rgba(255, 255, 255, .92);
+  --vidro-profundidade: rgba(15, 23, 42, .05);
+  --vidro-anel: rgba(15, 23, 42, .10);
+  --vidro-sombra: 0 24px 52px -20px rgba(15, 23, 42, .38), 0 2px 8px rgba(15, 23, 42, .07);
+  --ios-mola: cubic-bezier(.22, 1.28, .36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --vidro-bg: color-mix(in srgb, #232326 54%, transparent);
+    --vidro-camada: color-mix(in srgb, #ffffff 12%, transparent);
+    --vidro-camada-borda: rgba(255, 255, 255, .16);
+    --vidro-borda: rgba(255, 255, 255, .18);
+    --vidro-brilho: rgba(255, 255, 255, .22);
+    --vidro-profundidade: rgba(0, 0, 0, .30);
+    --vidro-anel: rgba(255, 255, 255, .10);
+    --vidro-sombra: 0 24px 56px -18px rgba(0, 0, 0, .62), 0 2px 10px rgba(0, 0, 0, .38);
+  }
+}
+
+:root[data-theme="light"] {
+  --vidro-bg: color-mix(in srgb, #ffffff 58%, transparent);
+  --vidro-camada: color-mix(in srgb, #ffffff 46%, transparent);
+  --vidro-camada-borda: rgba(255, 255, 255, .78);
+  --vidro-borda: rgba(255, 255, 255, .72);
+  --vidro-brilho: rgba(255, 255, 255, .92);
+  --vidro-profundidade: rgba(15, 23, 42, .05);
+  --vidro-anel: rgba(15, 23, 42, .10);
+  --vidro-sombra: 0 24px 52px -20px rgba(15, 23, 42, .38), 0 2px 8px rgba(15, 23, 42, .07);
+}
+
+:root[data-theme="dark"] {
+  --vidro-bg: color-mix(in srgb, #232326 54%, transparent);
+  --vidro-camada: color-mix(in srgb, #ffffff 12%, transparent);
+  --vidro-camada-borda: rgba(255, 255, 255, .16);
+  --vidro-borda: rgba(255, 255, 255, .18);
+  --vidro-brilho: rgba(255, 255, 255, .22);
+  --vidro-profundidade: rgba(0, 0, 0, .30);
+  --vidro-anel: rgba(255, 255, 255, .10);
+  --vidro-sombra: 0 24px 56px -18px rgba(0, 0, 0, .62), 0 2px 10px rgba(0, 0, 0, .38);
+}
+
+/* os paineis de menu com vidro mais forte, borda clara e brilho na aresta */
+.flutuante, .flutuante-topo, .menu-caixa, .menu-baixo, .topo, .toast, .termo-pop {
+  background:
+    linear-gradient(160deg, var(--vidro-brilho) 0%, transparent 42%, var(--vidro-profundidade) 100%),
+    var(--vidro-bg);
+  border-color: var(--vidro-borda);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  backdrop-filter: blur(30px) saturate(190%);
+  box-shadow: var(--vidro-sombra), inset 0 1px 0 var(--vidro-brilho), inset 0 0 0 1px var(--vidro-anel);
+}
+
+.menu-baixo, .menu-caixa { border-radius: 26px; }
+.menu-baixo a, .menu-caixa a, .topico-painel a {
+  background:
+    linear-gradient(160deg, var(--vidro-brilho) 0%, transparent 58%),
+    var(--vidro-camada);
+  border: 1px solid var(--vidro-camada-borda);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .06), inset 0 1px 0 var(--vidro-brilho);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+}
+.menu-baixo a:hover, .menu-baixo a:focus-visible,
+.menu-caixa a:hover, .menu-caixa a:focus-visible { border-color: var(--vidro-borda); box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .3), inset 0 1px 0 var(--vidro-brilho); }
+.menu-baixo .ico { background: var(--vidro-camada); border: 1px solid var(--vidro-camada-borda); }
+.menu-baixo a[aria-current="page"] .ico { background: var(--destaque); border-color: transparent; }
+
+/* o fundo escurece e desfoca um pouco, como no iOS */
+.menu-veu.aberta { background: rgba(0, 0, 0, .22); -webkit-backdrop-filter: blur(6px) saturate(.9); backdrop-filter: blur(6px) saturate(.9); }
+
+/* ---- entrada em camadas: cada item sobe, cresce e sai do desfoque ---- */
+@keyframes ios-camada-entra {
+  0% { opacity: 0; transform: translate3d(0, 16px, 0) scale(.74); filter: blur(9px); }
+  55% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes ios-painel-entra {
+  0% { opacity: 0; transform: translate3d(0, 28px, 0) scale(.86); filter: blur(12px); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes ios-caixa-entra {
+  0% { opacity: 0; transform: translate3d(0, -14px, 0) scale(.88); filter: blur(10px); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+
+.menu-baixo.aberta { animation: ios-painel-entra .62s var(--ios-mola) both; }
+.menu-caixa.aberta { animation: ios-caixa-entra .5s var(--ios-mola) both; }
+
+.menu-baixo.aberta a, .menu-caixa.aberta a, .topico-painel.aberta a, .topico-painel.sobe.aberta a {
+  opacity: 1;
+  transform: none;
+  animation: ios-camada-entra .58s var(--ios-mola) both;
+  animation-delay: calc(var(--i, 0) * 42ms + 50ms);
+}
+.menu-baixo.aberta a:nth-child(2), .menu-caixa.aberta a:nth-child(2) { animation-delay: calc(var(--i, 0) * 42ms + 50ms); }
+
+/* o item do menu que abre tambem entra como camada */
+.flutuante .item[aria-expanded="true"] { animation: ios-camada-entra .42s var(--ios-mola) both; }
+.flutuante .pilula {
+  background: linear-gradient(160deg, var(--vidro-brilho) 0%, transparent 60%), var(--nav-ativo);
+  backdrop-filter: blur(10px) saturate(180%);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+}
+
+/* toque estilo iOS: o item afunda e volta com mola */
+.flutuante .item:active, .flutuante-topo button:active, .menu-caixa a:active, .menu-baixo a:active {
+  transform: scale(.94);
+  transition-duration: .12s;
+}
+.flutuante .item, .flutuante-topo button, .menu-caixa a, .menu-baixo a {
+  transition: background .25s ease, color .2s ease, transform .34s var(--ios-mola), opacity .2s ease;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root { --vidro-bg: var(--fundo); --vidro-camada: var(--cartao); }
+  .flutuante, .flutuante-topo, .menu-caixa, .menu-baixo, .topo, .toast, .termo-pop, .menu-baixo a, .menu-caixa a, .topico-painel a {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-baixo.aberta, .menu-caixa.aberta,
+  .menu-baixo.aberta a, .menu-caixa.aberta a, .topico-painel.aberta a,
+  .flutuante .item[aria-expanded="true"] { animation: none !important; filter: none !important; }
+  .menu-baixo a, .menu-caixa a, .flutuante .item, .flutuante-topo button { transition: background .2s, color .2s, opacity .2s !important; }
+}
