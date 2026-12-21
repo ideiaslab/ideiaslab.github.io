@@ -1279,3 +1279,64 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
   .flutuante .item[aria-expanded="true"] { animation: none !important; filter: none !important; }
   .menu-baixo a, .menu-caixa a, .flutuante .item, .flutuante-topo button { transition: background .2s, color .2s, opacity .2s !important; }
 }
+
+/* ====== v0.12: sobreposicao so no menu escolhido, cantos mais redondos e icones em circulo ====== */
+:root, :root[data-theme="light"] {
+  --menu-ativo: color-mix(in srgb, var(--destaque) 22%, transparent);
+  --menu-ativo-borda: color-mix(in srgb, var(--destaque) 38%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --menu-ativo: rgba(255, 255, 255, .22);
+    --menu-ativo-borda: rgba(255, 255, 255, .34);
+  }
+}
+:root[data-theme="dark"] {
+  --menu-ativo: rgba(255, 255, 255, .22);
+  --menu-ativo-borda: rgba(255, 255, 255, .34);
+}
+
+/* o icone de cada item do menu agora e um circulo */
+.menu-baixo .ico, #menu-baixo-painel .ico, .menu-baixo a[aria-current="page"] .ico {
+  border-radius: 50%;
+}
+
+/* passar o dedo ou o mouse nao acende mais a sobreposicao: so uma borda mais clara */
+#menu-baixo-painel a:hover, #menu-baixo-painel a:focus-visible,
+.menu-baixo a:hover, .menu-baixo a:focus-visible,
+.menu-caixa a:hover, .menu-caixa a:focus-visible {
+  background: linear-gradient(160deg, var(--vidro-brilho) 0%, transparent 58%), var(--vidro-camada);
+}
+
+/* a sobreposicao aparece so no item da pagina em que a pessoa esta */
+#menu-baixo-painel a[aria-current="page"],
+.menu-baixo a[aria-current="page"],
+.menu-caixa a[aria-current="page"],
+.topico-painel a[aria-current="true"] {
+  border-radius: 999px;
+  background:
+    linear-gradient(165deg, var(--vidro-brilho) 0%, transparent 52%),
+    var(--menu-ativo);
+  border-color: var(--menu-ativo-borda);
+  box-shadow: 0 10px 24px -14px rgba(15, 23, 42, .55), inset 0 1px 0 var(--vidro-brilho), inset 0 0 0 1px var(--vidro-anel);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+}
+#menu-baixo-painel a[aria-current="page"]:hover,
+#menu-baixo-painel a[aria-current="page"]:focus-visible,
+.menu-baixo a[aria-current="page"]:hover,
+.menu-baixo a[aria-current="page"]:focus-visible {
+  background:
+    linear-gradient(165deg, var(--vidro-brilho) 0%, transparent 52%),
+    var(--menu-ativo);
+  border-color: var(--menu-ativo-borda);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #menu-baixo-painel a[aria-current="page"], .menu-baixo a[aria-current="page"],
+  .menu-caixa a[aria-current="page"], .topico-painel a[aria-current="true"] {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: color-mix(in srgb, var(--destaque) 16%, var(--cartao));
+  }
+}
