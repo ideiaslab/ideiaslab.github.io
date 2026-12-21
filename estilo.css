@@ -1340,3 +1340,26 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
     background: color-mix(in srgb, var(--destaque) 16%, var(--cartao));
   }
 }
+
+/* ====== v0.13: sem sobreposicao nas outras opcoes; so o menu escolhido tem fundo ====== */
+.menu-baixo a:not([aria-current="page"]),
+.menu-caixa a:not([aria-current="page"]),
+#menu-baixo-painel a:not([aria-current="page"]),
+.topico-painel a:not([aria-current="true"]) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.menu-baixo a:not([aria-current="page"]):hover,
+.menu-baixo a:not([aria-current="page"]):focus-visible,
+.menu-caixa a:not([aria-current="page"]):hover,
+.menu-caixa a:not([aria-current="page"]):focus-visible,
+#menu-baixo-painel a:not([aria-current="page"]):hover,
+#menu-baixo-painel a:not([aria-current="page"]):focus-visible {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
