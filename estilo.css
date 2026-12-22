@@ -1414,3 +1414,12 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
   animation-delay: min(calc(var(--i, 0) * 34ms + 80ms), 300ms);
 }
 .flutuante .item[aria-expanded="true"] { animation-duration: .4s; }
+
+/* ====== v0.16: entrada mais calma (painel .87s, itens .8s, passo 48ms) ====== */
+.menu-baixo.aberta { animation-duration: .87s; }
+.menu-caixa.aberta { animation-duration: .74s; }
+.menu-baixo.aberta a, .menu-caixa.aberta a, .topico-painel.aberta a, .topico-painel.sobe.aberta a {
+  animation-duration: .8s;
+  animation-delay: min(calc(var(--i, 0) * 48ms + 80ms), 560ms);
+}
+.flutuante .item[aria-expanded="true"] { animation-duration: .56s; }
