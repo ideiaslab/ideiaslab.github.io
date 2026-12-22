@@ -1363,3 +1363,45 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
   box-shadow: none;
 }
 
+
+/* ====== v0.14: animacoes leves, sem perder o ar premium ====== */
+
+/* entrada sem desfoque: so opacity e transform, que a placa grafica faz barato */
+@keyframes lab-camada-entra {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(.86); }
+  55% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes lab-painel-entra {
+  0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(.92); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes lab-caixa-entra {
+  0% { opacity: 0; transform: translate3d(0, -10px, 0) scale(.94); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* mola curta e fila com teto de 170ms: o menu inteiro entra em menos de meio segundo */
+.menu-baixo.aberta { animation: lab-painel-entra .44s var(--ios-mola) both; will-change: transform, opacity; }
+.menu-caixa.aberta { animation: lab-caixa-entra .38s var(--ios-mola) both; will-change: transform, opacity; }
+.menu-baixo.aberta a, .menu-caixa.aberta a, .topico-painel.aberta a, .topico-painel.sobe.aberta a {
+  opacity: 1;
+  transform: none;
+  animation: lab-camada-entra .42s var(--ios-mola) both;
+  animation-delay: min(calc(var(--i, 0) * 30ms + 40ms), 170ms);
+}
+.flutuante .item[aria-expanded="true"] { animation: lab-camada-entra .3s var(--ios-mola) both; }
+
+/* vidro mais leve: menos raio de desfoque por painel */
+.flutuante, .flutuante-topo, .menu-caixa, .menu-baixo, .topo, .toast, .termo-pop {
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: blur(20px) saturate(165%);
+}
+/* o painel atras ja esta desfocado: o item e a pilula nao precisam de outro desfoque */
+#menu-baixo-painel a, .menu-baixo a, .menu-caixa a, .topico-painel a,
+#menu-baixo-painel a[aria-current="page"], .menu-baixo a[aria-current="page"],
+.menu-caixa a[aria-current="page"], .topico-painel a[aria-current="true"] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.menu-veu.aberta { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
