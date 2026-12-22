@@ -1364,91 +1364,9 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
 }
 
 
-/* ====== v0.14: animacoes leves, sem perder o ar premium ====== */
+/* ====== v0.14: entrada do menu (tempos finais) ====== */
 
-/* entrada sem desfoque: so opacity e transform, que a placa grafica faz barato */
-@keyframes lab-camada-entra {
-  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(.86); }
-  55% { opacity: 1; }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes lab-painel-entra {
-  0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(.92); }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes lab-caixa-entra {
-  0% { opacity: 0; transform: translate3d(0, -10px, 0) scale(.94); }
-  100% { opacity: 1; transform: none; }
-}
-
-/* mola curta e fila com teto de 170ms: o menu inteiro entra em menos de meio segundo */
-.menu-baixo.aberta { animation: lab-painel-entra .44s var(--ios-mola) both; will-change: transform, opacity; }
-.menu-caixa.aberta { animation: lab-caixa-entra .38s var(--ios-mola) both; will-change: transform, opacity; }
-.menu-baixo.aberta a, .menu-caixa.aberta a, .topico-painel.aberta a, .topico-painel.sobe.aberta a {
-  opacity: 1;
-  transform: none;
-  animation: lab-camada-entra .42s var(--ios-mola) both;
-  animation-delay: min(calc(var(--i, 0) * 30ms + 40ms), 170ms);
-}
-.flutuante .item[aria-expanded="true"] { animation: lab-camada-entra .3s var(--ios-mola) both; }
-
-/* vidro mais leve: menos raio de desfoque por painel */
-.flutuante, .flutuante-topo, .menu-caixa, .menu-baixo, .topo, .toast, .termo-pop {
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
-  backdrop-filter: blur(20px) saturate(165%);
-}
-/* o painel atras ja esta desfocado: o item e a pilula nao precisam de outro desfoque */
-#menu-baixo-painel a, .menu-baixo a, .menu-caixa a, .topico-painel a,
-#menu-baixo-painel a[aria-current="page"], .menu-baixo a[aria-current="page"],
-.menu-caixa a[aria-current="page"], .topico-painel a[aria-current="true"] {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-.menu-veu.aberta { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-
-/* ====== v0.15: animacoes um pouco mais lentas, ainda sem desfoque ====== */
-.menu-baixo.aberta { animation-duration: .58s; }
-.menu-caixa.aberta { animation-duration: .52s; }
-.menu-baixo.aberta a, .menu-caixa.aberta a, .topico-painel.aberta a, .topico-painel.sobe.aberta a {
-  animation-duration: .5s;
-  animation-delay: min(calc(var(--i, 0) * 34ms + 80ms), 300ms);
-}
-.flutuante .item[aria-expanded="true"] { animation-duration: .4s; }
-
-/* ====== v0.16: entrada mais calma (painel .87s, itens .8s, passo 48ms) ====== */
-.menu-baixo.aberta { animation-duration: .87s; }
-.menu-caixa.aberta { animation-duration: .74s; }
-.menu-baixo.aberta a, .menu-caixa.aberta a, .topico-painel.aberta a, .topico-painel.sobe.aberta a {
-  animation-duration: .8s;
-  animation-delay: min(calc(var(--i, 0) * 48ms + 80ms), 560ms);
-}
-.flutuante .item[aria-expanded="true"] { animation-duration: .56s; }
-
-/* ====== v0.17: entrada com desfoque suave (painel .93s, itens .84s, passo 51ms) ====== */
-@keyframes lab-camada-entra {
-  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(.94); filter: blur(6px); }
-  40% { opacity: 1; filter: blur(0); }
-  100% { opacity: 1; transform: none; filter: blur(0); }
-}
-@keyframes lab-painel-entra {
-  0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(.96); filter: blur(10px); }
-  45% { opacity: 1; filter: blur(0); }
-  100% { opacity: 1; transform: none; filter: blur(0); }
-}
-@keyframes lab-caixa-entra {
-  0% { opacity: 0; transform: translate3d(0, -10px, 0) scale(.96); filter: blur(8px); }
-  45% { opacity: 1; filter: blur(0); }
-  100% { opacity: 1; transform: none; filter: blur(0); }
-}
-.menu-baixo.aberta { animation-duration: .93s; will-change: transform, opacity, filter; }
-.menu-caixa.aberta { animation-duration: .8s; will-change: transform, opacity, filter; }
-.menu-baixo.aberta a, .menu-caixa.aberta a, .topico-painel.aberta a, .topico-painel.sobe.aberta a {
-  animation-duration: .84s;
-  animation-delay: min(calc(var(--i, 0) * 51ms + 80ms), 600ms);
-}
-.flutuante .item[aria-expanded="true"] { animation-duration: .6s; }
-
-/* ====== v0.18: volta aos tempos da v0.16, com desfoque de 8px ====== */
+/* entrada com desfoque de 8px que some no comeco: so opacity, transform e filter */
 @keyframes lab-camada-entra {
   0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(.94); filter: blur(8px); }
   40% { opacity: 1; filter: blur(0); }
@@ -1464,10 +1382,28 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
   45% { opacity: 1; filter: blur(0); }
   100% { opacity: 1; transform: none; filter: blur(0); }
 }
-.menu-baixo.aberta { animation-duration: .87s; will-change: transform, opacity, filter; }
-.menu-caixa.aberta { animation-duration: .74s; will-change: transform, opacity, filter; }
+
+/* mola curta, fila com passo de 48ms e teto de 560ms */
+.menu-baixo.aberta { animation: lab-painel-entra .87s var(--ios-mola) both; will-change: transform, opacity, filter; }
+.menu-caixa.aberta { animation: lab-caixa-entra .74s var(--ios-mola) both; will-change: transform, opacity, filter; }
 .menu-baixo.aberta a, .menu-caixa.aberta a, .topico-painel.aberta a, .topico-painel.sobe.aberta a {
-  animation-duration: .8s;
+  opacity: 1;
+  transform: none;
+  animation: lab-camada-entra .8s var(--ios-mola) both;
   animation-delay: min(calc(var(--i, 0) * 48ms + 80ms), 560ms);
 }
-.flutuante .item[aria-expanded="true"] { animation-duration: .56s; }
+.flutuante .item[aria-expanded="true"] { animation: lab-camada-entra .56s var(--ios-mola) both; }
+
+/* vidro mais leve: menos raio de desfoque por painel */
+.flutuante, .flutuante-topo, .menu-caixa, .menu-baixo, .topo, .toast, .termo-pop {
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: blur(20px) saturate(165%);
+}
+/* o painel atras ja esta desfocado: o item e a pilula nao precisam de outro desfoque */
+#menu-baixo-painel a, .menu-baixo a, .menu-caixa a, .topico-painel a,
+#menu-baixo-painel a[aria-current="page"], .menu-baixo a[aria-current="page"],
+.menu-caixa a[aria-current="page"], .topico-painel a[aria-current="true"] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.menu-veu.aberta { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
