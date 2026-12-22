@@ -1407,3 +1407,18 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
   backdrop-filter: none;
 }
 .menu-veu.aberta { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+
+/* ====== v0.19: sem desfoque animado no vidro, para o painel nao piscar no Android ====== */
+/* animar filter num elemento com backdrop-filter faz o vidro sumir e voltar;
+   o painel entra so com opacity e transform, e os itens continuam com blur de 8px */
+@keyframes lab-painel-entra {
+  0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(.96); }
+  45% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes lab-caixa-entra {
+  0% { opacity: 0; transform: translate3d(0, -10px, 0) scale(.96); }
+  45% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+.menu-baixo.aberta, .menu-caixa.aberta { will-change: transform, opacity; }

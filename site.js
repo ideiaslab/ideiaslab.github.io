@@ -136,6 +136,7 @@ var IDEIASLAB_VERSAO = 'V_0.9.9.0-Alpha-1';
   var btn = document.getElementById('menu-baixo'), painel = document.getElementById('menu-baixo-painel'), veu = document.getElementById('menu-veu'), barra = document.querySelector('.flutuante');
   if (!btn || !painel || !barra) return;
   var largo = window.matchMedia('(min-width: 900px)');
+  var abertoEm = 0;
   function abrir() {
     var b = btn.getBoundingClientRect(), r = barra.getBoundingClientRect(), w = window.innerWidth, dir = Math.max(12, w - r.right);
     if (largo.matches) {
@@ -148,6 +149,9 @@ var IDEIASLAB_VERSAO = 'V_0.9.9.0-Alpha-1';
     }
     painel.classList.add('aberta'); veu.classList.add('aberta');
     btn.setAttribute('aria-expanded', 'true');
+    /* o toque as vezes faz a pagina rolar (foco no botao ou barra do navegador);
+       guarda o instante para o scroll nao fechar o menu logo depois de abrir */
+    abertoEm = Date.now();
   }
   function fechar() {
     painel.classList.remove('aberta'); veu.classList.remove('aberta');
@@ -157,7 +161,10 @@ var IDEIASLAB_VERSAO = 'V_0.9.9.0-Alpha-1';
   painel.addEventListener('click', function (e) { if (e.target.closest('a')) fechar(); });
   document.addEventListener('click', function (e) { if (!painel.contains(e.target) && !btn.contains(e.target)) fechar(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && painel.classList.contains('aberta')) { fechar(); btn.focus(); } });
-  window.addEventListener('scroll', fechar, { passive: true });
+  window.addEventListener('scroll', function () {
+    if (Date.now() - abertoEm < 600) return;
+    fechar();
+  }, { passive: true });
   window.addEventListener('resize', fechar);
   /* marca no painel a pagina em que a pessoa esta */
   (function () {
