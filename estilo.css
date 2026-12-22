@@ -1423,3 +1423,27 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
   animation-delay: min(calc(var(--i, 0) * 48ms + 80ms), 560ms);
 }
 .flutuante .item[aria-expanded="true"] { animation-duration: .56s; }
+
+/* ====== v0.17: entrada com desfoque suave (painel .93s, itens .84s, passo 51ms) ====== */
+@keyframes lab-camada-entra {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(.94); filter: blur(6px); }
+  40% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes lab-painel-entra {
+  0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(.96); filter: blur(10px); }
+  45% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes lab-caixa-entra {
+  0% { opacity: 0; transform: translate3d(0, -10px, 0) scale(.96); filter: blur(8px); }
+  45% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+.menu-baixo.aberta { animation-duration: .93s; will-change: transform, opacity, filter; }
+.menu-caixa.aberta { animation-duration: .8s; will-change: transform, opacity, filter; }
+.menu-baixo.aberta a, .menu-caixa.aberta a, .topico-painel.aberta a, .topico-painel.sobe.aberta a {
+  animation-duration: .84s;
+  animation-delay: min(calc(var(--i, 0) * 51ms + 80ms), 600ms);
+}
+.flutuante .item[aria-expanded="true"] { animation-duration: .6s; }
