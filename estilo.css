@@ -1422,3 +1422,18 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
   100% { opacity: 1; transform: none; }
 }
 .menu-baixo.aberta, .menu-caixa.aberta { will-change: transform, opacity; }
+
+/* ====== v0.20: o botao "Menu" (3 tracos + label) nao entra a piscar ====== */
+/* antes o botao recebia a animacao de camada: ficava invisivel e desfocado
+   por um instante e voltava com um pulo. agora so os 3 tracos e o fundo animam */
+.flutuante #menu-baixo[aria-expanded="true"] {
+  animation: none;
+  filter: none;
+  -webkit-filter: none;
+}
+.flutuante #menu-baixo[aria-expanded="true"] svg,
+.flutuante #menu-baixo[aria-expanded="true"] svg path {
+  animation: none;
+  filter: none;
+  -webkit-filter: none;
+}
