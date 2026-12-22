@@ -1405,3 +1405,12 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
   backdrop-filter: none;
 }
 .menu-veu.aberta { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+
+/* ====== v0.15: animacoes um pouco mais lentas, ainda sem desfoque ====== */
+.menu-baixo.aberta { animation-duration: .58s; }
+.menu-caixa.aberta { animation-duration: .52s; }
+.menu-baixo.aberta a, .menu-caixa.aberta a, .topico-painel.aberta a, .topico-painel.sobe.aberta a {
+  animation-duration: .5s;
+  animation-delay: min(calc(var(--i, 0) * 34ms + 80ms), 300ms);
+}
+.flutuante .item[aria-expanded="true"] { animation-duration: .4s; }
