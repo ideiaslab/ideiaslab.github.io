@@ -518,16 +518,3 @@ var IDEIASLAB_VERSAO = 'V_0.9.9.0-Alpha-1';
   if (window.matchMedia('(min-width: 1100px)').matches) det.open = true;
   guia.parentNode.insertBefore(det, guia);
 })();
-
-/* ---- contador de visitas (opcional) ---- */
-/* Crie uma conta gratis em goatcounter.com, escolha um codigo curto (ex.: ideiaslab)
-   e escreva esse codigo entre as aspas da linha abaixo. Sem codigo, nada e carregado. */
-(function () {
-  var codigo = '';
-  if (!codigo) return;
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://gc.zgo.at/count.js';
-  s.setAttribute('data-goatcounter', 'https://' + codigo + '.goatcounter.com/count');
-  document.head.appendChild(s);
-})();
