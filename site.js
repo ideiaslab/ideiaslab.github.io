@@ -1,6 +1,6 @@
 /* IdeiasLab — JavaScript comum a todas as páginas.
    Mude a versão só aqui: ela aparece no menu de todas as páginas. */
-var IDEIASLAB_VERSAO = 'V_0.9.9.0-Alpha-1';
+var IDEIASLAB_VERSAO = 'V_1.1.8-Beta-1';
 
 /* ---- float ---- */
 (function () {
