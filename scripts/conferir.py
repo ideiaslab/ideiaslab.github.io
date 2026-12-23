@@ -32,7 +32,8 @@ OBRIGATORIOS = [
 
 def main():
     problemas = []
-    paginas = sorted(SITE.glob('*.html'))
+    # ficheiro de verificacao do Google nao e uma pagina do site
+    paginas = [p for p in sorted(SITE.glob('*.html')) if not p.name.startswith('google')]
     for p in paginas:
         t = p.read_text(encoding='utf-8')
         for _, padrao, nome in OBRIGATORIOS:
