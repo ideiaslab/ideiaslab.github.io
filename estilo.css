@@ -1447,3 +1447,76 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
 .lista-guias { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .lista-guias a { display: block; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--linha); background: var(--cartao); text-decoration: none; color: var(--texto); font-size: .92rem; }
 .lista-guias a:hover, .lista-guias a:focus-visible { border-color: var(--destaque-texto); }
+
+/* ====== v0.22: novidades em dois canais (Beta e Alpha), com ilustracoes ====== */
+.nl-hero { padding-bottom: 8px; }
+.nl-selo-topo { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--linha); background: var(--cartao); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+.nl-selo-topo::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--marca); }
+
+.nl-canais { margin: 0 0 26px; }
+.nl-canais input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+#nl-beta:focus-visible ~ .nl-abas label[for="nl-beta"],
+#nl-alpha:focus-visible ~ .nl-abas label[for="nl-alpha"] { outline: 3px solid var(--destaque); outline-offset: 3px; }
+
+.nl-abas { display: flex; gap: 6px; max-width: 420px; margin: 0 auto; padding: 6px; border-radius: 999px; border: 1px solid var(--linha); background: var(--cartao); box-shadow: var(--sombra-cartao); }
+.nl-abas label { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 48px; padding: 6px 12px; border-radius: 999px; color: var(--suave); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .22s ease, color .22s ease, transform .22s ease; }
+.nl-abas label b { font-size: 1rem; line-height: 1.1; }
+.nl-abas label span { font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+.nl-abas label:active { transform: scale(.98); }
+
+#nl-beta:checked ~ .nl-abas label[for="nl-beta"],
+#nl-alpha:checked ~ .nl-abas label[for="nl-alpha"] { background: var(--marca); color: #16202e; }
+#nl-beta:checked ~ .nl-abas label[for="nl-beta"] span,
+#nl-alpha:checked ~ .nl-abas label[for="nl-alpha"] span { opacity: .7; }
+
+.nl-painel { display: none; }
+#nl-beta:checked ~ .nl-painel-beta,
+#nl-alpha:checked ~ .nl-painel-alpha { display: block; animation: nl-entra .32s cubic-bezier(.22,.9,.3,1) both; }
+@keyframes nl-entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.nl-destaque { position: relative; overflow: hidden; padding: 22px 20px 20px; border-radius: 20px; border: 1px solid var(--linha); background: var(--cartao); box-shadow: var(--sombra-cartao); }
+.nl-destaque::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--marca), color-mix(in srgb, var(--marca) 35%, transparent)); }
+.nl-destaque-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 12px; }
+.nl-etiqueta { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--linha); background: var(--fundo); color: var(--suave); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.nl-etiqueta-atual { background: var(--marca); border-color: transparent; color: #16202e; }
+.nl-ver { font-size: .9rem; font-weight: 700; color: var(--suave); letter-spacing: .01em; }
+.nl-destaque h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 5vw, 1.85rem); line-height: 1.15; letter-spacing: -.02em; }
+.nl-destaque > p { margin: 0 0 18px; color: var(--suave); }
+
+.nl-galeria { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.nl-fig { margin: 0; }
+.nl-quadro { padding: 8px; border-radius: 16px; border: 1px solid var(--linha); background: color-mix(in srgb, var(--marca) 7%, var(--fundo)); }
+.nl-quadro svg { display: block; width: 100%; height: auto; }
+.nl-quadro svg [stroke="var(--linha)"] { stroke: color-mix(in srgb, var(--texto) 20%, transparent); }
+.nl-quadro svg [fill="var(--linha)"] { fill: color-mix(in srgb, var(--texto) 20%, transparent); }
+.nl-fig figcaption { margin-top: 8px; font-size: .84rem; line-height: 1.35; color: var(--suave); }
+.nl-fig figcaption b { font-weight: 600; color: var(--texto); }
+
+.nl-sub { margin: 22px 0 8px; font-size: 1rem; letter-spacing: .01em; }
+.nl-lista { margin: 0; padding-left: 18px; color: var(--suave); font-size: .93rem; }
+.nl-lista li { margin-bottom: 6px; }
+.nl-lista li::marker { color: var(--marca); }
+.nl-nota { margin: 14px 0 0; font-size: .86rem; color: var(--suave); }
+
+.nl-alpha-topo { margin-bottom: 18px; }
+.nl-alpha-topo h2 { margin: 10px 0 4px; font-size: clamp(1.6rem, 6vw, 2.1rem); letter-spacing: -.02em; }
+.nl-alpha-topo p { margin: 0; color: var(--suave); font-size: .92rem; }
+
+.nl-linha { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; }
+.nl-linha::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: linear-gradient(var(--marca), var(--linha)); }
+.nl-item { position: relative; margin-bottom: 14px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--linha); background: var(--cartao); box-shadow: var(--sombra-cartao); }
+.nl-item::before { content: ""; position: absolute; left: -22px; top: 20px; width: 10px; height: 10px; border-radius: 3px; background: var(--fundo); border: 2px solid var(--linha); }
+.nl-item:first-child::before { background: var(--marca); border-color: var(--marca); }
+.nl-marca-ver { display: inline-block; margin-bottom: 6px; font-size: .8rem; font-weight: 700; color: var(--suave); letter-spacing: .01em; }
+.nl-item:first-child .nl-marca-ver { color: var(--texto); }
+.nl-item p { margin: 0; font-size: .9rem; color: var(--suave); }
+
+@media (max-width: 420px) {
+  .nl-destaque { padding: 18px 16px; }
+  .nl-abas label { min-height: 44px; }
+  .nl-abas label span { display: none; }
+  .nl-item { padding: 12px 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nl-beta:checked ~ .nl-painel-beta, #nl-alpha:checked ~ .nl-painel-alpha { animation: none; }
+}

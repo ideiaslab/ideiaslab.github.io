@@ -79,34 +79,234 @@
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <div class="hero">
-      <h1>Novidades de Versão</h1>
-      <p>O que mudou no site a cada versão.</p>
+    <div class="hero nl-hero">
+      <span class="nl-selo-topo">Diário do laboratório</span>
+      <h1>Novidades de versão</h1>
+      <p>O que mudou no site a cada versão. O Beta é o site de hoje. O Alpha é o começo, guardado aqui.</p>
     </div>
-    <section>
-      <article class="cartao dica-dia"><span class="data" id="v0990">V_0.9.9.0-Alpha-1</span><p>A troca de uma página para outra agora tem uma entrada suave, e o menu de baixo, a barra de cima e o logo continuam no lugar enquanto a página muda. A barra de progresso dos guias e a pílula do menu passaram a animar só com transform, o que deixa a rolagem mais leve. As bolhas do topo pausam quando saem da tela. Botões, chips e cartões clicáveis ganharam transições curtas, e a elevação ao passar o mouse só aparece em aparelhos com mouse. As respostas abertas em “+” agora abrem e fecham com altura suave, e as cores do vidro dos menus acompanham a troca de tema sem pulo.</p></article>
-      <article class="cartao dica-dia"><span class="data" id="v09893">V_0.9.8.9-Alpha-3</span><p>Os menus voltaram a ter efeito de vidro fosco, agora no estilo do iPhone: fundo translúcido no mesmo tom escuro de antes, desfoque forte, brilho suave na borda e sombra mais macia. No menu de baixo, o destaque do item atual virou uma pílula que desliza de um item para o outro e continua de uma página para outra. O toque nos botões agora afunda de leve, como no iOS.</p></article>
-      <article class="cartao dica-dia"><span class="data" id="v0989">V_0.9.8.9-Alpha-2</span><p>O site agora tem páginas por tema (bateria, espaço, segurança, sistema e câmera e tela) para achar os guias mais rápido. A busca lê o texto dos passos dos guias, o rodapé tem um mapa do site, os guias têm um índice fixo no computador e um teste automático confere se falta descrição, endereço ou imagem em alguma página.</p></article>
-      <article class="cartao dica-dia"><span class="data" id="v0988">V_0.9.8.8-Alpha</span><p>No computador, o menu agora abre para baixo da barra de cima, em duas colunas, e mostra todos os atalhos de uma vez, sem rolar. Também arrumei os detalhes de busca e de compartilhamento: a página de erro não entra mais no Google, o feed de novidades aparece em todas as páginas e o número da versão ficou igual em todo o site. O menu agora também marca em que página você está.</p></article>
-      <article class="cartao dica-dia"><span class="data" id="v0987">V_0.9.8.7-Alpha</span><p>Os cartoes da pagina Projetos passaram a usar o mesmo formato do diagnostico guiado, com o icone em um quadrado colorido e uma cor por card: azul, amarelo e verde. O numero da versao no menu agora vem de um arquivo pequeno (versao.json), entao ele se atualiza sozinho quando o site muda, mesmo que o navegador ainda guarde uma copia antiga da pagina.</p></article>
-      <article class="cartao dica-dia"><span class="data" id="v0986">V_0.9.8.6-Alpha</span><p>Entraram o layout para computador, com menu de topo, pagina mais larga e cartoes em grade, e os botoes e chips de todo o site passaram a ter pelo menos 44 px de altura, para o toque acertar com mais facilidade. As telas estreitas, de 320 px a 420 px, ganharam menos respiro, titulos menores e uma barra de baixo mais enxuta. O texto respeita o tamanho de fonte do aparelho e o zoom do navegador, e o botao de leitura mostra A, A+ e A++ na barra de cima. O menu de topo do computador fica sempre visivel e a pagina Sobre tambem foi atualizada.</p></article>
-      <article class="cartao dica-dia"><span class="data" id="v0985">V_0.9.8.5-Alpha</span><p>Entraram quatro guias novos: câmera embaçada, celular que não liga, WhatsApp sem espaço e troca de tela. Chegaram também as páginas Mitos e verdades, Antes de comprar um celular usado e Dica da semana, com uma dica por semana. O quiz ganhou o Quiz do dia, com cinco perguntas iguais para todo mundo. A página inicial agora mostra 12 dicas e um botão “Ver todas”, e tem o botão “Me surpreenda” para sortear uma dica. Em Minhas dicas dá para exportar e importar as dicas salvas em um arquivo. Quando o site muda de versão, aparece um aviso com o link das novidades. O menu de baixo ganhou três páginas novas e o site ganhou um script que gera o mapa do site, o feed e as imagens de compartilhamento.</p></article>
-      <article class="cartao"><span class="data">V_0.9.0-Alpha</span><p>O menu de baixo ganhou "Comece por aqui" e "Minhas dicas". A barra de cima ganhou um botão de leitura, com três tamanhos de texto, e os guias ganharam barra de progresso, sumário dos passos e estilo de impressão. Entraram cinco guias novos, com tempo, nível de risco e "se der errado". Também chegaram a checklist de segurança, a trilha de 5 passos, o feed RSS, filtros na busca e no quiz, filtro por nível nas dicas, destaque do termo buscado, salvar dicas e guias no aparelho, comparador de carregadores e o botão de copiar o resultado das calculadoras. Cada página passou a ter a sua própria imagem de compartilhamento.</p></article>
-      <article class="cartao"><span class="data">V_0.8.9.6-Alpha</span><p>O JavaScript comum saiu das páginas e virou um arquivo só (site.js), e a versão agora aparece num lugar só. Cada guia ganhou página própria, com endereço para compartilhar e dados estruturados para o Google. A busca monta o índice sozinha a partir das páginas. Entraram sitemap.xml, robots.txt e dados estruturados no site. A página inicial ganhou 12 dicas e 6 curiosidades novas, contagem automática dos temas e link de pular para o conteúdo. Também corrigi erros de texto, o título repetido e os números da página Sobre.</p></article>
-      <article class="cartao"><span class="data">V_0.8.9.5-Alpha</span><p>Entraram o Quiz com sequência de dias, a página Meu celular, a Busca, o compartilhar do site e o instalar como app, além do rodapé com créditos e WhatsApp. A página inicial ganhou ilustração, carrossel de temas, Termo do dia, dica como imagem, “essa dica ajudou?” e a caixa de tópicos com os novos temas Segurança, Armazenamento e Câmera. Chegaram o Diagnóstico guiado, a Linha do tempo e as Ferramentas, com calculadoras de bateria, espaço e internet, gerador de senhas, testes de toque e de áudio e o atalho para abrir o WhatsApp sem salvar o contato. O logo agora se move para o canto ao rolar, o site funciona offline, os termos do glossário são clicáveis nos guias e os links ganharam prévia. As páginas Sobre e Projetos foram ampliadas.</p></article>
-      <article class="cartao"><span class="data">V_0.7.3-Alpha</span><p>O menu de cima ganhou as mesmas animações do de baixo, com escurecimento do fundo e os 3 pontinhos virando X. O botão de claro e escuro também ganhou animação, e a troca de tema agora tem uma transição em círculo. O modo escuro passou a ter uma paleta grafite, com azul mais fechado. Os títulos ganharam novas fontes e os guias passaram a ter números grandes com contorno. Os feedbacks ficaram prontos para serem salvos de verdade, com aprovação antes de aparecerem.</p></article>
-      <article class="cartao"><span class="data">V_0.6.3-Alpha</span><p>Foi adicionado um glossário, guias e novidades de versão. Você acessa pela barra inferior, em “Menu”, com os 3 traços. Também entraram a Dica do dia na página inicial, o número da versão no menu de cima e os 3 pontinhos no botão desse menu.</p></article>
-      <article class="cartao"><span class="data">V_0.5.7-Alpha</span><p>Foi adicionado um novo menu com 2 botões: um para alternar entre modo claro e escuro e outro com 3 opções, Dar feedback, Ver feedbacks e Instagram do autor.</p></article>
-      <article class="cartao"><span class="data">V_0.5.0.1-Alpha</span><p>O menu suspenso de baixo ganhou um efeito de vidro fosco.</p></article>
-      <article class="cartao"><span class="data">V_0.4.8.5-Alpha</span><p>O menu de Projetos ganhou 4 novas tags: O que é root?, O que é o KernelSU?, O que é uma custom ROM? e Regras de segurança.</p></article>
-      <article class="cartao"><span class="data">V_0.4.5.3-Alpha</span><p>O menu de baixo foi ajustado: ficou mais fino e ganhou animações. Quando o site rola para baixo ele some, e reaparece com animação ao parar de rolar ou voltar a rolar para cima. Também foi adicionado um botão de voltar ao topo.</p></article>
-      <article class="cartao"><span class="data">V_0.3.7-Alpha</span><p>Foi ajustado o lugar do menu suspenso, que agora fica na parte de baixo.</p></article>
-      <article class="cartao"><span class="data">V_0.3.6-Alpha</span><p>Foi adicionada uma barra suspensa de opções na parte de cima do site, onde ficam Dicas, Curiosidades, Projetos e Sobre.</p></article>
-      <article class="cartao"><span class="data">V_0.2.3-Alpha</span><p>Foi removido o botão “Todos” dos botões de seleção de celulares, e as abas de Projetos e Sobre foram separadas do site principal.</p></article>
-      <article class="cartao"><span class="data">V_0.1.8-Alpha</span><p>Foram adicionadas as dicas para cada celular e os tópicos Bateria, Desempenho, Software e Customização.</p></article>
-      <article class="cartao"><span class="data">V_0.1.0-Alpha</span><p>O site foi criado. Projetos e Sobre ficavam na página inicial, e só havia 6 curiosidades e 4 dicas.</p></article>
-      <p class="aviso">As próximas versões aparecem aqui.</p>
-    </section>
+
+    <div class="nl-canais">
+      <input type="radio" name="nl-canal" id="nl-beta" checked>
+      <input type="radio" name="nl-canal" id="nl-alpha">
+
+      <div class="nl-abas" role="tablist" aria-label="Escolha o canal de versões">
+        <label for="nl-beta" role="tab"><b>Beta</b><span>versão atual</span></label>
+        <label for="nl-alpha" role="tab"><b>Alpha</b><span>histórico</span></label>
+      </div>
+
+      <div class="nl-painel nl-painel-beta">
+        <article class="nl-destaque">
+          <div class="nl-destaque-topo">
+            <span class="nl-etiqueta nl-etiqueta-atual">Você está aqui</span>
+            <span class="nl-ver">V_1.1.8-Beta-1</span>
+          </div>
+          <h2>O site sai do Alpha e ganha o canal Beta</h2>
+          <p>O Beta começa com 32 guias, páginas por marca e esta página de novidades nova, dividida em Beta e Alpha. O número da versão agora anda sozinho em todas as páginas.</p>
+
+          <div class="nl-galeria">
+      <figure class="nl-fig">
+        <div class="nl-quadro">
+<svg viewBox="0 0 320 190" role="img" aria-label="Desenho de um menu aberto com o número da versão em amarelo">
+          <defs><marker id="nl-seta-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="var(--destaque)"/></marker></defs>
+          <rect x="52" y="14" width="216" height="150" rx="18" fill="var(--cartao)" stroke="var(--linha)" stroke-width="1.5"/>
+          <rect x="68" y="30" width="184" height="30" rx="15" fill="none" stroke="var(--linha)" stroke-width="1.5"/>
+          <rect x="78" y="40" width="34" height="10" rx="5" fill="var(--marca)"/>
+          <rect x="120" y="42" width="56" height="6" rx="3" fill="var(--linha)"/>
+          <circle cx="238" cy="45" r="7" fill="none" stroke="var(--linha)" stroke-width="1.5"/>
+          <rect x="150" y="72" width="104" height="84" rx="14" fill="var(--cartao)" stroke="var(--linha)" stroke-width="1.5"/>
+          <rect x="162" y="86" width="60" height="7" rx="3.5" fill="var(--linha)"/>
+          <rect x="162" y="101" width="74" height="7" rx="3.5" fill="var(--linha)"/>
+          <rect x="162" y="116" width="52" height="7" rx="3.5" fill="var(--linha)"/>
+          <rect x="162" y="131" width="78" height="15" rx="7.5" fill="var(--marca)"/>
+          <text x="168" y="142" font-size="8.5" font-weight="700" fill="#16202e">V_1.1.8-Beta-1</text>
+          <path d="M30 158C56 168 112 170 148 150" fill="none" stroke="var(--destaque)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#nl-seta-a)"/>
+          <text x="18" y="180" font-size="10" fill="var(--suave)">versão no menu</text>
+        </svg>
+        </div>
+        <figcaption><b>O número da versão fica no menu, em todas as páginas.</b></figcaption>
+      </figure>
+      <figure class="nl-fig">
+        <div class="nl-quadro">
+<svg viewBox="0 0 320 190" role="img" aria-label="Desenho de uma grade de guias, com um cartão novo em amarelo">
+          <defs><marker id="nl-seta-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="var(--destaque)"/></marker></defs>
+          <rect x="24" y="18" width="86" height="54" rx="12" fill="var(--cartao)" stroke="var(--linha)" stroke-width="1.5"/>
+          <rect x="36" y="30" width="16" height="16" rx="5" fill="var(--linha)"/>
+          <rect x="36" y="54" width="58" height="6" rx="3" fill="var(--linha)"/>
+          <rect x="122" y="18" width="86" height="54" rx="12" fill="var(--marca)"/>
+          <rect x="134" y="30" width="16" height="16" rx="5" fill="#16202e"/>
+          <rect x="134" y="54" width="58" height="6" rx="3" fill="#16202e" opacity=".45"/>
+          <rect x="220" y="18" width="86" height="54" rx="12" fill="var(--cartao)" stroke="var(--linha)" stroke-width="1.5"/>
+          <rect x="232" y="30" width="16" height="16" rx="5" fill="var(--linha)"/>
+          <rect x="232" y="54" width="58" height="6" rx="3" fill="var(--linha)"/>
+          <rect x="24" y="84" width="86" height="54" rx="12" fill="var(--cartao)" stroke="var(--linha)" stroke-width="1.5"/>
+          <rect x="36" y="96" width="16" height="16" rx="5" fill="var(--linha)"/>
+          <rect x="36" y="120" width="58" height="6" rx="3" fill="var(--linha)"/>
+          <rect x="122" y="84" width="86" height="54" rx="12" fill="var(--cartao)" stroke="var(--linha)" stroke-width="1.5"/>
+          <rect x="134" y="96" width="16" height="16" rx="5" fill="var(--linha)"/>
+          <rect x="134" y="120" width="58" height="6" rx="3" fill="var(--linha)"/>
+          <rect x="220" y="84" width="86" height="54" rx="12" fill="var(--cartao)" stroke="var(--linha)" stroke-width="1.5"/>
+          <rect x="232" y="96" width="16" height="16" rx="5" fill="var(--linha)"/>
+          <rect x="232" y="120" width="58" height="6" rx="3" fill="var(--linha)"/>
+          <path d="M24 158C44 166 74 168 100 160" fill="none" stroke="var(--destaque)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#nl-seta-b)"/>
+          <path d="M8 150h0" fill="none"/>
+          <text x="14" y="180" font-size="10" fill="var(--suave)">cartão novo</text>
+        </svg>
+        </div>
+        <figcaption><b>Oito guias novos, um para cada problema comum.</b></figcaption>
+      </figure>
+      <figure class="nl-fig">
+        <div class="nl-quadro">
+<svg viewBox="0 0 320 190" role="img" aria-label="Desenho de três cartões de marca com uma seta no do meio">
+          <defs><marker id="nl-seta-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="var(--destaque)"/></marker></defs>
+          <rect x="62" y="22" width="196" height="40" rx="12" fill="var(--cartao)" stroke="var(--linha)" stroke-width="1.5"/>
+          <circle cx="84" cy="42" r="8" fill="var(--linha)"/>
+          <rect x="100" y="32" width="70" height="8" rx="4" fill="var(--linha)"/>
+          <rect x="100" y="46" width="46" height="6" rx="3" fill="var(--linha)"/>
+          <rect x="62" y="74" width="196" height="40" rx="12" fill="var(--marca)"/>
+          <circle cx="84" cy="94" r="8" fill="#16202e"/>
+          <rect x="100" y="84" width="70" height="8" rx="4" fill="#16202e"/>
+          <rect x="100" y="98" width="46" height="6" rx="3" fill="#16202e" opacity=".45"/>
+          <rect x="62" y="126" width="196" height="40" rx="12" fill="var(--cartao)" stroke="var(--linha)" stroke-width="1.5"/>
+          <circle cx="84" cy="146" r="8" fill="var(--linha)"/>
+          <rect x="100" y="136" width="70" height="8" rx="4" fill="var(--linha)"/>
+          <rect x="100" y="150" width="46" height="6" rx="3" fill="var(--linha)"/>
+          <path d="M24 120C34 108 44 98 54 92" fill="none" stroke="var(--destaque)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#nl-seta-c)"/>
+          <text x="8" y="180" font-size="10" fill="var(--suave)">guia por marca</text>
+        </svg>
+        </div>
+        <figcaption><b>As páginas por marca juntam os guias de cada aparelho.</b></figcaption>
+      </figure>
+      <figure class="nl-fig">
+        <div class="nl-quadro">
+<svg viewBox="0 0 320 190" role="img" aria-label="Desenho de uma lista de passos com um botão amarelo de copiar">
+          <defs><marker id="nl-seta-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="var(--destaque)"/></marker></defs>
+          <rect x="56" y="16" width="208" height="150" rx="16" fill="var(--cartao)" stroke="var(--linha)" stroke-width="1.5"/>
+          <rect x="72" y="32" width="90" height="8" rx="4" fill="var(--linha)"/>
+          <rect x="72" y="52" width="12" height="12" rx="4" fill="var(--marca)"/>
+          <rect x="92" y="55" width="120" height="6" rx="3" fill="var(--linha)"/>
+          <rect x="72" y="74" width="12" height="12" rx="4" fill="var(--marca)"/>
+          <rect x="92" y="77" width="104" height="6" rx="3" fill="var(--linha)"/>
+          <rect x="72" y="96" width="12" height="12" rx="4" fill="var(--linha)"/>
+          <rect x="92" y="99" width="132" height="6" rx="3" fill="var(--linha)"/>
+          <rect x="72" y="124" width="100" height="26" rx="13" fill="var(--marca)"/>
+          <text x="86" y="141" font-size="9" font-weight="700" fill="#16202e">Copiar lista</text>
+          <path d="M292 118C286 126 260 134 236 140" fill="none" stroke="var(--destaque)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#nl-seta-d)"/>
+          <text x="8" y="180" font-size="10" fill="var(--suave)">lista pronta</text>
+        </svg>
+        </div>
+        <figcaption><b>A lista para a assistência sai pronta para colar na conversa.</b></figcaption>
+      </figure>
+          </div>
+
+          <h3 class="nl-sub">Também nesta versão</h3>
+          <ul class="nl-lista">
+            <li>As descrições dos guias mostram o número real de passos.</li>
+            <li>Os guias de Wi-Fi lento e Wi-Fi que não conecta têm a caixa “Qual é o seu caso?”.</li>
+            <li>O mapa do site tem 63 páginas e foi avisado ao Google.</li>
+            <li>O contador de visitas carrega uma vez só, sem contar duas vezes.</li>
+            <li>Esta página trocou os cartões por ilustrações com setas.</li>
+          </ul>
+        </article>
+
+        <p class="nl-nota">O canal Beta recebe as mudanças novas. Cada versão nova entra aqui primeiro.</p>
+      </div>
+
+      <div class="nl-painel nl-painel-alpha">
+        <div class="nl-alpha-topo">
+          <span class="nl-etiqueta">Arquivo</span>
+          <h2>Alpha</h2>
+          <p>Foram 21 versões. O texto de cada uma ficou como estava.</p>
+        </div>
+        <ol class="nl-linha">
+      <li class="nl-item" id="v-0-9-9-0-alpha-1">
+        <span class="nl-marca-ver">V_0.9.9.0-Alpha-1</span>
+        <p>A troca de uma página para outra agora tem uma entrada suave, e o menu de baixo, a barra de cima e o logo continuam no lugar enquanto a página muda. A barra de progresso dos guias e a pílula do menu passaram a animar só com transform, o que deixa a rolagem mais leve. As bolhas do topo pausam quando saem da tela. Botões, chips e cartões clicáveis ganharam transições curtas, e a elevação ao passar o mouse só aparece em aparelhos com mouse. As respostas abertas em “+” agora abrem e fecham com altura suave, e as cores do vidro dos menus acompanham a troca de tema sem pulo.</p>
+      </li>
+      <li class="nl-item" id="v-0-9-8-9-alpha-3">
+        <span class="nl-marca-ver">V_0.9.8.9-Alpha-3</span>
+        <p>Os menus voltaram a ter efeito de vidro fosco, agora no estilo do iPhone: fundo translúcido no mesmo tom escuro de antes, desfoque forte, brilho suave na borda e sombra mais macia. No menu de baixo, o destaque do item atual virou uma pílula que desliza de um item para o outro e continua de uma página para outra. O toque nos botões agora afunda de leve, como no iOS.</p>
+      </li>
+      <li class="nl-item" id="v-0-9-8-9-alpha-2">
+        <span class="nl-marca-ver">V_0.9.8.9-Alpha-2</span>
+        <p>O site agora tem páginas por tema (bateria, espaço, segurança, sistema e câmera e tela) para achar os guias mais rápido. A busca lê o texto dos passos dos guias, o rodapé tem um mapa do site, os guias têm um índice fixo no computador e um teste automático confere se falta descrição, endereço ou imagem em alguma página.</p>
+      </li>
+      <li class="nl-item" id="v-0-9-8-8-alpha">
+        <span class="nl-marca-ver">V_0.9.8.8-Alpha</span>
+        <p>No computador, o menu agora abre para baixo da barra de cima, em duas colunas, e mostra todos os atalhos de uma vez, sem rolar. Também arrumei os detalhes de busca e de compartilhamento: a página de erro não entra mais no Google, o feed de novidades aparece em todas as páginas e o número da versão ficou igual em todo o site. O menu agora também marca em que página você está.</p>
+      </li>
+      <li class="nl-item" id="v-0-9-8-7-alpha">
+        <span class="nl-marca-ver">V_0.9.8.7-Alpha</span>
+        <p>Os cartoes da pagina Projetos passaram a usar o mesmo formato do diagnostico guiado, com o icone em um quadrado colorido e uma cor por card: azul, amarelo e verde. O numero da versao no menu agora vem de um arquivo pequeno (versao.json), entao ele se atualiza sozinho quando o site muda, mesmo que o navegador ainda guarde uma copia antiga da pagina.</p>
+      </li>
+      <li class="nl-item" id="v-0-9-8-6-alpha">
+        <span class="nl-marca-ver">V_0.9.8.6-Alpha</span>
+        <p>Entraram o layout para computador, com menu de topo, pagina mais larga e cartoes em grade, e os botoes e chips de todo o site passaram a ter pelo menos 44 px de altura, para o toque acertar com mais facilidade. As telas estreitas, de 320 px a 420 px, ganharam menos respiro, titulos menores e uma barra de baixo mais enxuta. O texto respeita o tamanho de fonte do aparelho e o zoom do navegador, e o botao de leitura mostra A, A+ e A++ na barra de cima. O menu de topo do computador fica sempre visivel e a pagina Sobre tambem foi atualizada.</p>
+      </li>
+      <li class="nl-item" id="v-0-9-8-5-alpha">
+        <span class="nl-marca-ver">V_0.9.8.5-Alpha</span>
+        <p>Entraram quatro guias novos: câmera embaçada, celular que não liga, WhatsApp sem espaço e troca de tela. Chegaram também as páginas Mitos e verdades, Antes de comprar um celular usado e Dica da semana, com uma dica por semana. O quiz ganhou o Quiz do dia, com cinco perguntas iguais para todo mundo. A página inicial agora mostra 12 dicas e um botão “Ver todas”, e tem o botão “Me surpreenda” para sortear uma dica. Em Minhas dicas dá para exportar e importar as dicas salvas em um arquivo. Quando o site muda de versão, aparece um aviso com o link das novidades. O menu de baixo ganhou três páginas novas e o site ganhou um script que gera o mapa do site, o feed e as imagens de compartilhamento.</p>
+      </li>
+      <li class="nl-item" id="v-0-9-0-alpha">
+        <span class="nl-marca-ver">V_0.9.0-Alpha</span>
+        <p>O menu de baixo ganhou "Comece por aqui" e "Minhas dicas". A barra de cima ganhou um botão de leitura, com três tamanhos de texto, e os guias ganharam barra de progresso, sumário dos passos e estilo de impressão. Entraram cinco guias novos, com tempo, nível de risco e "se der errado". Também chegaram a checklist de segurança, a trilha de 5 passos, o feed RSS, filtros na busca e no quiz, filtro por nível nas dicas, destaque do termo buscado, salvar dicas e guias no aparelho, comparador de carregadores e o botão de copiar o resultado das calculadoras. Cada página passou a ter a sua própria imagem de compartilhamento.</p>
+      </li>
+      <li class="nl-item" id="v-0-8-9-6-alpha">
+        <span class="nl-marca-ver">V_0.8.9.6-Alpha</span>
+        <p>O JavaScript comum saiu das páginas e virou um arquivo só (site.js), e a versão agora aparece num lugar só. Cada guia ganhou página própria, com endereço para compartilhar e dados estruturados para o Google. A busca monta o índice sozinha a partir das páginas. Entraram sitemap.xml, robots.txt e dados estruturados no site. A página inicial ganhou 12 dicas e 6 curiosidades novas, contagem automática dos temas e link de pular para o conteúdo. Também corrigi erros de texto, o título repetido e os números da página Sobre.</p>
+      </li>
+      <li class="nl-item" id="v-0-8-9-5-alpha">
+        <span class="nl-marca-ver">V_0.8.9.5-Alpha</span>
+        <p>Entraram o Quiz com sequência de dias, a página Meu celular, a Busca, o compartilhar do site e o instalar como app, além do rodapé com créditos e WhatsApp. A página inicial ganhou ilustração, carrossel de temas, Termo do dia, dica como imagem, “essa dica ajudou?” e a caixa de tópicos com os novos temas Segurança, Armazenamento e Câmera. Chegaram o Diagnóstico guiado, a Linha do tempo e as Ferramentas, com calculadoras de bateria, espaço e internet, gerador de senhas, testes de toque e de áudio e o atalho para abrir o WhatsApp sem salvar o contato. O logo agora se move para o canto ao rolar, o site funciona offline, os termos do glossário são clicáveis nos guias e os links ganharam prévia. As páginas Sobre e Projetos foram ampliadas.</p>
+      </li>
+      <li class="nl-item" id="v-0-7-3-alpha">
+        <span class="nl-marca-ver">V_0.7.3-Alpha</span>
+        <p>O menu de cima ganhou as mesmas animações do de baixo, com escurecimento do fundo e os 3 pontinhos virando X. O botão de claro e escuro também ganhou animação, e a troca de tema agora tem uma transição em círculo. O modo escuro passou a ter uma paleta grafite, com azul mais fechado. Os títulos ganharam novas fontes e os guias passaram a ter números grandes com contorno. Os feedbacks ficaram prontos para serem salvos de verdade, com aprovação antes de aparecerem.</p>
+      </li>
+      <li class="nl-item" id="v-0-6-3-alpha">
+        <span class="nl-marca-ver">V_0.6.3-Alpha</span>
+        <p>Foi adicionado um glossário, guias e novidades de versão. Você acessa pela barra inferior, em “Menu”, com os 3 traços. Também entraram a Dica do dia na página inicial, o número da versão no menu de cima e os 3 pontinhos no botão desse menu.</p>
+      </li>
+      <li class="nl-item" id="v-0-5-7-alpha">
+        <span class="nl-marca-ver">V_0.5.7-Alpha</span>
+        <p>Foi adicionado um novo menu com 2 botões: um para alternar entre modo claro e escuro e outro com 3 opções, Dar feedback, Ver feedbacks e Instagram do autor.</p>
+      </li>
+      <li class="nl-item" id="v-0-5-0-1-alpha">
+        <span class="nl-marca-ver">V_0.5.0.1-Alpha</span>
+        <p>O menu suspenso de baixo ganhou um efeito de vidro fosco.</p>
+      </li>
+      <li class="nl-item" id="v-0-4-8-5-alpha">
+        <span class="nl-marca-ver">V_0.4.8.5-Alpha</span>
+        <p>O menu de Projetos ganhou 4 novas tags: O que é root?, O que é o KernelSU?, O que é uma custom ROM? e Regras de segurança.</p>
+      </li>
+      <li class="nl-item" id="v-0-4-5-3-alpha">
+        <span class="nl-marca-ver">V_0.4.5.3-Alpha</span>
+        <p>O menu de baixo foi ajustado: ficou mais fino e ganhou animações. Quando o site rola para baixo ele some, e reaparece com animação ao parar de rolar ou voltar a rolar para cima. Também foi adicionado um botão de voltar ao topo.</p>
+      </li>
+      <li class="nl-item" id="v-0-3-7-alpha">
+        <span class="nl-marca-ver">V_0.3.7-Alpha</span>
+        <p>Foi ajustado o lugar do menu suspenso, que agora fica na parte de baixo.</p>
+      </li>
+      <li class="nl-item" id="v-0-3-6-alpha">
+        <span class="nl-marca-ver">V_0.3.6-Alpha</span>
+        <p>Foi adicionada uma barra suspensa de opções na parte de cima do site, onde ficam Dicas, Curiosidades, Projetos e Sobre.</p>
+      </li>
+      <li class="nl-item" id="v-0-2-3-alpha">
+        <span class="nl-marca-ver">V_0.2.3-Alpha</span>
+        <p>Foi removido o botão “Todos” dos botões de seleção de celulares, e as abas de Projetos e Sobre foram separadas do site principal.</p>
+      </li>
+      <li class="nl-item" id="v-0-1-8-alpha">
+        <span class="nl-marca-ver">V_0.1.8-Alpha</span>
+        <p>Foram adicionadas as dicas para cada celular e os tópicos Bateria, Desempenho, Software e Customização.</p>
+      </li>
+      <li class="nl-item" id="v-0-1-0-alpha">
+        <span class="nl-marca-ver">V_0.1.0-Alpha</span>
+        <p>O site foi criado. Projetos e Sobre ficavam na página inicial, e só havia 6 curiosidades e 4 dicas.</p>
+      </li>
+        </ol>
+      </div>
+    </div>
+
+    <p class="aviso">As próximas versões aparecem aqui.</p>
     <a class="voltar" href="index.html">← Voltar ao início</a>
   </main>
 
