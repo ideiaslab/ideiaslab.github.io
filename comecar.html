@@ -79,59 +79,71 @@
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <div class="hero">
+    <div class="hero tr-hero">
+      <span class="selo-lab">Trilha de 5 passos</span>
       <h1>Comece por aqui</h1>
       <p>Cinco passos, na ordem certa, para deixar o seu celular mais seguro, mais rápido e com espaço.</p>
-      <p class="aviso" id="trilha-status" role="status">0 de 5 passos feitos.</p>
+      <div class="tr-progresso">
+        <div class="tr-trilho"><span id="trilha-barra"></span></div>
+        <p class="aviso" id="trilha-status" role="status">0 de 5 passos feitos.</p>
+      </div>
     </div>
     <section>
       <h2 class="oculto">Trilha de 5 passos</h2>
-      <article class="cartao passo-trilha" data-chave="celular">
-        <span class="data">Passo 1 · 2 min</span>
-        <h3>Conheça o seu celular</h3>
-        <p>Veja o modelo, a tela, a memória e teste a tela e a vibração.</p>
-        <div class="guia-fim"><a class="botao-sec" href="celular.html">Abrir</a><button class="botao-sec marcar" type="button" aria-pressed="false">Marcar como feito</button></div>
-      </article>
-      <article class="cartao passo-trilha" data-chave="backup">
-        <span class="data">Passo 2 · 15 min</span>
-        <h3>Faça o backup</h3>
-        <p>Fotos e contatos salvos na nuvem evitam dor de cabeça depois.</p>
-        <div class="guia-fim"><a class="botao-sec" href="guia-backup-fotos-contatos.html">Abrir</a><button class="botao-sec marcar" type="button" aria-pressed="false">Marcar como feito</button></div>
-      </article>
-      <article class="cartao passo-trilha" data-chave="espaco">
-        <span class="data">Passo 3 · 25 min</span>
-        <h3>Libere espaço e cuide da bateria</h3>
-        <p>Dois guias simples que resolvem a maioria dos problemas do dia a dia.</p>
-        <div class="guia-fim"><a class="botao-sec" href="guia-liberar-espaco.html">Abrir</a><button class="botao-sec marcar" type="button" aria-pressed="false">Marcar como feito</button></div>
-      </article>
-      <article class="cartao passo-trilha" data-chave="seguranca">
-        <span class="data">Passo 4 · 15 min</span>
-        <h3>Proteja as suas contas</h3>
-        <p>Senha de tela, verificação em duas etapas e permissões dos apps.</p>
-        <div class="guia-fim"><a class="botao-sec" href="checklist-seguranca.html">Abrir</a><button class="botao-sec marcar" type="button" aria-pressed="false">Marcar como feito</button></div>
-      </article>
-      <article class="cartao passo-trilha" data-chave="avancado">
-        <span class="data">Passo 5 · 10 min</span>
-        <h3>Aprenda um pouco mais</h3>
-        <p>Só se você quiser: as opções do desenvolvedor e o glossário.</p>
-        <div class="guia-fim"><a class="botao-sec" href="guia-opcoes-desenvolvedor.html">Abrir</a><button class="botao-sec marcar" type="button" aria-pressed="false">Marcar como feito</button></div>
-      </article>
-      <div class="guia-fim"><a class="botao" href="guias.html">Ver todos os guias</a><button class="botao-sec" type="button" id="trilha-limpar">Limpar progresso</button></div>
+      <ol class="tr-lista">
+      <li class="cartao tr-passo passo-trilha" data-chave="celular">
+        <div class="tr-num"><span>1</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+        <div class="tr-corpo">
+          <span class="data">2 min · antes de tudo</span>
+          <h3>Conheça o seu celular</h3>
+          <p>Veja o modelo, a tela, a memória e teste a tela e a vibração.</p>
+          <div class="guia-fim"><a class="botao-sec" href="celular.html">Abrir o passo</a><button class="botao-sec marcar" type="button" aria-pressed="false">Marcar como feito</button></div>
+        </div>
+      </li>
+      <li class="cartao tr-passo passo-trilha" data-chave="backup">
+        <div class="tr-num"><span>2</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16l-4-4-4 4M12 12v9"/><path d="M20.4 15.5A5 5 0 0 0 18 6.4 7 7 0 0 0 4.3 9.5 4 4 0 0 0 6 17.4"/></svg></div>
+        <div class="tr-corpo">
+          <span class="data">15 min · salva o que importa</span>
+          <h3>Faça o backup</h3>
+          <p>Fotos e contatos salvos na nuvem evitam dor de cabeça depois.</p>
+          <div class="guia-fim"><a class="botao-sec" href="guia-backup-fotos-contatos.html">Abrir o passo</a><button class="botao-sec marcar" type="button" aria-pressed="false">Marcar como feito</button></div>
+        </div>
+      </li>
+      <li class="cartao tr-passo passo-trilha" data-chave="espaco">
+        <div class="tr-num"><span>3</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="3"/><path d="M22 11v2"/><path d="M6 11v2M10 11v2"/></svg></div>
+        <div class="tr-corpo">
+          <span class="data">25 min · o dia a dia</span>
+          <h3>Libere espaço e cuide da bateria</h3>
+          <p>Dois guias simples que resolvem a maioria dos problemas do dia a dia.</p>
+          <div class="guia-fim"><a class="botao-sec" href="guia-liberar-espaco.html">Abrir o passo</a><button class="botao-sec marcar" type="button" aria-pressed="false">Marcar como feito</button></div>
+        </div>
+      </li>
+      <li class="cartao tr-passo passo-trilha" data-chave="seguranca">
+        <div class="tr-num"><span>4</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <div class="tr-corpo">
+          <span class="data">15 min · protege as contas</span>
+          <h3>Proteja as suas contas</h3>
+          <p>Senha de tela, verificação em duas etapas e permissões dos apps.</p>
+          <div class="guia-fim"><a class="botao-sec" href="checklist-seguranca.html">Abrir o passo</a><button class="botao-sec marcar" type="button" aria-pressed="false">Marcar como feito</button></div>
+        </div>
+      </li>
+      <li class="cartao tr-passo passo-trilha" data-chave="avancado">
+        <div class="tr-num"><span>5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></div>
+        <div class="tr-corpo">
+          <span class="data">10 min · se você quiser</span>
+          <h3>Aprenda um pouco mais</h3>
+          <p>Só se você quiser: as opções do desenvolvedor e o glossário.</p>
+          <div class="guia-fim"><a class="botao-sec" href="guia-opcoes-desenvolvedor.html">Abrir o passo</a><button class="botao-sec marcar" type="button" aria-pressed="false">Marcar como feito</button></div>
+        </div>
+      </li>
+      </ol>
+      <div class="tr-fim">
+        <a class="botao" href="guias.html">Ver todos os guias</a>
+        <button class="botao-sec" type="button" id="trilha-limpar">Limpar progresso</button>
+      </div>
     </section>
     <a class="voltar" href="index.html">← Voltar ao início</a>
   </main>
-  <script>
-  (function () {
-    var b = document.getElementById('busca'), c = document.querySelectorAll('#lista .cartao'), v = document.getElementById('vazio');
-    function n(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-    b.addEventListener('input', function () {
-      var q = n(b.value.trim()), achou = 0;
-      c.forEach(function (e) { var ok = n(e.textContent).indexOf(q) > -1; e.style.display = ok ? '' : 'none'; if (ok) achou++; });
-      v.style.display = achou ? 'none' : '';
-    });
-  })();
-  </script>
-
   <footer>
     <div class="rodape-mapa">
       <div><b>Aprender</b><a href="comecar.html">Comece por aqui</a><a href="index.html#dicas">Dicas</a><a href="mitos.html">Mitos e verdades</a><a href="quiz.html">Quiz</a><a href="dica-da-semana.html">Dica da semana</a></div>
@@ -168,6 +180,8 @@
       b.textContent = feito ? 'Feito ✓' : 'Marcar como feito';
     });
     st.textContent = n + ' de ' + cartoes.length + ' passos feitos.' + (n === cartoes.length ? ' Trilha completa!' : '');
+    var barra = document.getElementById('trilha-barra');
+    if (barra) barra.style.width = (n / cartoes.length * 100) + '%';
   }
   cartoes.forEach(function (c) {
     c.querySelector('.marcar').addEventListener('click', function () {

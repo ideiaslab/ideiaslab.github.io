@@ -80,26 +80,91 @@
 
   <main id="conteudo" tabindex="-1">
     <div class="hero">
+      <span class="selo-lab">14 termos</span>
       <h1>Glossário</h1>
       <p>Os termos que aparecem nos estudos de Android, explicados sem complicar.</p>
     </div>
     <section>
       <input class="busca" id="busca" type="search" placeholder="Buscar termo" aria-label="Buscar termo" autocomplete="off">
-      <div id="lista"><h2 class="oculto">Termos do glossário</h2>
-      <article class="cartao" id="adb"><h3>ADB</h3><p>Ferramenta de linha de comando do computador para conversar com o celular por cabo USB, depois de ativar a depuração USB.</p></article>
-      <article class="cartao" id="apk"><h3>APK</h3><p>Arquivo de instalação de apps Android. Instalar APKs de fontes desconhecidas é arriscado, então baixe só de sites confiáveis.</p></article>
-      <article class="cartao" id="bootloader"><h3>Bootloader</h3><p>Programa que roda quando o celular liga e carrega o sistema. Vem bloqueado de fábrica, e desbloqueá-lo costuma apagar todos os dados.</p></article>
-      <article class="cartao" id="brick"><h3>Brick</h3><p>Celular que não liga nem responde, como um tijolo. O soft brick tem conserto por software, e o hard brick costuma precisar de assistência.</p></article>
-      <article class="cartao" id="fastboot"><h3>Fastboot</h3><p>Modo do celular, ligado ao bootloader, em que o computador envia arquivos e comandos para as partições do aparelho.</p></article>
-      <article class="cartao" id="flash"><h3>Flash</h3><p>Gravar um arquivo, como uma ROM, um kernel ou um recovery, direto na memória do aparelho.</p></article>
-      <article class="cartao" id="kernel"><h3>Kernel</h3><p>O núcleo do sistema, que faz a ponte entre o hardware e o Android. Cada modelo tem o seu.</p></article>
-      <article class="cartao" id="kernelsu"><h3>KernelSU</h3><p>Solução de root que funciona dentro do kernel e libera o acesso de administrador só para os apps que você autorizar. Exige um kernel compatível.</p></article>
-      <article class="cartao" id="knox"><h3>Knox</h3><p>Plataforma de segurança da Samsung. Mexer no sistema pode disparar o contador Knox e desativar recursos como o Samsung Pay e a Pasta Segura.</p></article>
-      <article class="cartao" id="ota"><h3>OTA</h3><p>Atualização enviada “pelo ar” pelo fabricante. Em aparelhos modificados, ela pode falhar ou desfazer alterações.</p></article>
-      <article class="cartao" id="recovery"><h3>Recovery</h3><p>Modo de recuperação, separado do Android, usado para restaurar o aparelho de fábrica e instalar atualizações.</p></article>
-      <article class="cartao" id="rom"><h3>ROM</h3><p>Versão do sistema instalada no celular. A stock é a original do fabricante, e a custom é feita pela comunidade, como a LineageOS.</p></article>
-      <article class="cartao" id="root"><h3>Root</h3><p>Acesso de administrador ao sistema Android. Permite mexer em partes protegidas, mas pode anular a garantia e bloquear apps de banco.</p></article>
-      <article class="cartao" id="twrp"><h3>TWRP</h3><p>Recovery personalizado muito conhecido, usado para fazer backup completo e instalar arquivos. Não existe para todos os modelos.</p></article>
+      <nav class="gl-az" aria-label="Ir para a letra"><a href="#letra-a">A</a><a href="#letra-b">B</a><a href="#letra-f">F</a><a href="#letra-k">K</a><a href="#letra-o">O</a><a href="#letra-r">R</a><a href="#letra-t">T</a></nav>
+      <div id="lista">
+      <section class="gl-grupo">
+        <h2 class="gl-letra" id="letra-a">A</h2>
+        <article class="cartao gl-termo" id="adb">
+          <span class="gl-inicial" aria-hidden="true">A</span>
+          <div><h3>ADB</h3><p>Ferramenta de linha de comando do computador para conversar com o celular por cabo USB, depois de ativar a depuração USB.</p></div>
+        </article>
+        <article class="cartao gl-termo" id="apk">
+          <span class="gl-inicial" aria-hidden="true">A</span>
+          <div><h3>APK</h3><p>Arquivo de instalação de apps Android. Instalar APKs de fontes desconhecidas é arriscado, então baixe só de sites confiáveis.</p></div>
+        </article>
+      </section>
+      <section class="gl-grupo">
+        <h2 class="gl-letra" id="letra-b">B</h2>
+        <article class="cartao gl-termo" id="bootloader">
+          <span class="gl-inicial" aria-hidden="true">B</span>
+          <div><h3>Bootloader</h3><p>Programa que roda quando o celular liga e carrega o sistema. Vem bloqueado de fábrica, e desbloqueá-lo costuma apagar todos os dados.</p></div>
+        </article>
+        <article class="cartao gl-termo" id="brick">
+          <span class="gl-inicial" aria-hidden="true">B</span>
+          <div><h3>Brick</h3><p>Celular que não liga nem responde, como um tijolo. O soft brick tem conserto por software, e o hard brick costuma precisar de assistência.</p></div>
+        </article>
+      </section>
+      <section class="gl-grupo">
+        <h2 class="gl-letra" id="letra-f">F</h2>
+        <article class="cartao gl-termo" id="fastboot">
+          <span class="gl-inicial" aria-hidden="true">F</span>
+          <div><h3>Fastboot</h3><p>Modo do celular, ligado ao bootloader, em que o computador envia arquivos e comandos para as partições do aparelho.</p></div>
+        </article>
+        <article class="cartao gl-termo" id="flash">
+          <span class="gl-inicial" aria-hidden="true">F</span>
+          <div><h3>Flash</h3><p>Gravar um arquivo, como uma ROM, um kernel ou um recovery, direto na memória do aparelho.</p></div>
+        </article>
+      </section>
+      <section class="gl-grupo">
+        <h2 class="gl-letra" id="letra-k">K</h2>
+        <article class="cartao gl-termo" id="kernel">
+          <span class="gl-inicial" aria-hidden="true">K</span>
+          <div><h3>Kernel</h3><p>O núcleo do sistema, que faz a ponte entre o hardware e o Android. Cada modelo tem o seu.</p></div>
+        </article>
+        <article class="cartao gl-termo" id="kernelsu">
+          <span class="gl-inicial" aria-hidden="true">K</span>
+          <div><h3>KernelSU</h3><p>Solução de root que funciona dentro do kernel e libera o acesso de administrador só para os apps que você autorizar. Exige um kernel compatível.</p></div>
+        </article>
+        <article class="cartao gl-termo" id="knox">
+          <span class="gl-inicial" aria-hidden="true">K</span>
+          <div><h3>Knox</h3><p>Plataforma de segurança da Samsung. Mexer no sistema pode disparar o contador Knox e desativar recursos como o Samsung Pay e a Pasta Segura.</p></div>
+        </article>
+      </section>
+      <section class="gl-grupo">
+        <h2 class="gl-letra" id="letra-o">O</h2>
+        <article class="cartao gl-termo" id="ota">
+          <span class="gl-inicial" aria-hidden="true">O</span>
+          <div><h3>OTA</h3><p>Atualização enviada “pelo ar” pelo fabricante. Em aparelhos modificados, ela pode falhar ou desfazer alterações.</p></div>
+        </article>
+      </section>
+      <section class="gl-grupo">
+        <h2 class="gl-letra" id="letra-r">R</h2>
+        <article class="cartao gl-termo" id="recovery">
+          <span class="gl-inicial" aria-hidden="true">R</span>
+          <div><h3>Recovery</h3><p>Modo de recuperação, separado do Android, usado para restaurar o aparelho de fábrica e instalar atualizações.</p></div>
+        </article>
+        <article class="cartao gl-termo" id="rom">
+          <span class="gl-inicial" aria-hidden="true">R</span>
+          <div><h3>ROM</h3><p>Versão do sistema instalada no celular. A stock é a original do fabricante, e a custom é feita pela comunidade, como a LineageOS.</p></div>
+        </article>
+        <article class="cartao gl-termo" id="root">
+          <span class="gl-inicial" aria-hidden="true">R</span>
+          <div><h3>Root</h3><p>Acesso de administrador ao sistema Android. Permite mexer em partes protegidas, mas pode anular a garantia e bloquear apps de banco.</p></div>
+        </article>
+      </section>
+      <section class="gl-grupo">
+        <h2 class="gl-letra" id="letra-t">T</h2>
+        <article class="cartao gl-termo" id="twrp">
+          <span class="gl-inicial" aria-hidden="true">T</span>
+          <div><h3>TWRP</h3><p>Recovery personalizado muito conhecido, usado para fazer backup completo e instalar arquivos. Não existe para todos os modelos.</p></div>
+        </article>
+      </section>
       </div>
       <p class="aviso" id="vazio" style="display:none">Nenhum termo encontrado.</p>
     </section>
@@ -107,12 +172,23 @@
   </main>
   <script>
   (function () {
-    var b = document.getElementById('busca'), c = document.querySelectorAll('#lista .cartao'), v = document.getElementById('vazio');
+    var b = document.getElementById('busca'), v = document.getElementById('vazio');
+    var grupos = document.querySelectorAll('#lista .gl-grupo');
+    if (!b) return;
     function n(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
     b.addEventListener('input', function () {
       var q = n(b.value.trim()), achou = 0;
-      c.forEach(function (e) { var ok = n(e.textContent).indexOf(q) > -1; e.style.display = ok ? '' : 'none'; if (ok) achou++; });
-      v.style.display = achou ? 'none' : '';
+      grupos.forEach(function (g) {
+        var vis = 0;
+        g.querySelectorAll('.cartao').forEach(function (e) {
+          var ok = n(e.textContent).indexOf(q) > -1;
+          e.style.display = ok ? '' : 'none';
+          if (ok) vis++;
+        });
+        g.style.display = vis ? '' : 'none';
+        achou += vis;
+      });
+      if (v) v.style.display = achou ? 'none' : '';
     });
   })();
   </script>

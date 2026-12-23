@@ -32,20 +32,34 @@
     <a class="logo" href="/index.html">Ideias<span>Lab</span></a>
   </header>
   <main id="conteudo" tabindex="-1">
-    <div class="hero">
-      <h1>Página não encontrada</h1>
-      <p>O endereço que você abriu não existe ou mudou de lugar. Tente buscar, ou use um dos atalhos abaixo.</p>
-      <form action="/buscar.html" method="get" role="search">
+    <div class="hero nf-hero">
+      <figure class="nf-arte">
+        <svg viewBox="0 0 340 200" role="img" aria-label="Desenho de um celular com uma lupa e o número 404">
+          <defs><marker id="nf-seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#2f5bff"/></marker></defs>
+          <rect x="92" y="18" width="110" height="164" rx="20" fill="#ffffff" stroke="#dbe3f1" stroke-width="2"/>
+          <rect x="132" y="28" width="30" height="6" rx="3" fill="#dbe3f1"/>
+          <rect x="108" y="54" width="78" height="40" rx="10" fill="#ffd84a"/>
+          <text x="147" y="82" font-size="22" font-weight="700" text-anchor="middle" fill="#16202e" font-family="Anton, sans-serif">404</text>
+          <rect x="108" y="106" width="78" height="8" rx="4" fill="#dbe3f1"/>
+          <rect x="108" y="122" width="58" height="8" rx="4" fill="#dbe3f1"/>
+          <rect x="108" y="146" width="78" height="22" rx="11" fill="none" stroke="#dbe3f1" stroke-width="2"/>
+          <circle cx="238" cy="112" r="30" fill="none" stroke="#16202e" stroke-width="4" opacity=".35"/>
+          <path d="M260 134l16 16" stroke="#16202e" stroke-width="6" stroke-linecap="round" opacity=".35"/>
+          <path d="M300 40C280 30 248 34 232 46" fill="none" stroke="#2f5bff" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#nf-seta)"/>
+          <text x="46" y="176" font-size="12" fill="#55627a">nada por aqui</text>
+        </svg>
+      </figure>
+      <h1>A página fugiu do laboratório</h1>
+      <p>O endereço que você abriu não existe ou mudou de lugar. Busque, ou use um atalho.</p>
+      <form class="nf-busca" action="/buscar.html" method="get" role="search">
         <input class="busca" type="search" name="q" placeholder="Buscar no site" aria-label="Buscar no site">
       </form>
-      <div class="atalhos">
-        <a class="botao" href="/index.html">Voltar ao início</a>
-        <a class="botao-sec" href="/buscar.html">Buscar</a>
-        <a class="botao-sec" href="/guias.html">Guias</a>
-        <a class="botao-sec" href="/glossario.html">Glossário</a>
-        <a class="botao-sec" href="/ferramentas.html">Ferramentas</a>
-        <a class="botao-sec" href="/comecar.html">Comece por aqui</a>
+      <div class="nf-atalhos">
+        <a class="nf-card" href="/guias.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><b>Guias</b><small>32 passo a passo</small></a>
+        <a class="nf-card" href="/comecar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h13l-2 4 2 4H5"/></svg><b>Comece por aqui</b><small>A trilha de 5 passos</small></a>
+        <a class="nf-card" href="/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><b>Início</b><small>Dicas e temas</small></a>
       </div>
+      <p class="aviso">Também dá para ir ao <a href="/glossario.html">glossário</a>, às <a href="/ferramentas.html">ferramentas</a> ou à <a href="/buscar.html">busca</a>.</p>
     </div>
   </main>
   <footer>

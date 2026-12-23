@@ -80,19 +80,34 @@
 
   <main id="conteudo" tabindex="-1">
     <div class="hero">
+      <span class="selo-lab">Feedback</span>
       <h1>Dar feedback</h1>
       <p>Uma sugestão, um elogio ou um erro que você achou? Conta pra mim.</p>
     </div>
     <section>
-      <form class="form" id="form" novalidate>
-        <label for="nome">Seu nome (opcional)</label>
-        <input id="nome" type="text" maxlength="40" autocomplete="nickname">
-        <label for="msg">Sua mensagem</label>
-        <textarea id="msg" maxlength="500" required></textarea>
+      <form class="form fb-form" id="form" novalidate>
+        <div class="fb-campo">
+          <label for="nome">Seu nome <span>opcional</span></label>
+          <input id="nome" type="text" maxlength="40" autocomplete="nickname" placeholder="Como quer aparecer">
+        </div>
+        <div class="fb-campo">
+          <label for="msg">Sua mensagem</label>
+          <textarea id="msg" maxlength="500" required placeholder="Ex.: o guia do Wi-Fi resolveu, mas faltou explicar a rede de 5 GHz."></textarea>
+          <div class="fb-rodape"><span>Diga o modelo do celular e a versão do Android quando puder.</span><span class="fb-conta" id="contador">0/500</span></div>
+        </div>
         <button class="botao" type="submit" id="enviar">Enviar feedback</button>
         <p class="aviso" id="status" role="status"></p>
       </form>
       <p class="aviso" id="nota" style="margin-top:16px">Por enquanto, os feedbacks ficam salvos só neste aparelho.</p>
+      <div class="fb-ligacao"><a class="botao-sec" href="feedbacks.html">Ver os feedbacks</a></div>
+      <script>
+      (function () {
+        var m = document.getElementById('msg'), c = document.getElementById('contador');
+        if (!m || !c) return;
+        function p() { c.textContent = m.value.length + '/500'; }
+        m.addEventListener('input', p); p();
+      })();
+      </script>
     </section>
     <a class="voltar" href="index.html">← Voltar ao início</a>
   </main>
