@@ -71,6 +71,11 @@
     <priority>.8</priority>
   </url>
   <url>
+    <loc>https://ideiaslab.github.io/guia-app-fecha-sozinho.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
     <loc>https://ideiaslab.github.io/guia-backup-fotos-contatos.html</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>.8</priority>
@@ -83,6 +88,11 @@
   <url>
     <loc>https://ideiaslab.github.io/guia-bateria-nao-carrega.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/guia-bluetooth-nao-conecta.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>.8</priority>
   </url>
   <url>
@@ -143,6 +153,11 @@
   <url>
     <loc>https://ideiaslab.github.io/guia-som-baixo.html</loc>
     <lastmod>2026-12-20</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/guia-tela-preta.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>.8</priority>
   </url>
   <url>
