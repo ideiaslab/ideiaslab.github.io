@@ -31,7 +31,8 @@ FONTES = {'Anton': 'https://raw.githubusercontent.com/google/fonts/main/ofl/anto
 
 
 def paginas():
-    return sorted(p.name for p in SITE.glob('*.html'))
+    # os ficheiros google*.html sao de verificacao do Google, nao sao paginas do site
+    return sorted(p.name for p in SITE.glob('*.html') if not p.name.startswith('google'))
 
 
 def titulo(nome):
