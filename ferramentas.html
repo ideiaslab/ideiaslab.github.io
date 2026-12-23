@@ -94,6 +94,7 @@
         <a class="marco ferr" href="#armazenamento"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div><h3>Calculadora de espaço</h3><p>Celular cheio: veja quantas fotos e vídeos ainda cabem no seu espaço livre.</p></a>
         <a class="marco ferr" href="#dados"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14 0M8.5 16a6 6 0 0 1 7 0M2 8.8a15 15 0 0 1 20 0"/><path d="M12 20h.01"/></svg></div><h3>Consumo de internet</h3><p>Wi-Fi ou dados lentos: veja quanto do seu plano de dados você gasta.</p></a>
         <a class="marco ferr" href="#zap"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Abrir WhatsApp</h3><p>Fale com um número sem salvar o contato.</p></a>
+        <a class="marco ferr" href="#assistencia"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 4H8z"/><path d="M6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M9 12h6M9 16h6"/></svg></div><h3>Lista para a assistência</h3><p>Monte a lista do que levar e do que contar na hora de entregar o celular.</p></a>
       </div>
     </section>
     <section>
@@ -105,6 +106,7 @@
       <details class="acc form" id="armazenamento"><summary><span class="data">Calculadora</span><h3>Calculadora de espaço</h3></summary><div class="acc-corpo"><label for="gb">Espaço livre (GB)</label><input id="gb" type="number" inputmode="decimal" min="0" step="0.5" value="32"><div class="res-calc" id="res-arm" role="status"></div></div></details>
       <details class="acc form" id="dados"><summary><span class="data">Calculadora</span><h3>Consumo de internet</h3></summary><div class="acc-corpo"><p class="aviso" style="margin:0 0 12px">Quantas horas por dia, em média, você usa cada coisa na internet móvel?</p><label for="h-hd">Vídeo em HD (horas)</label><input id="h-hd" type="number" inputmode="decimal" min="0" step="0.5" value="1"><label for="h-k4">Vídeo em 4K (horas)</label><input id="h-k4" type="number" inputmode="decimal" min="0" step="0.5" value="0"><label for="h-mus">Música (horas)</label><input id="h-mus" type="number" inputmode="decimal" min="0" step="0.5" value="1"><label for="h-red">Redes sociais (horas)</label><input id="h-red" type="number" inputmode="decimal" min="0" step="0.5" value="1"><label for="h-vid">Chamadas de vídeo (horas)</label><input id="h-vid" type="number" inputmode="decimal" min="0" step="0.5" value="0"><label for="plano">Seu plano de dados (GB por mês)</label><input id="plano" type="number" inputmode="decimal" min="0" step="1" value="20"><div class="res-calc" id="res-dad" role="status"></div></div></details>
       <details class="acc form" id="zap"><summary><span class="data">Atalho</span><h3>Abrir WhatsApp sem salvar o contato</h3></summary><div class="acc-corpo"><label for="zap-n">Número com DDD</label><input id="zap-n" type="tel" inputmode="tel" placeholder="88 91234-5678" autocomplete="off"><label for="zap-m">Mensagem (opcional)</label><textarea id="zap-m" rows="3" maxlength="300"></textarea><div class="acoes" style="margin:0"><button class="botao" type="button" id="zap-abrir">Abrir conversa</button><button class="botao-sec" type="button" id="zap-copiar">Copiar link</button></div><p class="aviso" id="zap-st" role="status"></p><p class="aviso">O número não é enviado para o site, só abre o link do WhatsApp.</p></div></details>
+      <details class="acc form" id="assistencia"><summary><span class="data">Lista</span><h3>Lista para a assistência</h3></summary><div class="acc-corpo"><label for="as-mod">Modelo do celular</label><input id="as-mod" type="text" placeholder="Ex.: Galaxy A54" autocomplete="off"><label for="as-prob">O que está acontecendo</label><textarea id="as-prob" rows="3" maxlength="300" placeholder="Ex.: desliga sozinho quando assisto vídeo"></textarea><label class="ck"><input type="checkbox" id="as-1" checked> Levo a nota fiscal ou o comprovante</label><label class="ck"><input type="checkbox" id="as-2" checked> Fiz backup das fotos e dos contatos</label><label class="ck"><input type="checkbox" id="as-3" checked> Sei a senha da conta Google do aparelho</label><label class="ck"><input type="checkbox" id="as-4" checked> Anotei quando o problema começou</label><label class="ck"><input type="checkbox" id="as-5"> Já reiniciei e restaurei de fábrica</label><label class="ck"><input type="checkbox" id="as-6"> O aparelho caiu ou molhou</label><label class="ck"><input type="checkbox" id="as-7"> Tirei a capa e o cartão de memória</label><div class="acoes" style="margin:12px 0 0"><button class="botao" type="button" id="as-copiar">Copiar lista</button></div><p class="aviso" id="as-st" role="status"></p><p class="aviso">Nada é enviado para o site. A lista fica só no seu celular.</p></div></details>
     </section>
     <a class="voltar" href="index.html">← Voltar ao início</a>
   </main>
@@ -257,5 +259,32 @@
 })();
 </script>
 
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var itens = [['as-1', 'Nota fiscal ou comprovante'], ['as-2', 'Backup das fotos e contatos feito'], ['as-3', 'Senha da conta Google em mãos'], ['as-4', 'Quando o problema começou, anotado'], ['as-5', 'Já reiniciei e restaurei de fábrica'], ['as-6', 'O aparelho caiu ou molhou'], ['as-7', 'Capa e cartão de memória retirados']];
+  function texto() {
+    var l = ['Lista para a assistência'];
+    if ($('as-mod').value.trim()) l.push('Modelo: ' + $('as-mod').value.trim());
+    if ($('as-prob').value.trim()) l.push('Problema: ' + $('as-prob').value.trim());
+    l.push(''); 
+    itens.forEach(function (i) { if ($(i[0]).checked) l.push('[x] ' + i[1]); });
+    l.push('', 'Gerado em ideiaslab.github.io');
+    return l.join('\n');
+  }
+  $('as-copiar').addEventListener('click', function () {
+    var t = texto(), st = $('as-st');
+    function ok() { st.textContent = 'Lista copiada. Cole na conversa com a assistência.'; }
+    function falhou() { st.textContent = 'Não foi possível copiar. Selecione o texto e copie à mão.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, falhou);
+    else {
+      var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { falhou(); }
+      a.remove();
+    }
+  });
+})();
+</script>
 </body>
 </html>

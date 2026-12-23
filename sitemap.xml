@@ -76,6 +76,11 @@
     <priority>.8</priority>
   </url>
   <url>
+    <loc>https://ideiaslab.github.io/guia-app-nao-instala.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
     <loc>https://ideiaslab.github.io/guia-backup-fotos-contatos.html</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>.8</priority>
@@ -101,6 +106,11 @@
     <priority>.8</priority>
   </url>
   <url>
+    <loc>https://ideiaslab.github.io/guia-carregador-carrega-devagar.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
     <loc>https://ideiaslab.github.io/guia-celular-como-webcam.html</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>.8</priority>
@@ -116,13 +126,33 @@
     <priority>.8</priority>
   </url>
   <url>
+    <loc>https://ideiaslab.github.io/guia-celular-molhado.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
     <loc>https://ideiaslab.github.io/guia-celular-nao-liga.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>.8</priority>
   </url>
   <url>
+    <loc>https://ideiaslab.github.io/guia-celular-reiniciando-sozinho.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
     <loc>https://ideiaslab.github.io/guia-checklist-antes-de-mexer.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/guia-chip-sem-sinal.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/guia-esqueci-senha-celular.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>.8</priority>
   </url>
   <url>
@@ -143,6 +173,16 @@
   <url>
     <loc>https://ideiaslab.github.io/guia-opcoes-desenvolvedor.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/guia-play-store-nao-baixa.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/guia-recuperar-fotos-apagadas.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>.8</priority>
   </url>
   <url>
@@ -198,6 +238,21 @@
   <url>
     <loc>https://ideiaslab.github.io/linha-do-tempo.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <priority>.6</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/marca-motorola.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.6</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/marca-samsung.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.6</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/marca-xiaomi.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>.6</priority>
   </url>
   <url>

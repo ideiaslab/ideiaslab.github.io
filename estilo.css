@@ -1437,3 +1437,13 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
   filter: none;
   -webkit-filter: none;
 }
+
+/* ====== v0.21: paginas por marca e listas de guias ====== */
+.marcas { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 14px 0 6px; }
+.marcas a { display: block; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--linha); background: var(--cartao); text-decoration: none; color: var(--texto); transition: transform .25s cubic-bezier(.34,1.56,.64,1), border-color .2s; }
+.marcas a:hover, .marcas a:focus-visible { transform: translateY(-3px); border-color: var(--destaque-texto); }
+.marcas b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+.marcas small { color: var(--texto-2); font-size: .86rem; }
+.lista-guias { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.lista-guias a { display: block; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--linha); background: var(--cartao); text-decoration: none; color: var(--texto); font-size: .92rem; }
+.lista-guias a:hover, .lista-guias a:focus-visible { border-color: var(--destaque-texto); }
