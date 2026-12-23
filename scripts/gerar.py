@@ -80,16 +80,11 @@ def sitemap():
 # ---------- service worker ----------
 def sw():
     versao = 'ideiaslab-' + datetime.datetime.now().strftime('%Y%m%d%H%M')
-    extras = ['estilo.min.css', 'site.min.js', 'feedback-config.js', 'dados.json', 'versao.json', 'busca.json', 'manifest.webmanifest',
-              'icon-180.png', 'icon-192.png', 'icon-512.png', 'og-image.jpg']
-    arquivos = ['./'] + paginas() + extras
-    lista = ', '.join('"%s"' % a for a in arquivos)
     arq = SITE / 'sw.js'
     t = arq.read_text(encoding='utf-8')
     t = re.sub(r"const VERSAO = '[^']*';", "const VERSAO = '%s';" % versao, t, count=1)
-    t = re.sub(r'const ARQUIVOS = \[.*?\];', 'const ARQUIVOS = [%s];' % lista, t, count=1, flags=re.S)
     arq.write_text(t, encoding='utf-8')
-    print('sw.js:', versao, len(arquivos), 'arquivos')
+    print('sw.js:', versao)
 
 
 # ---------- imagens de compartilhamento ----------
@@ -308,12 +303,39 @@ def indice_busca():
     print('busca.json:', len(itens), 'guias')
 
 
+def dados_json():
+    """Refaz dados.json com o titulo e a descricao de cada pagina (usado por buscar.html)."""
+    import json
+    import html
+    fora = {'404.html', 'index.html', 'guias.html', 'glossario.html'}
+    paginas_lista = []
+    for p in paginas():
+        if p in fora or p.startswith('guia-'):
+            continue
+        t = (SITE / p).read_text(encoding='utf-8')
+        m = re.search(r'<meta name="description" content="([^"]*)"', t)
+        texto = html.unescape(m.group(1)).strip() if m else ''
+        if not texto:
+            continue
+        if p.startswith('tema'):
+            tipo = 'Tema'
+        elif p.startswith('marca'):
+            tipo = 'Marca'
+        else:
+            tipo = 'Página'
+        paginas_lista.append({'tipo': tipo, 'titulo': titulo(p), 'texto': texto, 'link': p})
+    dados = {'sobre': 'Índice de páginas do site para a busca.', 'paginas': paginas_lista}
+    (SITE / 'dados.json').write_text(json.dumps(dados, ensure_ascii=False, indent=' '), encoding='utf-8')
+    print('dados.json:', len(paginas_lista), 'paginas')
+
+
 def main():
     sitemap()
     og()
     versao_json()
     minificar()
     indice_busca()
+    dados_json()
     sw()
 
 

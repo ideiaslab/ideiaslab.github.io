@@ -340,15 +340,6 @@ var IDEIASLAB_VERSAO = 'V_1.1.8-Beta-1';
   document.querySelectorAll('.versao').forEach(function (el) { el.textContent = IDEIASLAB_VERSAO; });
 })();
 
-/* Busca a versão publicada, para o menu não ficar com o número antigo guardado no cache */
-(function () {
-  if (!window.fetch) return;
-  fetch('versao.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-    if (!j || !j.versao) return;
-    document.querySelectorAll('.versao').forEach(function (el) { el.textContent = j.versao; });
-  }).catch(function () {});
-})();
-
 /* ---- Termos do glossÃ¡rio clicÃ¡veis nos guias ---- */
 (function () {
     var T = {"adb": "Ferramenta de linha de comando do computador para conversar com o celular por cabo USB, depois de ativar a depuração USB.", "apk": "Arquivo de instalação de apps Android. Instalar APKs de fontes desconhecidas é arriscado, então baixe só de sites confiáveis.", "bootloader": "Programa que roda quando o celular liga e carrega o sistema. Vem bloqueado de fábrica, e desbloqueá-lo costuma apagar todos os dados.", "brick": "Celular que não liga nem responde, como um tijolo. O soft brick tem conserto por software, e o hard brick costuma precisar de assistência.", "fastboot": "Modo do celular, ligado ao bootloader, em que o computador envia arquivos e comandos para as partições do aparelho.", "flash": "Gravar um arquivo, como uma ROM, um kernel ou um recovery, direto na memória do aparelho.", "kernel": "O núcleo do sistema, que faz a ponte entre o hardware e o Android. Cada modelo tem o seu.", "kernelsu": "Solução de root que funciona dentro do kernel e libera o acesso de administrador só para os apps que você autorizar. Exige um kernel compatível.", "knox": "Plataforma de segurança da Samsung. Mexer no sistema pode disparar o contador Knox e desativar recursos como o Samsung Pay e a Pasta Segura.", "ota": "Atualização enviada “pelo ar” pelo fabricante. Em aparelhos modificados, ela pode falhar ou desfazer alterações.", "recovery": "Modo de recuperação, separado do Android, usado para restaurar o aparelho de fábrica e instalar atualizações.", "rom": "Versão do sistema instalada no celular. A stock é a original do fabricante, e a custom é feita pela comunidade, como a LineageOS.", "root": "Acesso de administrador ao sistema Android. Permite mexer em partes protegidas, mas pode anular a garantia e bloquear apps de banco.", "twrp": "Recovery personalizado muito conhecido, usado para fazer backup completo e instalar arquivos. Não existe para todos os modelos."}, nomes = Object.keys(T).sort(function (a, b) { return b.length - a.length; });
@@ -534,6 +525,73 @@ var IDEIASLAB_VERSAO = 'V_1.1.8-Beta-1';
     try { localStorage.setItem(CH, '1'); } catch (e) {}
     cx.remove();
   });
+})();
+
+/* ====== marcar cada passo do guia como feito ====== */
+(function () {
+  var guia = document.querySelector('main > article.guia'), ol = guia && guia.querySelector('ol');
+  if (!ol) return;
+  var passos = ol.querySelectorAll(':scope > li');
+  if (!passos.length) return;
+  var CH = 'ideiaslab-passos-' + (location.pathname.split('/').pop() || 'index.html');
+  function ler() { try { var l = JSON.parse(localStorage.getItem(CH) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+  function gravar(l) { try { localStorage.setItem(CH, JSON.stringify(l)); } catch (e) {} }
+  var feitos = ler();
+  function pintar() {
+    var n = 0;
+    passos.forEach(function (li, i) {
+      var ok = feitos.indexOf(i) > -1;
+      if (ok) n++;
+      li.classList.toggle('feito', ok);
+      var b = li.querySelector('.passo-check');
+      if (b) b.setAttribute('aria-pressed', ok ? 'true' : 'false');
+    });
+    var st = document.getElementById('passos-status');
+    if (st) st.textContent = n + ' de ' + passos.length + ' passos feitos' + (n === passos.length ? '. Guia completo!' : '.');
+  }
+  passos.forEach(function (li, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'passo-check';
+    b.setAttribute('aria-label', 'Marcar passo ' + (i + 1) + ' como feito');
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+    b.addEventListener('click', function () {
+      var k = feitos.indexOf(i);
+      if (k > -1) feitos.splice(k, 1); else feitos.push(i);
+      gravar(feitos); pintar();
+    });
+    li.appendChild(b);
+  });
+  var st = document.createElement('p');
+  st.className = 'aviso'; st.id = 'passos-status'; st.setAttribute('role', 'status');
+  var det = document.querySelector('.sumario');
+  if (det && det.parentNode) det.parentNode.insertBefore(st, det.nextSibling); else ol.parentNode.insertBefore(st, ol);
+  pintar();
+})();
+
+/* ====== voto "isto resolveu?" no fim de cada guia ====== */
+(function () {
+  var cx = document.querySelector('.guia-ajudou');
+  if (!cx) return;
+  var CH = 'ideiaslab-voto-' + (location.pathname.split('/').pop() || 'index.html');
+  var voto = null; try { voto = localStorage.getItem(CH); } catch (e) {}
+  var rot = cx.querySelector('span');
+  if (!rot) return;
+  function mostrar() {
+    cx.querySelectorAll('button').forEach(function (x) { x.remove(); });
+    if (voto === 'sim') { rot.textContent = 'Que bom! Compartilhe com quem precisa.'; return; }
+    if (voto === 'nao') { rot.textContent = 'Veja os links de "Não resolveu?" abaixo ou use a busca.'; return; }
+    rot.textContent = 'Isto resolveu o seu problema?';
+    [['sim', 'Resolveu'], ['nao', 'Não resolveu']].forEach(function (p) {
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'botao-sec'; bt.textContent = p[1];
+      bt.addEventListener('click', function () {
+        voto = p[0]; try { localStorage.setItem(CH, voto); } catch (e) {}
+        mostrar();
+        if (window.ideiasAviso) window.ideiasAviso('Obrigado pela resposta.');
+      });
+      cx.appendChild(bt);
+    });
+  }
+  mostrar();
 })();
 
 /* ====== lembrete semanal da dica ====== */

@@ -49,6 +49,29 @@ def main():
             esperado = '' if p.name == 'index.html' else p.name
             if m.group(1) != esperado:
                 problemas.append(f'{p.name}: canonical aponta para {m.group(1) or "a pagina inicial"}')
+        # titulo longo demais para o Google (60 caracteres com o nome do site)
+        mt = re.search(r'<title>(.*?)</title>', t, re.S)
+        if mt and len(mt.group(1).strip()) > 60:
+            problemas.append(f'{p.name}: titulo com {len(mt.group(1).strip())} caracteres')
+        # descricao muito curta
+        md = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', t)
+        if md and len(md.group(1).strip()) < 70:
+            problemas.append(f'{p.name}: descricao curta ({len(md.group(1).strip())})')
+        # ids repetidos na mesma pagina
+        ids = re.findall(r'\sid="([^"]+)"', t)
+        repetidos = sorted({x for x in ids if ids.count(x) > 1})
+        if repetidos:
+            problemas.append(f'{p.name}: id repetido: {", ".join(repetidos)}')
+        # style inline que ja virou classe
+        if re.search(r'style="--i:\d+"', t):
+            problemas.append(f'{p.name}: style inline --i')
+        # dados estruturados de migalha
+        if 'BreadcrumbList' not in t and p.name not in ('index.html', '404.html'):
+            problemas.append(f'{p.name}: falta BreadcrumbList')
+        # ancora interna sem destino
+        for alvo in re.findall(r'href="#([^"]+)"', t):
+            if alvo and f'id="{alvo}"' not in t:
+                problemas.append(f'{p.name}: ancora sem destino #{alvo}')
         # links internos quebrados (ignora links absolutos e os que comecam com /)
         for alvo in re.findall(r'href="([^"#?:]+)\.html(?:#[^"]*)?"', t):
             if alvo.startswith(('http', '/')):

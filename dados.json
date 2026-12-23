@@ -1,6 +1,114 @@
 {
- "sobre": "Lista de páginas usada pela busca. As dicas, curiosidades, termos e guias vêm das próprias páginas.",
+ "sobre": "Índice de páginas do site para a busca.",
  "paginas": [
+  {
+   "tipo": "Página",
+   "titulo": "Acessórios que valem a pena",
+   "texto": "Carregador, cabo, capa e película: o que protege de verdade e o que é dinheiro jogado fora.",
+   "link": "acessorios-que-valem-a-pena.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Buscar",
+   "texto": "Busca em dicas, curiosidades, glossário e guias: digite uma palavra e veja o resultado na hora.",
+   "link": "buscar.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Celular novo: o que fazer primeiro",
+   "texto": "Celular novo? Veja o que fazer nos primeiros dias com o aparelho e o que resolver no antigo antes de guardar ou vender.",
+   "link": "celular-novo.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Meu celular",
+   "texto": "Informações e testes do seu aparelho: marca, modelo, bateria e espaço, com o que conferir em cada parte.",
+   "link": "celular.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Checklist de segurança",
+   "texto": "Doze conferências rápidas para proteger o seu celular e as suas contas.",
+   "link": "checklist-seguranca.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Comece por aqui",
+   "texto": "A trilha de 5 passos para organizar, proteger e acelerar o seu celular.",
+   "link": "comecar.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Celular por faixa de preço: o que esperar",
+   "texto": "O que muda em cada faixa de preço, do celular de entrada ao topo de linha, e o que conferir antes de pagar.",
+   "link": "comprar-celular-por-preco.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Antes de comprar um celular usado",
+   "texto": "Doze conferências para fazer antes de comprar um celular usado e não levar um problema para casa.",
+   "link": "comprar-usado.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Consertar ou trocar de celular?",
+   "texto": "Uma conta simples mostra se o conserto vale a pena ou se é hora de trocar de aparelho.",
+   "link": "consertar-ou-trocar-de-celular.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Diagnóstico",
+   "texto": "Descubra o que fazer quando o celular está com problema: duas perguntas e as dicas certas para o seu caso.",
+   "link": "diagnostico.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Dica da semana",
+   "texto": "Uma dica curta por semana, com passo a passo simples, para aplicar no mesmo dia no seu celular Android.",
+   "link": "dica-da-semana.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Dar feedback",
+   "texto": "Envie sua sugestão, dúvida ou opinião sobre o IdeiasLab. Sua mensagem ajuda a melhorar os guias do site.",
+   "link": "feedback.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Feedbacks",
+   "texto": "Veja o que as pessoas disseram sobre o IdeiasLab e deixe também a sua opinião sobre os guias e as dicas.",
+   "link": "feedbacks.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Ferramentas",
+   "texto": "Diagnóstico, calculadora de bateria, gerador de senhas e testes do aparelho, tudo em uma página só.",
+   "link": "ferramentas.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Linha do tempo",
+   "texto": "A história dos celulares em ordem: do primeiro tijolo aos dobráveis, com os marcos que mudaram o uso.",
+   "link": "linha-do-tempo.html"
+  },
+  {
+   "tipo": "Marca",
+   "titulo": "Motorola com problema: guias e ajustes certos",
+   "texto": "Problemas comuns nos celulares Motorola e onde ficam os ajustes do Moto que resolvem cada um.",
+   "link": "marca-motorola.html"
+  },
+  {
+   "tipo": "Marca",
+   "titulo": "Samsung com problema: guias e ajustes certos",
+   "texto": "Problemas comuns nos celulares Samsung e onde ficam os ajustes da One UI que resolvem cada um.",
+   "link": "marca-samsung.html"
+  },
+  {
+   "tipo": "Marca",
+   "titulo": "Xiaomi com problema: guias e ajustes certos",
+   "texto": "Problemas comuns nos celulares Xiaomi, Redmi e POCO, e onde ficam os ajustes do MIUI e do HyperOS.",
+   "link": "marca-xiaomi.html"
+  },
   {
    "tipo": "Página",
    "titulo": "Mitos e verdades",
@@ -9,171 +117,93 @@
   },
   {
    "tipo": "Página",
-   "titulo": "Antes de comprar um celular usado",
-   "texto": "Doze conferências para não levar um problema para casa.",
-   "link": "comprar-usado.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Celular novo",
-   "texto": "O que fazer nos primeiros dias com o celular novo e o que resolver no antigo antes de guardar ou vender.",
-   "link": "celular-novo.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Celular esquentando",
-   "texto": "Por que o aparelho aquece, o que é normal e quando já é defeito.",
-   "link": "guia-celular-esquentando.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Celular lento",
-   "texto": "Espaço livre, apps em segundo plano e o que testar antes de trocar de aparelho.",
-   "link": "guia-celular-lento.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Wi-Fi não conecta",
-   "texto": "A rede aparece, mas o celular não entra: o que testar na ordem certa.",
-   "link": "guia-wifi-nao-conecta.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Som baixo no celular",
-   "texto": "Sujeira, ajuste ou defeito no alto-falante: como descobrir.",
-   "link": "guia-som-baixo.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Notificações não chegam",
-   "texto": "Por que o app fica quieto e o que liberar para ele avisar.",
-   "link": "guia-notificacoes-nao-chegam.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Dica da semana",
-   "texto": "Uma dica curta por semana, para aplicar no mesmo dia.",
-   "link": "dica-da-semana.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Câmera embaçada",
-   "texto": "Como descobrir se o problema é sujeira, película ou defeito na lente.",
-   "link": "guia-camera-embacada.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Celular não liga",
-   "texto": "Testes na ordem certa, antes de pensar em assistência ou em perder os dados.",
-   "link": "guia-celular-nao-liga.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "WhatsApp sem espaço",
-   "texto": "Recupere espaço no celular sem perder as conversas que importam.",
-   "link": "guia-whatsapp-sem-espaco.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Trocar a tela do celular",
-   "texto": "Como escolher a assistência e o que conferir na hora de receber o aparelho.",
-   "link": "guia-trocar-tela.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Checklist de segurança",
-   "texto": "Doze conferências rápidas para proteger o celular e as contas.",
-   "link": "checklist-seguranca.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Minhas dicas",
-   "texto": "As dicas e os guias que você salvou neste aparelho.",
-   "link": "salvos.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Comece por aqui",
-   "texto": "A trilha de 5 passos para quem chegou agora: celular, backup, espaço, contas e um pouco mais.",
-   "link": "comecar.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Projetos",
-   "texto": "Os projetos que eu construo e testo, com o que aprendi em cada um.",
-   "link": "projetos.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Quiz",
-   "texto": "Teste seus conhecimentos sobre celular e Android, com sequência de dias.",
-   "link": "quiz.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Meu celular",
-   "texto": "Anote o modelo do seu aparelho e veja informações úteis do sistema.",
-   "link": "celular.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Diagnóstico guiado",
-   "texto": "Responda 2 perguntas e descubra o que fazer com o seu problema.",
-   "link": "diagnostico.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Ferramentas",
-   "texto": "Calculadora de bateria, de espaço e de internet, gerador de senhas e testes de toque e de áudio.",
-   "link": "ferramentas.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Linha do tempo",
-   "texto": "A história dos celulares, dos aparelhos grandes até os de hoje.",
-   "link": "linha-do-tempo.html"
-  },
-  {
-   "tipo": "Página",
-   "titulo": "Novidades",
-   "texto": "As notas de cada versão do site.",
+   "titulo": "Novidades de Versão",
+   "texto": "O que mudou no IdeiasLab a cada versão, do Alpha ao Beta, com as melhorias de cada atualização do site.",
    "link": "novidades.html"
   },
   {
    "tipo": "Página",
+   "titulo": "Perguntas rápidas sobre o celular",
+   "texto": "Respostas curtas sobre lentidão, bateria, água, carregador, chip e segurança no celular.",
+   "link": "perguntas-frequentes.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Privacidade e cookies",
+   "texto": "Como o IdeiasLab trata seus dados: feedback, armazenamento no seu aparelho, cookies, anúncios e seus direitos.",
+   "link": "privacidade.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Projetos",
+   "texto": "Projetos e estudos de tecnologia do IdeiasLab: root, custom ROM, kernel, APK e o que estou aprendendo.",
+   "link": "projetos.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Quanto custa consertar o celular",
+   "texto": "Faixas de preço de tela, bateria, conector, câmera e alto-falante, e quando o conserto compensa.",
+   "link": "quanto-custa-conserto.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Quiz",
+   "texto": "Quiz de celulares e tecnologia: dez perguntas por dia, iguais para todos, com sequência de dias.",
+   "link": "quiz.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Minhas dicas",
+   "texto": "As dicas e os guias que você salvou neste aparelho, para abrir de novo mesmo sem internet.",
+   "link": "salvos.html"
+  },
+  {
+   "tipo": "Página",
+   "titulo": "Samsung, Xiaomi ou Motorola: qual escolher",
+   "texto": "O que muda de verdade entre as três marcas mais vendidas no Brasil, por uso e por bolso.",
+   "link": "samsung-xiaomi-motorola.html"
+  },
+  {
+   "tipo": "Página",
    "titulo": "Sobre",
-   "texto": "Quem está por trás do laboratório e como eu trabalho.",
+   "texto": "Sobre o IdeiasLab: quem faz o site, como os testes são feitos e o que você encontra em cada seção.",
    "link": "sobre.html"
   },
   {
-   "tipo": "Página",
-   "titulo": "Glossário",
-   "texto": "Os termos de Android explicados sem complicar.",
-   "link": "glossario.html"
+   "tipo": "Tema",
+   "titulo": "Bateria do celular: durar mais e não esquentar",
+   "texto": "Como fazer a bateria durar mais, o que fazer quando o celular esquenta e testes para quem não carrega.",
+   "link": "tema-bateria.html"
   },
   {
-   "tipo": "Página",
-   "titulo": "Guias",
-   "texto": "Passo a passo do simples ao avançado.",
-   "link": "guias.html"
+   "tipo": "Tema",
+   "titulo": "Câmera, tela e som do celular",
+   "texto": "Câmera embaçada, som baixo, tela quebrada e como usar o celular como webcam.",
+   "link": "tema-camera-tela.html"
   },
   {
-   "tipo": "Página",
-   "titulo": "Dar feedback",
-   "texto": "Mande uma ideia, um elogio ou um erro que você achou.",
-   "link": "feedback.html"
+   "tipo": "Tema",
+   "titulo": "Celular lento, cheio ou sem internet",
+   "texto": "O que fazer quando o celular fica lento, o armazenamento enche, o Wi-Fi não conecta ou a internet cai.",
+   "link": "tema-espaco.html"
   },
   {
-   "tipo": "Página",
-   "titulo": "Ver feedbacks",
-   "texto": "O que as pessoas já mandaram sobre o site.",
-   "link": "feedbacks.html"
+   "tipo": "Tema",
+   "titulo": "Segurança e backup no celular",
+   "texto": "Como fazer backup de fotos e contatos, trocar de celular sem perder nada e proteger as suas contas.",
+   "link": "tema-seguranca.html"
   },
   {
-   "tipo": "Página",
-   "titulo": "Buscar",
-   "texto": "Ache dicas, curiosidades, termos do glossário e guias.",
-   "link": "buscar.html"
+   "tipo": "Tema",
+   "titulo": "Sistema do Android: notificações e manutenção",
+   "texto": "Notificações que não chegam, opções do desenvolvedor, ADB e o que fazer antes de mexer no sistema.",
+   "link": "tema-sistema.html"
+  },
+  {
+   "tipo": "Tema",
+   "titulo": "Temas",
+   "texto": "Escolha um assunto, como bateria, espaço ou segurança, e veja os guias e as páginas relacionados a ele.",
+   "link": "temas.html"
   }
  ]
 }

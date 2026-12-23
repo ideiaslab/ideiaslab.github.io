@@ -586,7 +586,6 @@ html[data-leitura="2"] .hero p { font-size: 1.2rem; }
 .sumario summary { cursor: pointer; font-weight: 600; }
 .sumario ol { margin: 8px 0 0; padding-left: 20px; color: var(--suave); font-size: .92rem; }
 .sumario a { color: var(--destaque-texto); text-decoration: none; }
-.se-der-errado { border-left: 4px solid #ff6b6b; }
 .guia-fim { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
 .guia-proximo { display: block; margin-top: 20px; padding: 16px 18px; border: 1px solid var(--linha); border-radius: 12px; background: var(--cartao); text-decoration: none; color: inherit; }
 .guia-proximo small { color: var(--suave); display: block; }
@@ -847,7 +846,6 @@ footer { display: block; }
 .tema-card-lista h3 { margin: 0; font-size: 1.05rem; line-height: 1.25; }
 .tema-card-lista p { margin: 0; color: var(--suave); font-size: .92rem; }
 .tema-card-lista small { color: var(--suave); font-size: .82rem; }
-.tema-titulo { margin: 0 0 4px; }
 
 /* no computador, o sumario do guia fica fixo na coluna da esquerda */
 @media screen and (min-width: 1100px) {
@@ -1624,3 +1622,58 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
 .faixa-preco ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: .92rem; }
 .faixa-preco p { margin: 0; color: var(--suave); font-size: .88rem; }
 @media (max-width: 420px) { .aviso-cookies { bottom: 96px; } }
+/* ====== CORREÇÕES E MELHORIAS (dez/2026) ====== */
+/* atraso da animação dos menus sem style inline em cada link */
+.menu-caixa.aberta a:nth-child(1), .menu-baixo.aberta a:nth-child(1) { --i: 0; }
+.menu-caixa.aberta a:nth-child(2), .menu-baixo.aberta a:nth-child(2) { --i: 1; }
+.menu-caixa.aberta a:nth-child(3), .menu-baixo.aberta a:nth-child(3) { --i: 2; }
+.menu-caixa.aberta a:nth-child(4), .menu-baixo.aberta a:nth-child(4) { --i: 3; }
+.menu-baixo.aberta a:nth-child(5) { --i: 4; }
+.menu-baixo.aberta a:nth-child(6) { --i: 5; }
+.menu-baixo.aberta a:nth-child(7) { --i: 6; }
+.menu-baixo.aberta a:nth-child(8) { --i: 7; }
+.menu-baixo.aberta a:nth-child(9) { --i: 8; }
+.menu-baixo.aberta a:nth-child(10) { --i: 9; }
+.menu-baixo.aberta a:nth-child(11) { --i: 10; }
+.menu-baixo.aberta a:nth-child(12) { --i: 11; }
+.menu-baixo.aberta a:nth-child(13) { --i: 12; }
+.menu-baixo.aberta a:nth-child(14) { --i: 13; }
+
+/* desenho de abertura dos guias */
+.guia-arte { margin: 0 auto 18px; max-width: 420px; text-align: center; }
+.guia-arte svg { display: block; width: 100%; height: auto; }
+.guia-arte figcaption { margin-top: 4px; font-size: .85rem; color: var(--suave); }
+
+/* marcar passo como feito */
+.passo-check { flex: 0 0 auto; margin-left: auto; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border: 1px solid var(--linha); border-radius: 50%; background: var(--cartao); color: var(--suave); cursor: pointer; }
+.passo-check svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .35; }
+.passo-check[aria-pressed="true"] { background: var(--marca); border-color: var(--marca); color: #16202e; }
+.passo-check[aria-pressed="true"] svg { opacity: 1; }
+.guia li.feito > span { opacity: .55; text-decoration: line-through; }
+
+/* sumário fixo na lateral em tela grande */
+@media (min-width: 1100px) {
+  .sumario { position: sticky; top: 12px; max-height: 72vh; overflow: auto; z-index: 2; }
+}
+
+/* tabelas */
+.tabela-rolagem { overflow-x: auto; margin: 12px 0; }
+.tabela { width: 100%; border-collapse: collapse; background: var(--cartao); border-radius: 12px; overflow: hidden; }
+.tabela th, .tabela td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--linha); font-size: .95rem; }
+.tabela th { font-family: var(--fonte-titulo); font-weight: 400; letter-spacing: .02em; }
+.tabela tr:last-child td { border-bottom: 0; }
+
+/* perguntas frequentes */
+.faq { margin: 10px 0; }
+.faq summary { cursor: pointer; font-weight: 700; }
+.faq p { margin: 10px 0 0; color: var(--suave); }
+
+/* busca grande na página inicial e atalhos de sintoma */
+.busca-hero { display: flex; gap: 8px; max-width: 520px; margin: 14px 0 10px; }
+.busca-hero input { flex: 1; min-width: 0; }
+.sintomas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+.sintomas a { padding: 6px 12px; border-radius: 999px; background: var(--cartao); border: 1px solid var(--linha); color: var(--texto); text-decoration: none; font-size: .9rem; }
+.sintomas a:hover { border-color: var(--destaque); }
+
+/* voto "isto resolveu?" */
+.guia-ajudou { flex-wrap: wrap; gap: 8px; }

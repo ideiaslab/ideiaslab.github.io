@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://ideiaslab.github.io/acessorios-que-valem-a-pena.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.6</priority>
+  </url>
+  <url>
     <loc>https://ideiaslab.github.io/buscar.html</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>.7</priority>
@@ -39,6 +44,11 @@
     <loc>https://ideiaslab.github.io/comprar-usado.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/consertar-ou-trocar-de-celular.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.6</priority>
   </url>
   <url>
     <loc>https://ideiaslab.github.io/diagnostico.html</loc>
@@ -126,6 +136,11 @@
     <priority>.8</priority>
   </url>
   <url>
+    <loc>https://ideiaslab.github.io/guia-celular-caiu.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
     <loc>https://ideiaslab.github.io/guia-celular-com-anuncios.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>.8</priority>
@@ -152,6 +167,11 @@
   </url>
   <url>
     <loc>https://ideiaslab.github.io/guia-celular-nao-atualiza.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/guia-celular-nao-conecta-ao-computador.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>.8</priority>
   </url>
@@ -186,6 +206,11 @@
     <priority>.8</priority>
   </url>
   <url>
+    <loc>https://ideiaslab.github.io/guia-chip-pin-e-puk.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
     <loc>https://ideiaslab.github.io/guia-chip-sem-sinal.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>.8</priority>
@@ -196,7 +221,22 @@
     <priority>.8</priority>
   </url>
   <url>
+    <loc>https://ideiaslab.github.io/guia-data-e-hora-erradas.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
     <loc>https://ideiaslab.github.io/guia-esqueci-senha-celular.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/guia-fone-de-ouvido-nao-funciona.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/guia-gps-nao-localiza.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>.8</priority>
   </url>
@@ -243,6 +283,11 @@
   <url>
     <loc>https://ideiaslab.github.io/guia-som-baixo.html</loc>
     <lastmod>2026-12-20</lastmod>
+    <priority>.8</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/guia-tela-apaga-na-chamada.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>.8</priority>
   </url>
   <url>
@@ -321,6 +366,11 @@
     <priority>.6</priority>
   </url>
   <url>
+    <loc>https://ideiaslab.github.io/perguntas-frequentes.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.6</priority>
+  </url>
+  <url>
     <loc>https://ideiaslab.github.io/privacidade.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>.6</priority>
@@ -331,6 +381,11 @@
     <priority>.6</priority>
   </url>
   <url>
+    <loc>https://ideiaslab.github.io/quanto-custa-conserto.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>.6</priority>
+  </url>
+  <url>
     <loc>https://ideiaslab.github.io/quiz.html</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>.6</priority>
@@ -338,6 +393,11 @@
   <url>
     <loc>https://ideiaslab.github.io/salvos.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <priority>.6</priority>
+  </url>
+  <url>
+    <loc>https://ideiaslab.github.io/samsung-xiaomi-motorola.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>.6</priority>
   </url>
   <url>
