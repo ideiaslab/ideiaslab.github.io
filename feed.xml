@@ -6,76 +6,70 @@
   <description>As notas de cada versão do site IdeiasLab.</description>
   <language>pt-BR</language>
   <atom:link href="https://ideiaslab.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Thu, 17 Dec 2026 20:00:00 -0300</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 12:00:00 -0300</lastBuildDate>
   <item>
-    <title>V_0.9.9.0-Alpha-1: transicoes leves entre paginas e animacoes mais suaves</title>
-    <link>https://ideiaslab.github.io/novidades.html#v0990</link>
-    <guid>https://ideiaslab.github.io/novidades.html#v0990</guid>
-    <pubDate>Thu, 17 Dec 2026 20:00:00 -0300</pubDate>
-    <description>Troca suave entre paginas, menu e logo continuos, animacoes so com transform, bolhas pausadas fora da tela, transitions nos botoes, hover so com mouse, details com altura suave e vidro que acompanha o tema.</description>
-  </item>
-  <item>
-    <title>V_0.9.8.9-Alpha-3: menus de vidro fosco estilo iOS e pilula no menu de baixo</title>
-    <link>https://ideiaslab.github.io/novidades.html#v09893</link>
-    <guid>https://ideiaslab.github.io/novidades.html#v09893</guid>
-    <pubDate>Thu, 17 Dec 2026 18:00:00 -0300</pubDate>
-    <description>Os menus voltaram a ter vidro fosco, agora no estilo iOS, e o item atual do menu de baixo virou uma pilula que desliza entre as paginas.</description>
-  </item>
-  <item>
-    <title>V_0.9.8.9-Alpha-2: páginas por tema, busca no texto dos guias e rodapé com mapa do site</title>
-    <link>https://ideiaslab.github.io/novidades.html#v0989</link>
-    <guid>https://ideiaslab.github.io/novidades.html#v0989</guid>
-    <pubDate>Wed, 16 Dec 2026 21:30:00 -0300</pubDate>
-    <description>O site ganhou paginas por tema, a busca le o texto dos passos dos guias, o rodape tem um mapa do site, os guias tem indice fixo no computador e um teste automatico confere as paginas.</description>
-  </item>
-  <item>
-    <title>V_0.9.8.8-Alpha: menu do computador para baixo, em duas colunas</title>
-    <link>https://ideiaslab.github.io/novidades.html#v0988</link>
-    <guid>https://ideiaslab.github.io/novidades.html#v0988</guid>
-    <pubDate>Wed, 16 Dec 2026 21:00:00 -0300</pubDate>
-    <description>O menu do computador abre para baixo da barra de cima, em duas colunas, e a pagina de erro saiu da busca.</description>
-  </item>
-  <item>
-    <title>V_0.9.8.7-Alpha: cartoes de Projetos coloridos e versao sempre certa</title>
-    <link>https://ideiaslab.github.io/novidades.html#v0987</link>
-    <guid>https://ideiaslab.github.io/novidades.html#v0987</guid>
-    <pubDate>Wed, 16 Dec 2026 19:30:00 -0300</pubDate>
-    <description>Os cartoes da pagina Projetos ganharam o formato do diagnostico guiado, com cores azul, amarelo e verde, e o numero da versao no menu se atualiza sozinho.</description>
-  </item>
-  <item>
-    <title>V_0.9.8.6-Alpha: layout de computador e toque mais fácil</title>
-    <link>https://ideiaslab.github.io/novidades.html#v0986</link>
-    <guid>https://ideiaslab.github.io/novidades.html#v0986</guid>
-    <pubDate>Wed, 16 Dec 2026 18:00:00 -0300</pubDate>
-    <description>Layout para computador com grade de cartões e menu de topo, botões de 44 px, ajustes para telas estreitas e texto que segue a fonte do aparelho.</description>
-  </item>
-  <item>
-    <title>V_0.9.8.5-Alpha: mitos, quiz do dia e dicas novas</title>
-    <link>https://ideiaslab.github.io/novidades.html#v0985</link>
-    <guid>https://ideiaslab.github.io/novidades.html#v0985</guid>
-    <pubDate>Wed, 16 Dec 2026 09:00:00 -0300</pubDate>
-    <description>Quatro guias novos, Mitos e verdades, Antes de comprar um celular usado, Dica da semana, Quiz do dia, exportar e importar dicas salvas e aviso de versão nova.</description>
-  </item>
-  <item>
-    <title>V_0.9.0-Alpha: modo de leitura, guias novos e favoritos</title>
-    <link>https://ideiaslab.github.io/novidades.html#v090</link>
-    <guid>https://ideiaslab.github.io/novidades.html#v090</guid>
-    <pubDate>Tue, 15 Dec 2026 09:00:00 -0300</pubDate>
-    <description>Botão de leitura na barra de cima, cinco guias novos com tempo e nível de risco, checklist de segurança, trilha de 5 passos, busca com filtros e feed RSS.</description>
-  </item>
-  <item>
-    <title>V_0.8.9.6-Alpha: guias com endereço próprio e busca mais ampla</title>
-    <link>https://ideiaslab.github.io/novidades.html#v0896</link>
-    <guid>https://ideiaslab.github.io/novidades.html#v0896</guid>
-    <pubDate>Mon, 14 Dec 2026 09:00:00 -0300</pubDate>
-    <description>Cada guia ganhou uma página própria, a busca passou a ler as próprias páginas, e o site ganhou mapa do site, robots e dados estruturados.</description>
-  </item>
-  <item>
-    <title>V_0.8.9.5-Alpha: ferramentas e visual novo</title>
+    <title>V_1.1.8-Beta-1: O site sai do Alpha e ganha o canal Beta</title>
     <link>https://ideiaslab.github.io/novidades.html</link>
     <guid>https://ideiaslab.github.io/novidades.html</guid>
-    <pubDate>Sat, 12 Dec 2026 09:00:00 -0300</pubDate>
-    <description>Calculadoras de bateria, espaço e internet, gerador de senhas, teste de toque e de áudio.</description>
+    <pubDate>Wed, 23 Dec 2026 12:00:00 -0300</pubDate>
+    <description>O Beta começa com 36 guias, páginas por marca e esta página de novidades nova, dividida em Beta e Alpha. O número da versão agora anda sozinho em todas as páginas.</description>
+  </item>
+  <item>
+    <title>V_0.9.9.0-Alpha-1: A troca de uma página para outra agora tem uma entrada suave, e o menu de baixo, a barra</title>
+    <link>https://ideiaslab.github.io/novidades.html#v-0-9-9-0-alpha-1</link>
+    <guid>https://ideiaslab.github.io/novidades.html#v-0-9-9-0-alpha-1</guid>
+    <pubDate>Thu, 17 Dec 2026 20:00:00 -0300</pubDate>
+    <description>A troca de uma página para outra agora tem uma entrada suave, e o menu de baixo, a barra de cima e o logo continuam no lugar enquanto a página muda. A barra de progresso dos guias e a pílula do menu passaram a animar só com transform, o que deixa a rolagem mais leve. As bolhas do topo pausam quando saem da tela. Botões</description>
+  </item>
+  <item>
+    <title>V_0.9.8.9-Alpha-3: Os menus voltaram a ter efeito de vidro fosco, agora no estilo do iPhone: fundo translúc</title>
+    <link>https://ideiaslab.github.io/novidades.html#v-0-9-8-9-alpha-3</link>
+    <guid>https://ideiaslab.github.io/novidades.html#v-0-9-8-9-alpha-3</guid>
+    <pubDate>Thu, 17 Dec 2026 18:00:00 -0300</pubDate>
+    <description>Os menus voltaram a ter efeito de vidro fosco, agora no estilo do iPhone: fundo translúcido no mesmo tom escuro de antes, desfoque forte, brilho suave na borda e sombra mais macia. No menu de baixo, o destaque do item atual virou uma pílula que desliza de um item para o outro e continua de uma página para outra. O toqu</description>
+  </item>
+  <item>
+    <title>V_0.9.8.9-Alpha-2: O site agora tem páginas por tema (bateria, espaço, segurança, sistema e câmera e tela) </title>
+    <link>https://ideiaslab.github.io/novidades.html#v-0-9-8-9-alpha-2</link>
+    <guid>https://ideiaslab.github.io/novidades.html#v-0-9-8-9-alpha-2</guid>
+    <pubDate>Wed, 16 Dec 2026 21:30:00 -0300</pubDate>
+    <description>O site agora tem páginas por tema (bateria, espaço, segurança, sistema e câmera e tela) para achar os guias mais rápido. A busca lê o texto dos passos dos guias, o rodapé tem um mapa do site, os guias têm um índice fixo no computador e um teste automático confere se falta descrição, endereço ou imagem em alguma página.</description>
+  </item>
+  <item>
+    <title>V_0.9.8.8-Alpha: No computador, o menu agora abre para baixo da barra de cima, em duas colunas, e mostra </title>
+    <link>https://ideiaslab.github.io/novidades.html#v-0-9-8-8-alpha</link>
+    <guid>https://ideiaslab.github.io/novidades.html#v-0-9-8-8-alpha</guid>
+    <description>No computador, o menu agora abre para baixo da barra de cima, em duas colunas, e mostra todos os atalhos de uma vez, sem rolar. Também arrumei os detalhes de busca e de compartilhamento: a página de erro não entra mais no Google, o feed de novidades aparece em todas as páginas e o número da versão ficou igual em todo o</description>
+  </item>
+  <item>
+    <title>V_0.9.8.7-Alpha: Os cartões da página Projetos passaram a usar o mesmo formato do diagnóstico guiado, com</title>
+    <link>https://ideiaslab.github.io/novidades.html#v-0-9-8-7-alpha</link>
+    <guid>https://ideiaslab.github.io/novidades.html#v-0-9-8-7-alpha</guid>
+    <description>Os cartões da página Projetos passaram a usar o mesmo formato do diagnóstico guiado, com o ícone em um quadrado colorido e uma cor por card: azul, amarelo e verde. O número da versão no menu agora vem de um arquivo pequeno (versão.json), então ele se atualiza sozinho quando o site muda, mesmo que o navegador ainda guar</description>
+  </item>
+  <item>
+    <title>V_0.9.8.6-Alpha: Entraram o layout para computador, com menu de topo, página mais larga e cartões em grad</title>
+    <link>https://ideiaslab.github.io/novidades.html#v-0-9-8-6-alpha</link>
+    <guid>https://ideiaslab.github.io/novidades.html#v-0-9-8-6-alpha</guid>
+    <description>Entraram o layout para computador, com menu de topo, página mais larga e cartões em grade, e os botões e chips de todo o site passaram a ter pelo menos 44 px de altura, para o toque acertar com mais facilidade. As telas estreitas, de 320 px a 420 px, ganharam menos respiro, títulos menores e uma barra de baixo mais enx</description>
+  </item>
+  <item>
+    <title>V_0.9.8.5-Alpha: Entraram quatro guias novos: câmera embaçada, celular que não liga, WhatsApp sem espaço </title>
+    <link>https://ideiaslab.github.io/novidades.html#v-0-9-8-5-alpha</link>
+    <guid>https://ideiaslab.github.io/novidades.html#v-0-9-8-5-alpha</guid>
+    <description>Entraram quatro guias novos: câmera embaçada, celular que não liga, WhatsApp sem espaço e troca de tela. Chegaram também as páginas Mitos e verdades, Antes de comprar um celular usado e Dica da semana, com uma dica por semana. O quiz ganhou o Quiz do dia, com cinco perguntas iguais para todo mundo. A página inicial ago</description>
+  </item>
+  <item>
+    <title>V_0.9.0-Alpha: O menu de baixo ganhou "Comece por aqui" e "Minhas dicas".</title>
+    <link>https://ideiaslab.github.io/novidades.html#v-0-9-0-alpha</link>
+    <guid>https://ideiaslab.github.io/novidades.html#v-0-9-0-alpha</guid>
+    <description>O menu de baixo ganhou "Comece por aqui" e "Minhas dicas". A barra de cima ganhou um botão de leitura, com três tamanhos de texto, e os guias ganharam barra de progresso, sumário dos passos e estilo de impressão. Entraram cinco guias novos, com tempo, nível de risco e "se der errado". Também chegaram a checklist de seg</description>
+  </item>
+  <item>
+    <title>V_0.8.9.6-Alpha: O JavaScript comum saiu das páginas e virou um arquivo só (site.js), e a versão agora ap</title>
+    <link>https://ideiaslab.github.io/novidades.html#v-0-8-9-6-alpha</link>
+    <guid>https://ideiaslab.github.io/novidades.html#v-0-8-9-6-alpha</guid>
+    <description>O JavaScript comum saiu das páginas e virou um arquivo só (site.js), e a versão agora aparece num lugar só. Cada guia ganhou página própria, com endereço para compartilhar e dados estruturados para o Google. A busca monta o índice sozinha a partir das páginas. Entraram sitemap.xml, robots.txt e dados estruturados no si</description>
   </item>
 </channel>
 </rss>
