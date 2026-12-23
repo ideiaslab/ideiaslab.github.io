@@ -1600,3 +1600,13 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
   .nf-arte { max-width: 280px; }
   .gl-az a { width: 34px; height: 34px; }
 }
+
+/* ====== v0.24: guias mais buscados na pagina inicial ====== */
+.buscados { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+.bus-card { display: grid; gap: 6px; padding: 14px; border-radius: 18px; border: 1px solid var(--linha); background: var(--cartao); box-shadow: var(--sombra-cartao); color: var(--texto); text-decoration: none; transition: transform .2s, border-color .2s; }
+.bus-card:hover, .bus-card:focus-visible { transform: translateY(-3px); border-color: var(--marca); }
+.bus-ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: color-mix(in srgb, var(--marca) 82%, var(--cartao)); }
+.bus-ico svg { width: 20px; height: 20px; fill: none; stroke: #16202e; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bus-card b { font-size: .95rem; line-height: 1.2; }
+.bus-card small { color: var(--suave); font-size: .78rem; }
+.ver-todos { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 700; }
