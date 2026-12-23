@@ -6,7 +6,14 @@
   <description>As notas de cada versão do site IdeiasLab.</description>
   <language>pt-BR</language>
   <atom:link href="https://ideiaslab.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Wed, 23 Dec 2026 12:00:00 -0300</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 18:00:00 -0300</lastBuildDate>
+  <item>
+    <title>Seis guias novos: roubado, touch, câmera, vibração, app e chamadas</title>
+    <link>https://ideiaslab.github.io/guias.html</link>
+    <guid>https://ideiaslab.github.io/guias.html#guias-de-dezembro</guid>
+    <pubDate>Wed, 23 Dec 2026 18:00:00 -0300</pubDate>
+    <description>O site agora tem 42 guias. Os novos: celular roubado ou perdido, touch que não funciona, câmera que não abre, celular que não vibra, app que não abre e chamadas que não chegam. Também entrou a página de celular por faixa de preço e a política de privacidade.</description>
+  </item>
   <item>
     <title>V_1.1.8-Beta-1: O site sai do Alpha e ganha o canal Beta</title>
     <link>https://ideiaslab.github.io/novidades.html</link>

@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="estilo.min.css" as="style">
 <link rel="stylesheet" href="estilo.min.css">
 <script>try{var t=localStorage.getItem("ideiaslab-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -90,6 +91,8 @@
       <a class="cartao resultado guia-lista" href="guia-celular-como-webcam.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></span><span class="data">Guia simples</span><h3>Usar o celular como webcam</h3><p>Câmera boa em reuniões e aulas, com o aparelho que você já tem.</p><span class="ler">Abrir →</span></a>
       <a class="cartao resultado guia-lista" href="guia-trocar-tela.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 8h14M9 14l3 3 3-3"/></svg></span><span class="data">Guia médio</span><h3>Trocar a tela do celular</h3><p>Como escolher a assistência e o que conferir ao receber.</p><span class="ler">Abrir →</span></a>
       <a class="cartao resultado guia-lista" href="guia-som-baixo.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></span><span class="data">Guia simples</span><h3>Som baixo no celular</h3><p>Sujeira, ajuste ou defeito no alto-falante.</p><span class="ler">Abrir →</span></a>
+      <a class="cartao resultado guia-lista" href="guia-touch-nao-funciona.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 11V4a2 2 0 0 1 4 0v7"/><path d="M17 11V6a2 2 0 0 1 4 0v9a7 7 0 0 1-14 0v-3a2 2 0 0 1 4 0"/></svg></span><span class="data">Guia simples</span><h3>Touch não funciona: o que testar</h3><p>Toque que falha em um ponto, ou em toda a tela? O teste certo mostra se é película, app ou peça.</p><span class="ler">Abrir →</span></a>
+      <a class="cartao resultado guia-lista" href="guia-camera-nao-abre.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/><path d="M2 2l20 20"/></svg></span><span class="data">Guia simples</span><h3>Câmera não abre ou fica preta</h3><p>Câmera que fecha sozinha quase sempre é app ou permissão. Veja a ordem dos testes.</p><span class="ler">Abrir →</span></a>
       </div>
       <div class="guia-fim"><a class="botao-sec" href="temas.html">Ver todos os temas</a><a class="botao-sec" href="guias.html">Ver todos os guias</a></div>
     </section>
@@ -99,6 +102,7 @@
   <script>
   (function () {
     var b = document.getElementById('busca'), c = document.querySelectorAll('#lista .cartao'), v = document.getElementById('vazio');
+    if (!b) return;
     function n(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
     b.addEventListener('input', function () {
       var q = n(b.value.trim()), achou = 0;
@@ -111,9 +115,9 @@
   <footer>
     <div class="rodape-mapa">
       <div><b>Aprender</b><a href="comecar.html">Comece por aqui</a><a href="index.html#dicas">Dicas</a><a href="mitos.html">Mitos e verdades</a><a href="quiz.html">Quiz</a><a href="dica-da-semana.html">Dica da semana</a></div>
-      <div><b>Guias</b><a href="guias.html">Todos os guias</a><a href="guia-liberar-espaco.html">Liberar espaço</a><a href="guia-bateria-durando-mais.html">Bateria durando mais</a><a href="guia-backup-fotos-contatos.html">Backup de fotos</a><a href="guia-wifi-lento.html">Wi-Fi lento</a><a href="guia-root.html">Root: visão geral</a></div>
+      <div><b>Guias</b><a href="guias.html">Todos os guias</a><a href="guia-liberar-espaco.html">Liberar espaço</a><a href="guia-bateria-durando-mais.html">Bateria durando mais</a><a href="guia-backup-fotos-contatos.html">Backup de fotos</a><a href="guia-wifi-lento.html">Wi-Fi lento</a><a href="guia-root.html">Root: visão geral</a><a href="comprar-celular-por-preco.html">Celular por preço</a></div>
       <div><b>Temas</b><a href="temas.html">Todos os temas</a><a href="tema-bateria.html">Bateria e energia</a><a href="tema-espaco.html">Espaço e velocidade</a><a href="tema-seguranca.html">Segurança e backup</a><a href="tema-sistema.html">Sistema e manutenção</a><a href="tema-camera-tela.html">Câmera e tela</a></div>
-      <div><b>Site</b><a href="sobre.html">Sobre</a><a href="novidades.html">Novidades</a><a href="projetos.html">Projetos</a><a href="buscar.html">Buscar</a><a href="glossario.html">Glossário</a><a href="ferramentas.html">Ferramentas</a><a href="linha-do-tempo.html">Linha do tempo</a><a href="salvos.html">Minhas dicas</a><a href="feed.xml">Novidades por RSS</a></div>
+      <div><b>Site</b><a href="sobre.html">Sobre</a><a href="novidades.html">Novidades</a><a href="projetos.html">Projetos</a><a href="buscar.html">Buscar</a><a href="glossario.html">Glossário</a><a href="ferramentas.html">Ferramentas</a><a href="linha-do-tempo.html">Linha do tempo</a><a href="salvos.html">Minhas dicas</a><a href="privacidade.html">Privacidade</a><a href="feed.xml">Novidades por RSS</a></div>
     </div>
     <div class="rodape-base">
       <span>© 2026 Lincoln Bryan. Todos os direitos reservados.</span>
@@ -128,35 +132,6 @@
 <script src="feedback-config.js"></script>
 <script src="site.min.js"></script>
 
-<script>
-(function () {
-  var CH = 'ideiaslab-trilha', st = document.getElementById('trilha-status'), cartoes = document.querySelectorAll('.passo-trilha');
-  if (!st || !cartoes.length) return;
-  function ler() { try { var l = JSON.parse(localStorage.getItem(CH) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
-  function gravar(l) { try { localStorage.setItem(CH, JSON.stringify(l)); } catch (e) {} }
-  function pintar() {
-    var l = ler(), n = 0;
-    cartoes.forEach(function (c) {
-      var feito = l.indexOf(c.dataset.chave) > -1, b = c.querySelector('.marcar');
-      if (feito) n++;
-      c.classList.toggle('feito', feito);
-      b.setAttribute('aria-pressed', feito ? 'true' : 'false');
-      b.textContent = feito ? 'Feito ✓' : 'Marcar como feito';
-    });
-    st.textContent = n + ' de ' + cartoes.length + ' passos feitos.' + (n === cartoes.length ? ' Trilha completa!' : '');
-  }
-  cartoes.forEach(function (c) {
-    c.querySelector('.marcar').addEventListener('click', function () {
-      var l = ler(), i = l.indexOf(c.dataset.chave);
-      if (i > -1) l.splice(i, 1); else l.push(c.dataset.chave);
-      gravar(l); pintar();
-    });
-  });
-  var limpar = document.getElementById('trilha-limpar');
-  if (limpar) limpar.addEventListener('click', function () { gravar([]); pintar(); if (window.ideiasAviso) window.ideiasAviso('Progresso limpo.'); });
-  pintar();
-})();
-</script>
 
 </body>
 </html>

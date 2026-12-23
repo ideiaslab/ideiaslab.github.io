@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="estilo.min.css" as="style">
 <link rel="stylesheet" href="estilo.min.css">
 <script>try{var t=localStorage.getItem("ideiaslab-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -108,12 +109,18 @@
       <article class="cartao"><h3>Como testar a bateria</h3><p>Carregue até 100% e use por uma hora no mesmo tipo de uso. Se cair mais de 25%, a bateria está fraca.</p></article>
       <div class="guia-fim"><a class="botao" href="celular-novo.html">Celular novo: o que fazer primeiro</a><a class="botao-sec" href="guia-trocar-de-celular.html">Trocar de celular sem perder nada</a><a class="botao-sec" href="mitos.html">Ver mitos e verdades</a></div>
     </section>
+    <section>
+      <h2>Quanto gastar</h2>
+      <p>Veja o que dá para esperar em cada faixa de preço antes de escolher o modelo.</p>
+      <a class="cartao resultado guia-lista" href="comprar-celular-por-preco.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-2 7H5z"/><path d="M7 14v6a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-6"/><path d="M8 3l1 4M16 3l-1 4"/></svg></span><span class="data">Antes de comprar</span><h3>Celular por faixa de preço</h3><p>Do celular de entrada ao topo de linha: o que muda e o que conferir.</p><span class="ler">Ver as faixas →</span></a>
+    </section>
     <a class="voltar" href="index.html">← Voltar ao início</a>
 
   </main>
   <script>
   (function () {
     var b = document.getElementById('busca'), c = document.querySelectorAll('#lista .cartao'), v = document.getElementById('vazio');
+    if (!b) return;
     function n(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
     b.addEventListener('input', function () {
       var q = n(b.value.trim()), achou = 0;
@@ -126,9 +133,9 @@
   <footer>
     <div class="rodape-mapa">
       <div><b>Aprender</b><a href="comecar.html">Comece por aqui</a><a href="index.html#dicas">Dicas</a><a href="mitos.html">Mitos e verdades</a><a href="quiz.html">Quiz</a><a href="dica-da-semana.html">Dica da semana</a></div>
-      <div><b>Guias</b><a href="guias.html">Todos os guias</a><a href="guia-liberar-espaco.html">Liberar espaço</a><a href="guia-bateria-durando-mais.html">Bateria durando mais</a><a href="guia-backup-fotos-contatos.html">Backup de fotos</a><a href="guia-wifi-lento.html">Wi-Fi lento</a><a href="guia-root.html">Root: visão geral</a></div>
+      <div><b>Guias</b><a href="guias.html">Todos os guias</a><a href="guia-liberar-espaco.html">Liberar espaço</a><a href="guia-bateria-durando-mais.html">Bateria durando mais</a><a href="guia-backup-fotos-contatos.html">Backup de fotos</a><a href="guia-wifi-lento.html">Wi-Fi lento</a><a href="guia-root.html">Root: visão geral</a><a href="comprar-celular-por-preco.html">Celular por preço</a></div>
       <div><b>Temas</b><a href="temas.html">Todos os temas</a><a href="tema-bateria.html">Bateria e energia</a><a href="tema-espaco.html">Espaço e velocidade</a><a href="tema-seguranca.html">Segurança e backup</a><a href="tema-sistema.html">Sistema e manutenção</a><a href="tema-camera-tela.html">Câmera e tela</a></div>
-      <div><b>Site</b><a href="sobre.html">Sobre</a><a href="novidades.html">Novidades</a><a href="projetos.html">Projetos</a><a href="buscar.html">Buscar</a><a href="glossario.html">Glossário</a><a href="ferramentas.html">Ferramentas</a><a href="linha-do-tempo.html">Linha do tempo</a><a href="salvos.html">Minhas dicas</a><a href="feed.xml">Novidades por RSS</a></div>
+      <div><b>Site</b><a href="sobre.html">Sobre</a><a href="novidades.html">Novidades</a><a href="projetos.html">Projetos</a><a href="buscar.html">Buscar</a><a href="glossario.html">Glossário</a><a href="ferramentas.html">Ferramentas</a><a href="linha-do-tempo.html">Linha do tempo</a><a href="salvos.html">Minhas dicas</a><a href="privacidade.html">Privacidade</a><a href="feed.xml">Novidades por RSS</a></div>
     </div>
     <div class="rodape-base">
       <span>© 2026 Lincoln Bryan. Todos os direitos reservados.</span>
@@ -143,35 +150,6 @@
 <script src="feedback-config.js"></script>
 <script src="site.min.js"></script>
 
-<script>
-(function () {
-  var CH = 'ideiaslab-trilha', st = document.getElementById('trilha-status'), cartoes = document.querySelectorAll('.passo-trilha');
-  if (!st || !cartoes.length) return;
-  function ler() { try { var l = JSON.parse(localStorage.getItem(CH) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
-  function gravar(l) { try { localStorage.setItem(CH, JSON.stringify(l)); } catch (e) {} }
-  function pintar() {
-    var l = ler(), n = 0;
-    cartoes.forEach(function (c) {
-      var feito = l.indexOf(c.dataset.chave) > -1, b = c.querySelector('.marcar');
-      if (feito) n++;
-      c.classList.toggle('feito', feito);
-      b.setAttribute('aria-pressed', feito ? 'true' : 'false');
-      b.textContent = feito ? 'Feito ✓' : 'Marcar como feito';
-    });
-    st.textContent = n + ' de ' + cartoes.length + ' passos feitos.' + (n === cartoes.length ? ' Trilha completa!' : '');
-  }
-  cartoes.forEach(function (c) {
-    c.querySelector('.marcar').addEventListener('click', function () {
-      var l = ler(), i = l.indexOf(c.dataset.chave);
-      if (i > -1) l.splice(i, 1); else l.push(c.dataset.chave);
-      gravar(l); pintar();
-    });
-  });
-  var limpar = document.getElementById('trilha-limpar');
-  if (limpar) limpar.addEventListener('click', function () { gravar([]); pintar(); if (window.ideiasAviso) window.ideiasAviso('Progresso limpo.'); });
-  pintar();
-})();
-</script>
 
 </body>
 </html>

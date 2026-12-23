@@ -518,3 +518,54 @@ var IDEIASLAB_VERSAO = 'V_1.1.8-Beta-1';
   if (window.matchMedia('(min-width: 1100px)').matches) det.open = true;
   guia.parentNode.insertBefore(det, guia);
 })();
+
+/* ====== aviso de cookies: guarda so a marca de "ja vi" ====== */
+(function () {
+  var CH = 'ideiaslab-cookies';
+  try { if (localStorage.getItem(CH)) return; } catch (e) { return; }
+  var cx = document.createElement('div');
+  cx.className = 'aviso-cookies';
+  cx.setAttribute('role', 'region');
+  cx.setAttribute('aria-label', 'Aviso de cookies');
+  cx.innerHTML = '<p>O site guarda no seu aparelho o tema e as dicas salvas. Se houver anúncio, o Google pode usar cookies. <a href="privacidade.html">Saiba mais</a>.</p>'
+    + '<button type="button" class="botao">Entendi</button>';
+  document.body.appendChild(cx);
+  cx.querySelector('button').addEventListener('click', function () {
+    try { localStorage.setItem(CH, '1'); } catch (e) {}
+    cx.remove();
+  });
+})();
+
+/* ====== lembrete semanal da dica ====== */
+(function () {
+  var CH = 'ideiaslab-lembrete';
+  var btn = document.getElementById('lembrete-btn'), estado = document.getElementById('lembrete-estado');
+  if (!btn || !('Notification' in window)) return;
+  function pintar() {
+    if (Notification.permission === 'granted') {
+      btn.hidden = true;
+      if (estado) estado.textContent = 'Lembrete ligado neste aparelho.';
+    } else if (Notification.permission === 'denied') {
+      btn.hidden = true;
+      if (estado) estado.textContent = 'O navegador bloqueou o aviso. Libere as notificações nas configurações do site.';
+    }
+  }
+  btn.addEventListener('click', function () {
+    Notification.requestPermission().then(function () {
+      pintar();
+      if (Notification.permission === 'granted' && window.ideiasAviso) window.ideiasAviso('Lembrete ligado.');
+    });
+  });
+  pintar();
+  if (Notification.permission !== 'granted') return;
+  var ultimo = 0;
+  try { ultimo = Number(localStorage.getItem(CH)) || 0; } catch (e) {}
+  if (Date.now() - ultimo < 7 * 24 * 60 * 60 * 1000) return;
+  try { localStorage.setItem(CH, String(Date.now())); } catch (e) {}
+  var n = new Notification('Dica da semana do IdeiasLab', {
+    body: 'Tem dica nova para aplicar hoje no seu celular.',
+    icon: 'icon-192.png',
+    tag: 'ideiaslab-semana'
+  });
+  n.onclick = function () { window.focus(); location.href = 'dica-da-semana.html'; };
+})();

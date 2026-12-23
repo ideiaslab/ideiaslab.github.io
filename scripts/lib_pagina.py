@@ -67,11 +67,19 @@ def _json_ld(dados):
              ' "totalTime": "PT%sM",\n'
              ' "step": [\n%s\n ]\n}\n')
     passos = ',\n'.join(
-        '  {\n   "@type": "HowToStep",\n   "position": %d,\n   "text": %s\n  }'
-        % (i + 1, _aspas(p)) for i, p in enumerate(dados['passos']))
+        '  {\n   "@type": "HowToStep",\n   "position": %d,\n   "name": %s,\n   "text": %s\n  }'
+        % (i + 1, _aspas(_nome_passo(p)), _aspas(p)) for i, p in enumerate(dados['passos']))
     return '<script type="application/ld+json">\n' + texto % (
         'HowTo', _aspas(dados['titulo']), _aspas(dados['resumo']),
         dados['minutos'], passos) + '</script>'
+
+
+def _nome_passo(texto):
+    """Nome curto do passo: a primeira frase, sem passar de 60 caracteres."""
+    nome = texto.split('. ')[0].split('? ')[0].split('! ')[0].strip()
+    if len(nome) > 60:
+        nome = nome[:57].rsplit(' ', 1)[0] + '...'
+    return nome
 
 
 def _aspas(t):
