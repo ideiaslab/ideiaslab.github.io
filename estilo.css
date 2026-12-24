@@ -1785,9 +1785,11 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
 
 /* resultados de vidro, um bloco por pagina */
 .achados {
-  position: fixed; z-index: 49; left: 50%; transform: translateX(-50%) translateY(6px);
+  position: fixed; z-index: 49; left: 50%; transform: translateX(-50%) translateY(-6px);
   width: min(520px, calc(100vw - 20px));
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
+  /* v1.9.5: a busca comeca logo abaixo da barra de cima */
+  top: calc(env(safe-area-inset-top, 0px) + 74px);
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 152px);
   display: flex; flex-direction: column; gap: 8px;
   opacity: 0; visibility: hidden;
   transition: opacity .3s ease, transform .4s ease, visibility 0s .4s;
@@ -1799,6 +1801,7 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
    --corte-cima e --corte-baixo dizem de que lado há corte (site.js) */
 .achados .lista {
   display: flex; flex-direction: column; gap: 8px; padding: 1px;
+  flex: 0 1 auto; min-height: 0;
   max-height: min(50vh, 400px); overflow-y: auto; overscroll-behavior: contain;
   --corte-cima: 0px; --corte-baixo: 0px;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--corte-cima), #000 calc(100% - var(--corte-baixo)), transparent 100%);
@@ -1908,8 +1911,6 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
 }
 .previa-pontos .ponto.on { width: 18px; opacity: .8; }
 
-/* com texto na busca, os blocos do meio saem e ficam so os resultados */
-.achados.com-busca .meio { display: none; }
 .achado {
   position: relative; overflow: hidden; border-radius: 22px; color: var(--texto);
   background: var(--ach-vidro); border: 1px solid var(--ach-borda);
