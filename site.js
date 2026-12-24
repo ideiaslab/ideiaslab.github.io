@@ -1,6 +1,6 @@
 /* IdeiasLab — JavaScript comum a todas as páginas.
    Mude a versão só aqui: ela aparece no menu de todas as páginas. */
-var IDEIASLAB_VERSAO = 'V_1.1.8-Beta-1';
+var IDEIASLAB_VERSAO = 'V_1.9.3-Beta-2';
 
 /* ---- float ---- */
 (function () {
@@ -661,8 +661,52 @@ var IDEIASLAB_VERSAO = 'V_1.1.8-Beta-1';
 
   var achados = document.createElement('div');
   achados.className = 'achados'; achados.id = 'achados';
-  achados.setAttribute('role', 'list'); achados.setAttribute('aria-live', 'polite');
+  achados.setAttribute('aria-live', 'polite');
   document.body.appendChild(achados);
+
+  /* nome e caixa com os icones das outras paginas, acima dos resultados */
+  var veja = document.createElement('p');
+  veja.className = 'veja'; veja.textContent = 'Veja Também';
+  achados.appendChild(veja);
+
+  var atalhos = document.createElement('nav');
+  atalhos.className = 'atalhos';
+  atalhos.setAttribute('aria-label', 'Ir para outra pagina');
+  [
+    ['guias.html', 'Guias', '#ffd84a', '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19v20H6.5A2.5 2.5 0 0 1 4 19.5v-15z"/><path d="M8 7h7M8 11h5"/>'],
+    ['temas.html', 'Temas', '#5aa9ff', '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>'],
+    ['ferramentas.html', 'Ferramentas', '#2fbf71', '<path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.2"/><circle cx="9.5" cy="17" r="2.2"/>'],
+    ['glossario.html', 'Glossário', '#a98bff', '<path d="M5 19l5.5-14L16 19"/><path d="M7.3 14h6.4"/>'],
+    ['quiz.html', 'Quiz', '#ff9f45', '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.3 1-1.3 2"/><path d="M12 17h.01"/>']
+  ].forEach(function (p) {
+    var a = document.createElement('a');
+    a.href = p[0];
+    a.style.setProperty('--ton', p[2]);
+    var ico = document.createElement('span');
+    ico.className = 'ico';
+    ico.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + p[3] + '</svg>';
+    var nome = document.createElement('b');
+    nome.textContent = p[1];
+    a.appendChild(ico); a.appendChild(nome);
+    atalhos.appendChild(a);
+  });
+  achados.appendChild(atalhos);
+
+  var lista = document.createElement('div');
+  lista.className = 'lista';
+  lista.setAttribute('role', 'list');
+  achados.appendChild(lista);
+
+  function limparLista() {
+    lista.textContent = '';
+  }
+
+  /* marca de que lado a lista está cortada, para o esbatimento aparecer só aí */
+  function cortes() {
+    lista.style.setProperty('--corte-cima', lista.scrollTop > 4 ? '16px' : '0px');
+    lista.style.setProperty('--corte-baixo', lista.scrollTop + lista.clientHeight < lista.scrollHeight - 4 ? '24px' : '0px');
+  }
+  lista.addEventListener('scroll', cortes, { passive: true });
 
   var D = [], pronto = false, carregando = false;
   var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -786,15 +830,15 @@ var IDEIASLAB_VERSAO = 'V_1.1.8-Beta-1';
       });
       v.appendChild(cx);
     }
-    achados.appendChild(v);
+    lista.appendChild(v);
   }
 
   function pintar() {
     var bruto = caixa.value.trim();
     limpar.classList.toggle('on', bruto.length > 0);
-    if (bruto.length < 2) { achados.classList.remove('aberto'); achados.textContent = ''; return; }
+    if (bruto.length < 2) { limparLista(); return; }
     var termos = n(bruto).split(/\s+/).filter(Boolean);
-    achados.textContent = '';
+    limparLista();
     if (!pronto) {
       var carregandoTxt = document.createElement('span');
       carregandoTxt.textContent = 'Procurando no site…';
@@ -852,17 +896,18 @@ var IDEIASLAB_VERSAO = 'V_1.1.8-Beta-1';
           a.appendChild(tag); a.appendChild(titulo); a.appendChild(resumo); a.appendChild(seta);
           bloco.appendChild(a);
         });
-        achados.appendChild(bloco);
+        lista.appendChild(bloco);
       });
       if (ach.length > 1) {
         var mais = document.createElement('a');
         mais.className = 'mais';
         mais.href = 'buscar.html?q=' + encodeURIComponent(bruto);
         mais.textContent = 'Ver todos os resultados →';
-        achados.appendChild(mais);
+        lista.appendChild(mais);
       }
     }
     achados.classList.add('aberto');
+    cortes();
   }
 
   function fecharPainel() {
@@ -882,11 +927,25 @@ var IDEIASLAB_VERSAO = 'V_1.1.8-Beta-1';
     }
   }
 
+  /* com o logo no canto, ele vira o nome da caixa de icones */
+  var logo = document.querySelector('header .logo'), textoLogo = null;
+  function logoVeja() {
+    if (!logo) return;
+    if (estado.aberto && document.documentElement.classList.contains('logo-canto')) {
+      if (textoLogo === null) { textoLogo = logo.innerHTML; logo.textContent = 'Veja Também'; logo.classList.add('virou'); }
+    } else if (textoLogo !== null) {
+      logo.innerHTML = textoLogo; textoLogo = null; logo.classList.remove('virou');
+    }
+  }
+  window.addEventListener('scroll', logoVeja, { passive: true });
+
   function abrir() {
     if (estado.aberto) return;
     fecharPainel();
     estado.aberto = true;
+    document.documentElement.classList.add('buscando');
     criar();
+    logoVeja();
     larguraFechada = Math.ceil(barra.getBoundingClientRect().width);
     barra.style.width = larguraFechada + 'px';
     void barra.offsetWidth;
@@ -904,12 +963,14 @@ var IDEIASLAB_VERSAO = 'V_1.1.8-Beta-1';
   function fechar() {
     if (!estado.aberto) return;
     estado.aberto = false;
+    document.documentElement.classList.remove('buscando');
+    logoVeja();
     lupa.setAttribute('aria-expanded', 'false');
     barra.classList.remove('busca-aberta');
     if (larguraFechada) barra.style.width = larguraFechada + 'px';
     veu.classList.remove('aberto');
     achados.classList.remove('aberto');
-    setTimeout(function () { achados.textContent = ''; barra.style.width = ''; }, 420);
+    setTimeout(function () { limparLista(); barra.style.width = ''; }, 420);
   }
 
   lupa.addEventListener('click', function () { if (estado.aberto) fechar(); else abrir(); });
