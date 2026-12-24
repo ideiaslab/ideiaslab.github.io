@@ -1793,7 +1793,7 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
   transition: opacity .3s ease, transform .4s ease, visibility 0s .4s;
 }
 .achados.aberto { opacity: 1; visibility: visible; transform: translateX(-50%); transition-delay: 0s; }
-.achados > * { flex: 0 0 auto; }
+.achados > * { flex: 0 0 auto; margin: 0; }
 
 /* a lista rola e perde a cor nas bordas onde os blocos estão cortados;
    --corte-cima e --corte-baixo dizem de que lado há corte (site.js) */
@@ -1807,15 +1807,9 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
 .achados .lista:empty { display: none; }
 .achados .lista > * { flex: 0 0 auto; }
 
-/* nome da caixa de icones, na fonte Anton */
-.achados .veja {
-  margin: 0 4px -2px; font-family: var(--fonte-titulo); font-weight: 400;
-  font-size: .92rem; letter-spacing: .03em; color: var(--texto); opacity: .72;
-}
-
-/* caixa de vidro com os icones das outras paginas, acima dos resultados */
+/* caixa de vidro com os icones das outras paginas, no topo dos resultados */
 .atalhos {
-  position: relative; overflow: hidden; border-radius: 22px; margin-bottom: 6px;
+  position: relative; overflow: hidden; border-radius: 22px;
   display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px;
   padding: 11px 7px 12px; color: var(--texto);
   background: var(--ach-vidro); border: 1px solid var(--ach-borda);
@@ -1844,6 +1838,78 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
   font-size: .63rem; font-weight: 600; line-height: 1.15; letter-spacing: .01em;
   text-align: center; hyphens: auto;
 }
+
+/* historico e previas lado a lado: os dois juntos ocupam um bloco so */
+.achados .meio { display: flex; gap: 8px; align-items: stretch; }
+.achados .meio > .bhist, .achados .meio > .previa { flex: 1 1 0; min-width: 0; margin: 0; }
+
+/* historico de pesquisas e previas: blocos de vidro no meio da busca */
+.achados .bhist, .achados .previa {
+  position: relative; overflow: hidden; border-radius: 22px; color: var(--texto);
+  background: var(--ach-vidro); border: 1px solid var(--ach-borda);
+  -webkit-backdrop-filter: blur(44px) saturate(1.85); backdrop-filter: blur(44px) saturate(1.85);
+  box-shadow: var(--ach-sombra), var(--ach-luz);
+  animation: achado-sobe .5s ease both;
+}
+.achados .bhist { display: grid; gap: 9px; align-content: center; padding: 12px; }
+.bhist-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bhist-nome, .previa-nome {
+  font-family: var(--fonte-titulo); font-weight: 400; font-size: .72rem;
+  line-height: 1.2; letter-spacing: .03em; color: var(--texto); opacity: .78;
+}
+.bhist-limpar {
+  font: inherit; font-size: .72rem; cursor: pointer; color: var(--suave);
+  background: transparent; border: 0; padding: 2px 2px; text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.bhist-limpar[hidden] { display: none; }
+.bhist-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bhist-chips .bchip {
+  font: inherit; font-size: .82rem; cursor: pointer; color: var(--texto);
+  padding: 5px 11px; border-radius: 999px; background: var(--nav-ativo);
+  border: 1px solid var(--nav-borda);
+}
+.bhist-chips .bchip:active { transform: scale(.96); }
+.bhist-nada { margin: 0; font-size: .82rem; color: var(--suave); }
+
+/* 5 previas no estilo story: rolagem lateral com encaixe e 5 pontos */
+.achados .previa { display: grid; gap: 7px; align-content: start; padding: 12px 0 10px; }
+.previa-nome { margin: 0 12px; }
+.previa-trilho {
+  display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.previa-trilho::-webkit-scrollbar { display: none; }
+.previa-trilho:focus-visible { outline: 3px solid var(--destaque-texto); outline-offset: -3px; }
+.previa-trilho .story {
+  position: relative; display: block; flex: 0 0 100%; height: 128px; overflow: hidden;
+  border-radius: 16px; scroll-snap-align: center; text-decoration: none; color: #fff;
+  background: #13141b;
+}
+.previa-trilho .story img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .9;
+}
+.story-txt {
+  position: absolute; inset: auto 0 0 0; display: grid; gap: 2px; padding: 26px 10px 9px;
+  background: linear-gradient(to top, rgba(8, 11, 18, .92), rgba(8, 11, 18, .5) 58%, transparent);
+}
+.story-txt b { font-size: .84rem; font-weight: 600; line-height: 1.2; }
+.story-txt small {
+  font-size: .68rem; line-height: 1.28; opacity: .82;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.previa-trilho .story:focus-visible { outline: 3px solid var(--destaque-texto); outline-offset: -3px; }
+.previa-trilho .story.entra .story-txt { animation: story-entra .34s ease both; }
+@keyframes story-entra { from { opacity: .2; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.previa-pontos { display: flex; justify-content: center; gap: 6px; padding-top: 2px; }
+.previa-pontos .ponto {
+  width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+  background: currentColor; opacity: .3; transition: width .28s ease, opacity .28s ease;
+}
+.previa-pontos .ponto.on { width: 18px; opacity: .8; }
+
+/* com texto na busca, os blocos do meio saem e ficam so os resultados */
+.achados.com-busca .meio { display: none; }
 .achado {
   position: relative; overflow: hidden; border-radius: 22px; color: var(--texto);
   background: var(--ach-vidro); border: 1px solid var(--ach-borda);
@@ -1916,7 +1982,12 @@ html.logo-canto .logo.virou {
   .achados { top: 88px; bottom: auto; }
 }
 
+@media screen and (max-height: 700px) {
+  .previa-trilho .story { height: 104px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .flutuante, .flutuante .campo, .achados, .busca-veu { transition-duration: .01s !important; }
-  .achado, .achados .vazio { animation: none !important; }
+  .achado, .achados .vazio, .achados .bhist, .achados .previa { animation: none !important; }
+  .previa-trilho .story.entra .story-txt { animation: none !important; }
 }
