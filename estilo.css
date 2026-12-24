@@ -1801,8 +1801,8 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
    --corte-cima e --corte-baixo dizem de que lado há corte (site.js) */
 .achados .lista {
   display: flex; flex-direction: column; gap: 8px; padding: 1px;
-  flex: 0 1 auto; min-height: 0;
-  max-height: min(50vh, 400px); overflow-y: auto; overscroll-behavior: contain;
+  flex: 1 1 auto; min-height: 0; max-height: none;
+  overflow-y: auto; overscroll-behavior: contain;
   --corte-cima: 0px; --corte-baixo: 0px;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--corte-cima), #000 calc(100% - var(--corte-baixo)), transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 var(--corte-cima), #000 calc(100% - var(--corte-baixo)), transparent 100%);

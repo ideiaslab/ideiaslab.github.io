@@ -816,8 +816,8 @@ var IDEIASLAB_VERSAO = 'V_1.9.5-Beta-4';
 
   /* marca de que lado a lista está cortada, para o esbatimento aparecer só aí */
   function cortes() {
-    lista.style.setProperty('--corte-cima', lista.scrollTop > 4 ? '16px' : '0px');
-    lista.style.setProperty('--corte-baixo', lista.scrollTop + lista.clientHeight < lista.scrollHeight - 4 ? '24px' : '0px');
+    lista.style.setProperty('--corte-cima', lista.scrollTop > 4 ? '32px' : '0px');
+    lista.style.setProperty('--corte-baixo', lista.scrollTop + lista.clientHeight < lista.scrollHeight - 4 ? '56px' : '0px');
   }
   lista.addEventListener('scroll', cortes, { passive: true });
 
@@ -989,12 +989,12 @@ var IDEIASLAB_VERSAO = 'V_1.9.5-Beta-4';
       vazio(p, true);
     } else {
       var grupos = [], mapa = {};
-      ach.slice(0, 10).forEach(function (d) {
+      ach.slice(0, 16).forEach(function (d) {
         var chave = (d.u || '').split('#')[0];
         if (!mapa[chave]) { mapa[chave] = []; grupos.push(mapa[chave]); }
         mapa[chave].push(d);
       });
-      grupos.slice(0, 5).forEach(function (grupo, i) {
+      grupos.slice(0, 7).forEach(function (grupo, i) {
         var bloco = document.createElement('div');
         bloco.className = 'achado';
         bloco.setAttribute('role', 'listitem');
