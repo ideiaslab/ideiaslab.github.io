@@ -1677,3 +1677,187 @@ body .chip[aria-pressed="true"], body .topico-btn.ativo, body .topico-btn[aria-p
 
 /* voto "isto resolveu?" */
 .guia-ajudou { flex-wrap: wrap; gap: 8px; }
+
+/* ====== busca no menu de cima e na barra de baixo (dez/2026) ====== */
+:root {
+  --ach-vidro: rgba(255, 255, 255, .18);
+  --ach-borda: rgba(255, 255, 255, .95);
+  --ach-luz: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 0 0 1px rgba(255, 255, 255, .28);
+  --ach-sombra: 0 20px 40px -22px rgba(10, 16, 28, .5), 0 2px 8px rgba(10, 16, 28, .08);
+  --ach-linha: rgba(22, 32, 46, .22);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ach-vidro: rgba(9, 11, 15, .38);
+    --ach-borda: rgba(255, 255, 255, .24);
+    --ach-luz: inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 0 0 1px rgba(255, 255, 255, .06);
+    --ach-sombra: 0 20px 40px -22px rgba(0, 0, 0, .9), 0 2px 8px rgba(0, 0, 0, .28);
+    --ach-linha: rgba(255, 255, 255, .18);
+    --menu-preto: rgba(12, 14, 18, .5);
+  }
+}
+:root[data-theme="dark"] {
+  --ach-vidro: rgba(9, 11, 15, .38);
+  --ach-borda: rgba(255, 255, 255, .24);
+  --ach-luz: inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 0 0 1px rgba(255, 255, 255, .06);
+  --ach-sombra: 0 20px 40px -22px rgba(0, 0, 0, .9), 0 2px 8px rgba(0, 0, 0, .28);
+  --ach-linha: rgba(255, 255, 255, .18);
+  --menu-preto: rgba(12, 14, 18, .5);
+}
+
+/* menu mais preto no modo escuro */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .flutuante,
+  :root:not([data-theme="light"]) .flutuante-topo,
+  :root:not([data-theme="light"]) .menu-caixa,
+  :root:not([data-theme="light"]) .menu-baixo { background: var(--menu-preto); }
+}
+:root[data-theme="dark"] .flutuante,
+:root[data-theme="dark"] .flutuante-topo,
+:root[data-theme="dark"] .menu-caixa,
+:root[data-theme="dark"] .menu-baixo { background: var(--menu-preto); }
+
+.flutuante, .flutuante-topo, .menu-caixa {
+  border-color: var(--ach-borda);
+  -webkit-backdrop-filter: blur(34px) saturate(1.9);
+  backdrop-filter: blur(34px) saturate(1.9);
+}
+
+/* lupa no menu de cima */
+.flutuante-topo #lupa {
+  position: relative;
+  transition: background .25s, color .25s, transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+.flutuante-topo #lupa[aria-expanded="true"] { background: var(--marca); color: #16202e; }
+.flutuante-topo #lupa.bateu { transform: rotate(-8deg) scale(.96); }
+.flutuante-topo #lupa .anel {
+  position: absolute; inset: -2px; border-radius: 999px;
+  border: 2px solid var(--marca); opacity: 0; pointer-events: none;
+}
+.flutuante-topo #lupa[aria-expanded="true"] .anel { animation: lupa-anel .7s ease-out; }
+@keyframes lupa-anel { 0% { opacity: .9; transform: scale(.7); } 100% { opacity: 0; transform: scale(1.45); } }
+
+/* veu da busca */
+.busca-veu {
+  position: fixed; inset: 0; z-index: 47; background: rgba(10, 14, 22, .3);
+  opacity: 0; visibility: hidden;
+  -webkit-backdrop-filter: blur(0) saturate(1); backdrop-filter: blur(0) saturate(1);
+  transition: opacity .5s ease, backdrop-filter .5s ease, -webkit-backdrop-filter .5s ease, visibility 0s .5s;
+}
+.busca-veu.aberto {
+  opacity: 1; visibility: visible; transition-delay: 0s;
+  -webkit-backdrop-filter: blur(3px) saturate(1.12); backdrop-filter: blur(3px) saturate(1.12);
+}
+
+/* a barra vira caixa de pesquisa */
+.flutuante {
+  transition: width .62s cubic-bezier(.33, .72, .22, 1) .08s, opacity .28s ease, transform .32s cubic-bezier(.2, .8, .2, 1);
+}
+.flutuante.busca-aberta { padding: 0; overflow: hidden; }
+.flutuante.busca-aberta .pilula { opacity: 0; }
+.flutuante .campo {
+  position: absolute; inset: 0; display: flex; align-items: center; gap: 8px;
+  padding: 0 18px; opacity: 0; pointer-events: none; transform: translateX(-5px);
+  transition: opacity .12s ease, transform .18s ease;
+}
+.flutuante.busca-aberta .campo {
+  opacity: 1; pointer-events: auto; transform: none;
+  transition: opacity .3s ease .3s, transform .42s ease .26s;
+}
+.flutuante .campo svg {
+  width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; opacity: .7;
+}
+.flutuante .campo input {
+  flex: 1; min-width: 0; font: inherit; font-size: 1rem; color: inherit;
+  background: transparent; border: 0; outline: 0; padding: 6px 0;
+}
+.flutuante .campo input::placeholder { color: currentColor; opacity: .55; }
+.flutuante .campo input::-webkit-search-cancel-button,
+.flutuante .campo input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.flutuante .campo .limpar {
+  font: inherit; border: 0; background: var(--nav-ativo); color: inherit;
+  width: 26px; height: 26px; border-radius: 999px; display: grid; place-items: center;
+  cursor: pointer; flex: none; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.flutuante .campo .limpar.on { opacity: 1; pointer-events: auto; }
+.flutuante.busca-aberta .item { opacity: 0; pointer-events: none; transition: opacity .16s ease; }
+
+/* resultados de vidro, um bloco por pagina */
+.achados {
+  position: fixed; z-index: 49; left: 50%; transform: translateX(-50%) translateY(6px);
+  width: min(520px, calc(100vw - 20px));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
+  max-height: min(58vh, 460px); overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: 8px; padding: 2px;
+  opacity: 0; visibility: hidden;
+  transition: opacity .3s ease, transform .4s ease, visibility 0s .4s;
+}
+.achados.aberto { opacity: 1; visibility: visible; transform: translateX(-50%); transition-delay: 0s; }
+.achados > * { flex: 0 0 auto; }
+.achado {
+  position: relative; overflow: hidden; border-radius: 22px; color: var(--texto);
+  background: var(--ach-vidro); border: 1px solid var(--ach-borda);
+  -webkit-backdrop-filter: blur(44px) saturate(1.85); backdrop-filter: blur(44px) saturate(1.85);
+  box-shadow: var(--ach-sombra), var(--ach-luz);
+  animation: achado-sobe .55s ease both; animation-delay: var(--d, 0ms);
+}
+.achado .linha {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center;
+  padding: 12px 15px 13px; text-decoration: none; color: inherit; transition: background .2s ease;
+}
+.achado .linha + .linha { border-top: 1px solid var(--ach-linha); }
+.achado .linha:hover { background: rgba(127, 127, 127, .07); }
+.achado .linha:active { background: rgba(127, 127, 127, .12); }
+.achado .linha:focus-visible { outline: 3px solid var(--destaque-texto); outline-offset: -3px; border-radius: 14px; }
+.achado .tag {
+  grid-column: 1; justify-self: start; display: inline-flex; align-items: center; gap: 5px;
+  font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; opacity: .8;
+}
+.achado .tag i { width: 6px; height: 6px; border-radius: 999px; background: var(--marca); display: block; }
+.achado .tag[data-t="Guia"] i { background: var(--destaque-texto); }
+.achado .tag[data-t="Glossário"] i { background: #2fbf71; }
+.achado .tag[data-t="Página"] i,
+.achado .tag[data-t="Tema"] i,
+.achado .tag[data-t="Marca"] i { background: var(--suave); }
+.achado b { grid-column: 1; font-size: .98rem; font-weight: 600; line-height: 1.25; }
+.achado small {
+  grid-column: 1; color: var(--suave); font-size: .82rem; line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+}
+.achado .seta { grid-column: 2; grid-row: 1 / span 3; font-size: 1.1rem; opacity: .45; }
+.achado mark { background: color-mix(in srgb, var(--marca) 55%, transparent); color: inherit; border-radius: 4px; padding: 0 1px; }
+@keyframes achado-sobe { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.achados .mais {
+  align-self: center; margin: 2px 0 4px; font-size: .84rem; text-decoration: none;
+  color: var(--texto); padding: 8px 14px; border-radius: 999px;
+  background: var(--ach-vidro); border: 1px solid var(--ach-borda);
+  box-shadow: var(--ach-sombra), var(--ach-luz);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8);
+}
+.achados .vazio {
+  position: relative; overflow: hidden; display: grid; gap: 8px;
+  padding: 15px 17px; border-radius: 22px; color: var(--texto);
+  background: var(--ach-vidro); border: 1px solid var(--ach-borda);
+  -webkit-backdrop-filter: blur(44px) saturate(1.85); backdrop-filter: blur(44px) saturate(1.85);
+  box-shadow: var(--ach-sombra), var(--ach-luz);
+  animation: achado-sobe .5s ease both;
+}
+.achados .vazio p { margin: 0; font-size: .9rem; color: var(--suave); }
+.achados .vazio p b { color: var(--texto); }
+.achados .vazio .sugs { display: flex; flex-wrap: wrap; gap: 6px; }
+.achados .vazio button {
+  font: inherit; font-size: .82rem; cursor: pointer; color: var(--texto);
+  padding: 5px 11px; border-radius: 999px; background: var(--nav-ativo);
+  border: 1px solid var(--nav-borda);
+}
+
+@media screen and (min-width: 900px) {
+  .achados { top: 88px; bottom: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flutuante, .flutuante .campo, .achados, .busca-veu { transition-duration: .01s !important; }
+  .achado, .achados .vazio { animation: none !important; }
+}

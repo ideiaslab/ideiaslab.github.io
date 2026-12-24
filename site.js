@@ -10,7 +10,7 @@ var IDEIASLAB_VERSAO = 'V_1.1.8-Beta-1';
   var ultimo = window.scrollY, timer, travado = false;
   function topoVisivel(v) { if (topo) topo.classList.toggle('visivel', v && window.scrollY > 240); }
   function mostrar() { barra.classList.remove('escondida'); topoVisivel(true); }
-  function esconder() { barra.classList.add('escondida'); topoVisivel(false); }
+  function esconder() { if (barra.classList.contains('busca-aberta')) return; barra.classList.add('escondida'); topoVisivel(false); }
   window.addEventListener('scroll', function () {
     var y = Math.max(0, window.scrollY), d = y - ultimo;
     ultimo = y;
@@ -626,4 +626,300 @@ var IDEIASLAB_VERSAO = 'V_1.1.8-Beta-1';
     tag: 'ideiaslab-semana'
   });
   n.onclick = function () { window.focus(); location.href = 'dica-da-semana.html'; };
+})();
+
+/* ---- Busca na barra de baixo: a barra vira caixa de pesquisa.
+   Os resultados saem de busca.json, dados.json, index.html, glossario.html e guias.html.
+   Cada pagina tem um bloco de vidro. Duas dicas da mesma pagina ficam no mesmo bloco,
+   separadas por uma linha fina. ---- */
+(function () {
+  var barra = document.querySelector('.flutuante');
+  var topo = document.querySelector('.flutuante-topo');
+  var menuBtn = document.getElementById('menu-btn');
+  if (!barra || !topo || !menuBtn) return;
+  var tema = document.getElementById('tema');
+
+  var ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.3-4.3"/></svg>';
+
+  var lupa = document.createElement('button');
+  lupa.type = 'button'; lupa.id = 'lupa';
+  lupa.setAttribute('aria-label', 'Buscar no site');
+  lupa.setAttribute('aria-expanded', 'false');
+  lupa.innerHTML = '<span class="anel" aria-hidden="true"></span>' + ICO;
+  if (tema && tema.nextSibling) topo.insertBefore(lupa, tema.nextSibling);
+  else topo.insertBefore(lupa, menuBtn);
+
+  var campo = document.createElement('div');
+  campo.className = 'campo';
+  campo.innerHTML = ICO + '<input id="busca-barra" type="search" placeholder="O que você procura? Ex.: bateria" aria-label="Buscar no site" autocomplete="off"><button type="button" class="limpar" aria-label="Limpar busca">✕</button>';
+  barra.appendChild(campo);
+  var caixa = campo.querySelector('input'), limpar = campo.querySelector('.limpar');
+
+  var veu = document.createElement('div');
+  veu.className = 'busca-veu';
+  document.body.appendChild(veu);
+
+  var achados = document.createElement('div');
+  achados.className = 'achados'; achados.id = 'achados';
+  achados.setAttribute('role', 'list'); achados.setAttribute('aria-live', 'polite');
+  document.body.appendChild(achados);
+
+  var D = [], pronto = false, carregando = false;
+  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var estado = { aberto: false }, larguraFechada = 0;
+
+  function n(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[-–—]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  var SIN = [['som', 'audio', 'alto-falante', 'volume'], ['lento', 'lentidao', 'travando', 'trava'], ['tela', 'display', 'ecra'], ['bateria', 'carga', 'carregador', 'carregar'], ['espaco', 'armazenamento', 'memoria', 'cheio'], ['internet', 'wifi', 'dados', 'rede', 'sinal'], ['foto', 'camera', 'imagem'], ['senha', 'pin', 'puk', 'bloqueio'], ['chip', 'sim', 'operadora'], ['backup', 'copia', 'nuvem', 'salvar']];
+  function sinonimos(termos) {
+    var extra = [];
+    termos.forEach(function (t) {
+      SIN.forEach(function (g) {
+        if (g.indexOf(t) > -1) g.forEach(function (x) { if (termos.indexOf(x) < 0 && extra.indexOf(x) < 0) extra.push(x); });
+      });
+    });
+    return extra;
+  }
+  function curto(s, m) { return s.length > m ? s.slice(0, m).replace(/\s+\S*$/, '') + '…' : s; }
+
+  function trecho(s, termos, m) {
+    if (s.length <= m) return s;
+    var base = n(s), pos = -1, i;
+    for (i = 0; i < termos.length && pos < 0; i++) pos = base.indexOf(termos[i]);
+    if (pos < 0) return curto(s, m);
+    var ini = Math.max(0, pos - Math.floor(m / 3));
+    if (ini > 0) { var esp = s.indexOf(' ', ini); if (esp > -1 && esp < pos) ini = esp + 1; }
+    var fim = Math.min(s.length, ini + m);
+    if (fim < s.length) { var e2 = s.lastIndexOf(' ', fim); if (e2 > pos) fim = e2; }
+    return (ini > 0 ? '…' : '') + s.slice(ini, fim).trim() + (fim < s.length ? '…' : '');
+  }
+
+  function marcar(texto, termos) {
+    var base = texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), mapa = [], i, k;
+    for (i = 0; i < texto.length; i++) {
+      var c = texto[i].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      for (k = 0; k < c.length; k++) { mapa.push(i); }
+    }
+    var frag = document.createDocumentFragment(), ult = 0, achadosLista = [];
+    termos.forEach(function (t) {
+      var de = 0, p;
+      while ((p = base.indexOf(t, de)) > -1) { achadosLista.push([mapa[p], mapa[p + t.length - 1] + 1]); de = p + t.length; }
+    });
+    achadosLista.sort(function (a, b) { return a[0] - b[0]; });
+    achadosLista.forEach(function (r) {
+      if (r[0] < ult) return;
+      if (r[0] > ult) frag.appendChild(document.createTextNode(texto.slice(ult, r[0])));
+      var m = document.createElement('mark');
+      m.textContent = texto.slice(r[0], r[1]);
+      frag.appendChild(m);
+      ult = r[1];
+    });
+    if (ult < texto.length) frag.appendChild(document.createTextNode(texto.slice(ult)));
+    return frag;
+  }
+
+  function ler(url, f) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (t) { f(new DOMParser().parseFromString(t, 'text/html')); }).catch(function () {});
+  }
+
+  function criar() {
+    if (pronto || carregando) return;
+    carregando = true;
+    function add(g, t, p, u) { if (t) D.push({ g: g, t: t.trim(), p: (p || '').trim(), u: u }); }
+    Promise.all([
+      ler('index.html', function (d) {
+        d.querySelectorAll('#dicas .cartao').forEach(function (c) {
+          var h = c.querySelector('h3'), p = c.querySelector('p');
+          add('Dica', h && h.textContent, p && p.textContent, 'index.html#dicas');
+        });
+        d.querySelectorAll('#curiosidades .cartao').forEach(function (c) {
+          var p = c.querySelector('p');
+          add('Curiosidade', p && p.textContent, '', 'index.html#curiosidades');
+        });
+      }),
+      ler('glossario.html', function (d) {
+        d.querySelectorAll('#lista .cartao').forEach(function (c) {
+          var h = c.querySelector('h3'), p = c.querySelector('p'), id = (c.id || '');
+          add('Glossário', h && h.textContent, p && p.textContent, 'glossario.html' + (id ? '#' + id : ''));
+        });
+      }),
+      ler('guias.html', function (d) {
+        d.querySelectorAll('main a.cartao').forEach(function (a) {
+          var h = a.querySelector('h3'), p = a.querySelector('p');
+          add('Guia', h && h.textContent, p && p.textContent, a.getAttribute('href'));
+        });
+      })
+    ]).then(function () {
+      return fetch('busca.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (j) {
+          D.forEach(function (d) {
+            var chave = (d.u || '').split('#')[0];
+            if (d.g === 'Guia' && j[chave]) d.p = (d.p ? d.p + ' ' : '') + j[chave];
+          });
+        }).catch(function () {});
+    }).then(function () {
+      return fetch('dados.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (j) {
+          (j.paginas || []).forEach(function (x) { add(x.tipo || 'Página', x.titulo, x.texto, x.link); });
+        }).catch(function () {});
+    }).then(function () {
+      pronto = true;
+      if (estado.aberto) pintar();
+    });
+  }
+
+  function vazio(texto, sugestoes) {
+    var v = document.createElement('div');
+    v.className = 'vazio';
+    var p = document.createElement('p');
+    p.appendChild(texto);
+    v.appendChild(p);
+    if (sugestoes) {
+      var cx = document.createElement('div');
+      cx.className = 'sugs';
+      ['bateria', 'wifi', 'lento', 'tela'].forEach(function (t) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = t;
+        b.addEventListener('click', function () { caixa.value = t; pintar(); caixa.focus(); });
+        cx.appendChild(b);
+      });
+      v.appendChild(cx);
+    }
+    achados.appendChild(v);
+  }
+
+  function pintar() {
+    var bruto = caixa.value.trim();
+    limpar.classList.toggle('on', bruto.length > 0);
+    if (bruto.length < 2) { achados.classList.remove('aberto'); achados.textContent = ''; return; }
+    var termos = n(bruto).split(/\s+/).filter(Boolean);
+    achados.textContent = '';
+    if (!pronto) {
+      var carregandoTxt = document.createElement('span');
+      carregandoTxt.textContent = 'Procurando no site…';
+      vazio(carregandoTxt, false);
+      achados.classList.add('aberto');
+      return;
+    }
+    var ach = D.filter(function (d) {
+      var alvo = n(d.t + ' ' + d.p + ' ' + d.g);
+      return termos.every(function (x) { return alvo.indexOf(x) > -1; });
+    });
+    if (!ach.length) {
+      var extras = sinonimos(termos);
+      if (extras.length) {
+        var outros = termos.concat(extras);
+        ach = D.filter(function (d) {
+          var alvo = n(d.t + ' ' + d.p + ' ' + d.g);
+          return outros.some(function (x) { return alvo.indexOf(x) > -1; });
+        });
+      }
+    }
+    if (!ach.length) {
+      var p = document.createElement('span');
+      p.appendChild(document.createTextNode('Nada com '));
+      var b = document.createElement('b');
+      b.textContent = '«' + bruto + '»';
+      p.appendChild(b);
+      p.appendChild(document.createTextNode('. Tente:'));
+      vazio(p, true);
+    } else {
+      var grupos = [], mapa = {};
+      ach.slice(0, 10).forEach(function (d) {
+        var chave = (d.u || '').split('#')[0];
+        if (!mapa[chave]) { mapa[chave] = []; grupos.push(mapa[chave]); }
+        mapa[chave].push(d);
+      });
+      grupos.slice(0, 5).forEach(function (grupo, i) {
+        var bloco = document.createElement('div');
+        bloco.className = 'achado';
+        bloco.setAttribute('role', 'listitem');
+        bloco.style.setProperty('--d', (reduz ? 0 : i * 70) + 'ms');
+        grupo.forEach(function (d) {
+          var a = document.createElement('a');
+          a.className = 'linha'; a.href = d.u;
+          var tag = document.createElement('span');
+          tag.className = 'tag'; tag.setAttribute('data-t', d.g);
+          tag.appendChild(document.createElement('i'));
+          tag.appendChild(document.createTextNode(d.g));
+          var titulo = document.createElement('b');
+          titulo.appendChild(marcar(d.t, termos));
+          var resumo = document.createElement('small');
+          resumo.appendChild(marcar(trecho(d.p, termos, 90), termos));
+          var seta = document.createElement('span');
+          seta.className = 'seta'; seta.setAttribute('aria-hidden', 'true'); seta.textContent = '→';
+          a.appendChild(tag); a.appendChild(titulo); a.appendChild(resumo); a.appendChild(seta);
+          bloco.appendChild(a);
+        });
+        achados.appendChild(bloco);
+      });
+      if (ach.length > 1) {
+        var mais = document.createElement('a');
+        mais.className = 'mais';
+        mais.href = 'buscar.html?q=' + encodeURIComponent(bruto);
+        mais.textContent = 'Ver todos os resultados →';
+        achados.appendChild(mais);
+      }
+    }
+    achados.classList.add('aberto');
+  }
+
+  function fecharPainel() {
+    var painel = document.getElementById('menu-baixo-painel');
+    var vb = document.getElementById('menu-veu');
+    var btn = document.getElementById('menu-baixo');
+    var caixaTopo = document.getElementById('menu-caixa');
+    var vTopo = document.getElementById('menu-veu-topo');
+    if (painel && painel.classList.contains('aberta')) {
+      painel.classList.remove('aberta');
+      if (vb) vb.classList.remove('aberta');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+    if (caixaTopo && caixaTopo.classList.contains('aberta')) {
+      caixaTopo.classList.remove('aberta');
+      if (vTopo) vTopo.classList.remove('aberta');
+    }
+  }
+
+  function abrir() {
+    if (estado.aberto) return;
+    fecharPainel();
+    estado.aberto = true;
+    criar();
+    larguraFechada = Math.ceil(barra.getBoundingClientRect().width);
+    barra.style.width = larguraFechada + 'px';
+    void barra.offsetWidth;
+    barra.classList.add('busca-aberta');
+    barra.style.width = Math.min(520, window.innerWidth - 20) + 'px';
+    lupa.setAttribute('aria-expanded', 'true');
+    veu.classList.add('aberto');
+    if (!reduz) {
+      lupa.classList.add('bateu');
+      setTimeout(function () { lupa.classList.remove('bateu'); }, 420);
+    }
+    setTimeout(function () { caixa.focus(); if (caixa.value) caixa.select(); pintar(); }, reduz ? 0 : 300);
+  }
+
+  function fechar() {
+    if (!estado.aberto) return;
+    estado.aberto = false;
+    lupa.setAttribute('aria-expanded', 'false');
+    barra.classList.remove('busca-aberta');
+    if (larguraFechada) barra.style.width = larguraFechada + 'px';
+    veu.classList.remove('aberto');
+    achados.classList.remove('aberto');
+    setTimeout(function () { achados.textContent = ''; barra.style.width = ''; }, 420);
+  }
+
+  lupa.addEventListener('click', function () { if (estado.aberto) fechar(); else abrir(); });
+  veu.addEventListener('click', fechar);
+  caixa.addEventListener('input', pintar);
+  caixa.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); fechar(); } });
+  limpar.addEventListener('click', function () { caixa.value = ''; pintar(); caixa.focus(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && estado.aberto) fechar();
+    if (e.key === '/' && !estado.aberto && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+      e.preventDefault(); abrir();
+    }
+  });
 })();
