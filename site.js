@@ -745,8 +745,9 @@ var IDEIASLAB_VERSAO = 'V_1.1.8-Beta-1';
       }),
       ler('guias.html', function (d) {
         d.querySelectorAll('main a.cartao').forEach(function (a) {
-          var h = a.querySelector('h3'), p = a.querySelector('p');
-          add('Guia', h && h.textContent, p && p.textContent, a.getAttribute('href'));
+          var h = a.querySelector('h3'), p = a.querySelector('p'), titulo = h ? h.cloneNode(true) : null;
+          if (titulo) titulo.querySelectorAll('.nivel, .data').forEach(function (x) { x.remove(); });
+          add('Guia', titulo && titulo.textContent, p && p.textContent, a.getAttribute('href'));
         });
       })
     ]).then(function () {
