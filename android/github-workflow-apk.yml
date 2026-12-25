@@ -1,0 +1,52 @@
+name: APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/apk.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar o Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Instalar o Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Compilar o APK
+        working-directory: android
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Guardar o APK com nome simples
+        run: cp android/app/build/outputs/apk/release/app-release.apk IdeiasLab.apk
+
+      - name: Publicar o APK no release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk
+          name: IdeiasLab APK
+          body: 'APK do IdeiasLab. Descarregue o ficheiro IdeiasLab.apk e instale no telemovel Android.'
+          files: IdeiasLab.apk
+          make_latest: true
+
+      - name: Guardar o APK como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: IdeiasLab-apk
+          path: IdeiasLab.apk
