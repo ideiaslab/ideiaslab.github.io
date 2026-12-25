@@ -1051,7 +1051,7 @@ var IDEIASLAB_VERSAO = 'V_1.9.5-Beta-4';
   function logoVeja() {
     if (!logo) return;
     if (estado.aberto && document.documentElement.classList.contains('logo-canto')) {
-      if (textoLogo === null) { textoLogo = logo.innerHTML; logo.textContent = 'Veja Também'; logo.classList.add('virou'); }
+      if (textoLogo === null) { textoLogo = logo.innerHTML; logo.textContent = 'VEJA TAMBÉM'; logo.classList.add('virou'); }
     } else if (textoLogo !== null) {
       logo.innerHTML = textoLogo; textoLogo = null; logo.classList.remove('virou');
     }

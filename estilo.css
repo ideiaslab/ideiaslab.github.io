@@ -1979,6 +1979,13 @@ html.logo-canto .logo.virou {
 }
 @keyframes logo-vira { from { opacity: 0; transform: translateY(-5px) scale(.92); } }
 
+/* v1.9.5: o botao VEJA TAMBEM fica sem o brilho de vidro */
+html.logo-canto .logo {
+  background: var(--nav-bg);
+  border-color: var(--nav-borda);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .28);
+}
+
 @media screen and (min-width: 900px) {
   .achados { top: 88px; bottom: auto; }
 }
