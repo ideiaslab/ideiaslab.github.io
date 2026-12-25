@@ -4,12 +4,16 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.net.ConnectivityManager;
+import android.net.Network;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -18,8 +22,7 @@ import android.widget.FrameLayout;
 
 public class MainActivity extends Activity {
 
-    private static final String SITE = "https://ideiaslab.github.io/";
-    private static final String HOST = "ideiaslab.github.io";
+    private static final String PAGINA = "index.html";
 
     private WebView web;
     private View erro;
@@ -28,6 +31,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Garante as paginas dentro do app antes de abrir o WebView.
+        ConteudoLocal.pasta(this);
 
         FrameLayout raiz = new FrameLayout(this);
         raiz.setBackgroundColor(Color.parseColor("#f6f8fc"));
@@ -46,11 +52,32 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(Color.parseColor("#f6f8fc"));
         web.setWebViewClient(new WebViewClient() {
             @Override
+            public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest pedido) {
+                if (pedido == null) return null;
+                Uri uri = pedido.getUrl();
+                String host = uri.getHost();
+                if (host == null || !host.equals("appassets.androidplatform.net")) {
+                    return super.shouldInterceptRequest(v, pedido);
+                }
+                return ConteudoLocal.responder(MainActivity.this, uri);
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest pedido) {
                 Uri uri = pedido.getUrl();
                 if (uri == null) return false;
                 String host = uri.getHost();
-                if (host != null && (host.equals(HOST) || host.endsWith(".github.io"))) return false;
+                if (host == null) return false;
+                if (host.equals("appassets.androidplatform.net")) return false;
+                // Um link para o site abre a copia que esta dentro do app.
+                if (host.equals("ideiaslab.github.io")) {
+                    String caminho = uri.getPath();
+                    if (caminho == null || caminho.equals("/")) caminho = "/" + PAGINA;
+                    String extra = uri.getQuery() != null ? "?" + uri.getQuery() : "";
+                    String ancora = uri.getFragment() != null ? "#" + uri.getFragment() : "";
+                    web.loadUrl(ConteudoLocal.CASA + caminho.substring(1) + extra + ancora);
+                    return true;
+                }
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, uri));
                 } catch (ActivityNotFoundException ignored) {
@@ -78,7 +105,7 @@ public class MainActivity extends Activity {
         tentar.setOnClickListener(x -> {
             erro.setVisibility(View.GONE);
             web.setVisibility(View.VISIBLE);
-            web.loadUrl(SITE);
+            web.loadUrl(ConteudoLocal.CASA + PAGINA);
         });
         erro.setVisibility(View.GONE);
 
@@ -89,7 +116,35 @@ public class MainActivity extends Activity {
         if (savedInstanceState != null) {
             web.restoreState(savedInstanceState);
         } else {
-            web.loadUrl(SITE);
+            web.loadUrl(ConteudoLocal.CASA + PAGINA);
+        }
+
+        atualizarConteudo();
+    }
+
+    /** Com internet, traz o conteudo novo do site para dentro do app. */
+    private void atualizarConteudo() {
+        if (!temInternet()) return;
+        SharedPreferences guardado = getSharedPreferences("ideiaslab", MODE_PRIVATE);
+        long agora = System.currentTimeMillis();
+        if (agora - guardado.getLong("ultima_atualizacao", 0) < 60L * 60L * 1000L) return;
+        new Thread(() -> {
+            boolean trocou = ConteudoLocal.sincronizar(MainActivity.this);
+            guardado.edit().putLong("ultima_atualizacao", System.currentTimeMillis()).apply();
+            if (trocou) {
+                runOnUiThread(() -> web.loadUrl(ConteudoLocal.CASA + PAGINA));
+            }
+        }).start();
+    }
+
+    private boolean temInternet() {
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            if (cm == null) return false;
+            Network rede = cm.getActiveNetwork();
+            return rede != null;
+        } catch (Exception erro) {
+            return false;
         }
     }
 

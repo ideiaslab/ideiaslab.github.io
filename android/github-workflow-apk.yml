@@ -41,7 +41,7 @@ jobs:
         with:
           tag_name: apk
           name: IdeiasLab APK
-          body: 'APK do IdeiasLab. Descarregue o ficheiro IdeiasLab.apk e instale no telemovel Android.'
+          body: 'APK do IdeiasLab. Descarregue o ficheiro IdeiasLab.apk e instale no telemovel Android. Os guias ficam guardados dentro do app e abrem sem internet.'
           files: IdeiasLab.apk
           make_latest: true
 

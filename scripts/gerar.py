@@ -329,6 +329,37 @@ def dados_json():
     print('dados.json:', len(paginas_lista), 'paginas')
 
 
+def arquivos_json():
+    """Grava arquivos.json: a lista dos ficheiros do site que o app guarda dentro de si.
+
+    O app Android usa este ficheiro para duas coisas: copiar as paginas para dentro do
+    APK e saber, quando tem internet, se o site tem conteudo mais novo.
+    """
+    import json
+    lista = []
+    for p in sorted(SITE.glob('*.html')):
+        if p.name.startswith('google'):
+            continue
+        lista.append(p.name)
+    for nome in ('estilo.min.css', 'site.min.js', 'feedback-config.js',
+                 'dados.json', 'busca.json', 'versao.json', 'manifest.webmanifest',
+                 'feed.xml', 'og-image.jpg'):
+        if (SITE / nome).exists():
+            lista.append(nome)
+    lista += sorted(p.name for p in SITE.glob('icon-*.png'))
+    for pasta in ('img',):
+        d = SITE / pasta
+        if d.is_dir():
+            lista += [pasta + '/' + p.name for p in sorted(d.iterdir()) if p.is_file()]
+    js = (SITE / 'site.js').read_text(encoding='utf-8')
+    m = re.search(r"IDEIASLAB_VERSAO = '([^']+)'", js)
+    dados = {'versao': m.group(1) if m else '',
+             'atualizado': datetime.datetime.now().strftime('%Y%m%d%H%M%S'),
+             'arquivos': lista}
+    (SITE / 'arquivos.json').write_text(json.dumps(dados, ensure_ascii=False, indent=' '), encoding='utf-8')
+    print('arquivos.json:', len(lista), 'ficheiros')
+
+
 def main():
     sitemap()
     og()
@@ -337,6 +368,7 @@ def main():
     indice_busca()
     dados_json()
     sw()
+    arquivos_json()
 
 
 if __name__ == '__main__':

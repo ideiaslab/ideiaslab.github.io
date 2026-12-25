@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">IdeiasLab</string>
-    <string name="sem_internet_titulo">Sem ligação à internet</string>
-    <string name="sem_internet_texto">O IdeiasLab precisa de internet para abrir os guias. Verifique a ligação e tente de novo.</string>
+    <string name="sem_internet_titulo">Não foi possível abrir os guias</string>
+    <string name="sem_internet_texto">Os guias ficam guardados dentro do app e abrem sem internet. Se esta mensagem aparecer, feche o app e abra de novo.</string>
     <string name="tentar_de_novo">Tentar de novo</string>
 </resources>
