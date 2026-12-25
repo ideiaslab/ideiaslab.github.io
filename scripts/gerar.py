@@ -55,6 +55,8 @@ def prioridade(link):
         return '1'
     if link.startswith('guia-'):
         return '.8'
+    if link.startswith('modelo-'):
+        return '.7'
     if link in ('guias.html', 'comecar.html', 'mitos.html', 'comprar-usado.html', 'celular-novo.html', 'dica-da-semana.html'):
         return '.7'
     return '.6'
@@ -173,7 +175,8 @@ def og():
         w = d.textlength('Ideias', font=logo)
         d.rounded_rectangle([80 + w + 6, 54, 80 + w + 124, 54 + 68], radius=11, fill='#ffd84a')
         d.text((80 + w + 26, 60), 'Lab', font=logo, fill='#16202e')
-        d.text((80, 210), ROT.get(nome, 'GUIA'), font=fonte(f['SpaceGrotesk'], 30, 700), fill='#ffd84a')
+        rotulo = ROT.get(nome) or ('CELULAR' if nome.startswith('modelo-') else 'GUIA')
+        d.text((80, 210), rotulo, font=fonte(f['SpaceGrotesk'], 30, 700), fill='#ffd84a')
         ft = fonte(f['Anton'], 104)
         linhas = quebrar(d, t.upper(), ft, W - 160)
         if len(linhas) > 3:
@@ -321,6 +324,8 @@ def dados_json():
             tipo = 'Tema'
         elif p.startswith('marca'):
             tipo = 'Marca'
+        elif p.startswith('modelo'):
+            tipo = 'Modelo'
         else:
             tipo = 'Página'
         paginas_lista.append({'tipo': tipo, 'titulo': titulo(p), 'texto': texto, 'link': p})

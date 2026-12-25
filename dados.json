@@ -116,6 +116,36 @@
    "link": "mitos.html"
   },
   {
+   "tipo": "Modelo",
+   "titulo": "Galaxy A05s com problema: testes e ajustes",
+   "texto": "Testes rápidos no Galaxy A05s e o caminho certo de cada ajuste da One UI.",
+   "link": "modelo-galaxy-a05s.html"
+  },
+  {
+   "tipo": "Modelo",
+   "titulo": "Galaxy A15 com problema: testes e ajustes",
+   "texto": "O que testar primeiro no Galaxy A15 e onde fica cada ajuste da One UI.",
+   "link": "modelo-galaxy-a15.html"
+  },
+  {
+   "tipo": "Modelo",
+   "titulo": "Moto G34 com problema: testes e ajustes",
+   "texto": "Testes no Moto G34 5G, ajustes do My UX e o que fazer antes da assistência.",
+   "link": "modelo-moto-g34.html"
+  },
+  {
+   "tipo": "Modelo",
+   "titulo": "Moto G54 com problema: testes e ajustes",
+   "texto": "O que testar primeiro no Moto G54 5G e onde ficam os ajustes do My UX.",
+   "link": "modelo-moto-g54.html"
+  },
+  {
+   "tipo": "Modelo",
+   "titulo": "Redmi Note 13: problemas e ajustes certos",
+   "texto": "O que testar no Redmi Note 13 e onde ficam os ajustes do HyperOS e do MIUI.",
+   "link": "modelo-redmi-note-13.html"
+  },
+  {
    "tipo": "Página",
    "titulo": "Novidades de Versão",
    "texto": "O que mudou no IdeiasLab a cada versão, do Alpha ao Beta, com as melhorias de cada atualização do site.",

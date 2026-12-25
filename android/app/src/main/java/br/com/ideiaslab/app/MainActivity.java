@@ -26,7 +26,7 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private View erro;
-    private boolean limpouSw;
+    private boolean jaLimpouSw;
 
     /** Desliga o service worker que ficou guardado numa versao antiga do app. */
     private static final String LIMPAR_SW =
@@ -42,6 +42,8 @@ public class MainActivity extends Activity {
 
         // Garante as paginas dentro do app antes de abrir o WebView.
         ConteudoLocal.pasta(this);
+        // So a primeira abertura depois de instalar precisa de limpar o service worker.
+        jaLimpouSw = getSharedPreferences("ideiaslab", MODE_PRIVATE).getBoolean("sw_limpo", false);
 
         FrameLayout raiz = new FrameLayout(this);
         raiz.setBackgroundColor(Color.parseColor("#f6f8fc"));
@@ -97,9 +99,15 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView v, String url) {
                 erro.setVisibility(View.GONE);
                 web.setVisibility(View.VISIBLE);
-                if (!limpouSw) {
-                    limpouSw = true;
+                if (!jaLimpouSw) {
+                    jaLimpouSw = true;
+                    getSharedPreferences("ideiaslab", MODE_PRIVATE).edit().putBoolean("sw_limpo", true).apply();
                     v.evaluateJavascript(LIMPAR_SW, null);
+                    // A pagina aberta ainda fica presa ao service worker antigo. Recarrega
+                    // uma vez, para a correcao valer logo na primeira abertura.
+                    v.postDelayed(() -> {
+                        if (!isFinishing()) v.loadUrl(ConteudoLocal.CASA + PAGINA);
+                    }, 300);
                 }
             }
 

@@ -118,7 +118,7 @@ def montar_guia(slug, titulo, resumo, nivel, minutos, risco, ambiente, passos,
     return montar(slug, titulo, resumo, '\n'.join(corpo) + '\n', ld)
 
 
-def montar_pagina(slug, titulo, resumo, secoes):
+def montar_pagina(slug, titulo, resumo, secoes, extra_head=''):
     """secoes: lista de tuplas (titulo_da_secao, html_interno) ou ('', html)."""
     corpo = ['    <div class="hero">', '      <h1>%s</h1>' % esc(titulo), '      <p>%s</p>' % esc(resumo), '    </div>']
     for titulo_sec, interno in secoes:
@@ -131,4 +131,17 @@ def montar_pagina(slug, titulo, resumo, secoes):
         corpo.append(interno)
         corpo.append('    </section>')
     corpo.append('    <a class="voltar" href="index.html">← Voltar ao início</a>')
-    return montar(slug, titulo, resumo, '\n'.join(corpo) + '\n')
+    return montar(slug, titulo, resumo, '\n'.join(corpo) + '\n', extra_head)
+
+
+def migalha(slug, titulo, meio=None):
+    """Dados estruturados da migalha: Início > Guias > [meio] > esta página."""
+    itens = [('Início', ''), ('Guias', 'guias.html')]
+    if meio:
+        itens.append(meio)
+    itens.append((titulo, slug))
+    partes = ',\n'.join(
+        '  {"@type": "ListItem", "position": %d, "name": %s, "item": %s}'
+        % (i + 1, _aspas(nome), _aspas(BASE + link)) for i, (nome, link) in enumerate(itens))
+    return ('<script type="application/ld+json">\n{\n "@context": "https://schema.org",\n'
+            ' "@type": "BreadcrumbList",\n "itemListElement": [\n' + partes + '\n ]\n}\n</script>')
