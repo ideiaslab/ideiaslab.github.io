@@ -1100,7 +1100,11 @@ var IDEIASLAB_VERSAO = 'V_1.9.5-Beta-4';
   caixa.addEventListener('input', pintar);
   caixa.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { e.preventDefault(); fechar(); }
-    if (e.key === 'Enter') guardarBusca(caixa.value);
+    if (e.key === 'Enter') {
+      guardarBusca(caixa.value);
+      /* no telemovel, esconde o teclado quando o usuario toca em Ok/Enter */
+      if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) setTimeout(function () { caixa.blur(); }, 0);
+    }
   });
   lista.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a') : null;
