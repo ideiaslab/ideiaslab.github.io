@@ -34,7 +34,7 @@ android {
         applicationId 'br.com.ideiaslab.app'
         minSdk 26
         targetSdk 34
-        versionCode 2
+        versionCode 3
         versionName dadosSite.versao ?: 'V_1.9.5-Beta-4'
     }
 

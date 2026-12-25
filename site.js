@@ -309,7 +309,8 @@ var IDEIASLAB_VERSAO = 'V_1.9.5-Beta-4';
     window.addEventListener('scroll', checar, { passive: true });
     checar();
   })();
-  if ('serviceWorker' in navigator) {
+  // No app do Android as paginas ja estao guardadas: o service worker atrapalha.
+  if ('serviceWorker' in navigator && !/;\s*wv\)/.test(navigator.userAgent)) {
     navigator.serviceWorker.register('sw.js').then(function (reg) {
       if (!navigator.serviceWorker.controller || !reg.waiting) return;
       aviso('Versão nova pronta. Feche e abra o site para usar.');

@@ -31,6 +31,16 @@ public class ConteudoLocal {
     private static final String LISTA = "arquivos.json";
     private static final int ESPERA = 12000;
 
+    /**
+     * Resposta para o sw.js. Dentro do app o service worker nao serve para nada: todos os
+     * pedidos sao lidos da pasta local, e o sw.js do site, sem rede, mandava tudo para o
+     * index.html. Este texto apaga as copias guardadas e desliga o service worker.
+     */
+    private static final String SEM_SW = "self.addEventListener('install',function(){self.skipWaiting()});"
+            + "self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){"
+            + "return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(function(){"
+            + "return self.registration.unregister()}))});";
+
     /** A pasta com as paginas prontas a abrir. */
     public static File pasta(Context c) {
         File dir = new File(c.getFilesDir(), "site");
@@ -108,6 +118,10 @@ public class ConteudoLocal {
             while (limpo.startsWith("/")) limpo = limpo.substring(1);
             if (limpo.isEmpty()) limpo = "index.html";
             if (limpo.contains("..")) return null;
+            if (limpo.equals("sw.js")) {
+                return new WebResourceResponse("application/javascript", "utf-8",
+                        new java.io.ByteArrayInputStream(SEM_SW.getBytes(StandardCharsets.UTF_8)));
+            }
             File f = new File(pasta(c), limpo);
             if (f.isDirectory()) f = new File(f, "index.html");
             if (!f.exists() || !f.isFile()) return null;

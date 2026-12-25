@@ -26,6 +26,14 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private View erro;
+    private boolean limpouSw;
+
+    /** Desliga o service worker que ficou guardado numa versao antiga do app. */
+    private static final String LIMPAR_SW =
+            "(function(){try{if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations()"
+            + ".then(function(rs){rs.forEach(function(r){r.unregister()})})}}catch(e){}"
+            + "try{if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})})}}"
+            + "catch(e){}})();";
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -89,6 +97,10 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView v, String url) {
                 erro.setVisibility(View.GONE);
                 web.setVisibility(View.VISIBLE);
+                if (!limpouSw) {
+                    limpouSw = true;
+                    v.evaluateJavascript(LIMPAR_SW, null);
+                }
             }
 
             @Override
