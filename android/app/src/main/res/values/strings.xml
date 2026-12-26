@@ -1,7 +1,36 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">IdeiasLab</string>
+    <string name="abertura_texto">Guias de Android</string>
     <string name="sem_internet_titulo">Não foi possível abrir os guias</string>
     <string name="sem_internet_texto">Os guias ficam guardados dentro do app e abrem sem internet. Se esta mensagem aparecer, feche o app e abra de novo.</string>
     <string name="tentar_de_novo">Tentar de novo</string>
+
+    <string name="menu_buscar">Buscar</string>
+    <string name="menu_atualizar">Atualizar conteúdo</string>
+    <string name="menu_letra">Tamanho da letra</string>
+    <string name="menu_tema">Tema</string>
+    <string name="menu_partilhar">Compartilhar esta página</string>
+    <string name="menu_navegador">Abrir no navegador</string>
+    <string name="menu_sobre">Sobre o app</string>
+
+    <string name="letra_normal">Normal</string>
+    <string name="letra_grande">Grande</string>
+    <string name="letra_maior">Muito grande</string>
+
+    <string name="tema_sistema">Seguir o sistema</string>
+    <string name="tema_claro">Claro</string>
+    <string name="tema_escuro">Escuro</string>
+
+    <string name="buscar_dica">Buscar um problema</string>
+    <string name="conteudo_do_dia">Conteúdo de %1$s</string>
+    <string name="conteudo_guardado">Conteúdo guardado no app</string>
+    <string name="sem_rede">Sem internet agora. Os guias guardados continuam a funcionar.</string>
+    <string name="sem_novidade">O conteúdo já está atualizado.</string>
+    <string name="conteudo_novo">Conteúdo atualizado.</string>
+    <string name="sobre_texto">IdeiasLab — guias de Android que funcionam sem internet. Versão %1$s.</string>
+    <string name="partilhar_escolher">Compartilhar com</string>
+
+    <string name="atalho_diagnostico">Diagnóstico</string>
+    <string name="atalho_guias">Guias</string>
+    <string name="atalho_celular">Meu celular</string>
 </resources>

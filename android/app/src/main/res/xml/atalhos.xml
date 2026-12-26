@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="diagnostico"
+        android:shortcutLongLabel="@string/atalho_diagnostico"
+        android:shortcutShortLabel="@string/atalho_diagnostico">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="ideiaslabapp://pagina/diagnostico.html"
+            android:targetClass="br.com.ideiaslab.app.MainActivity"
+            android:targetPackage="br.com.ideiaslab.app" />
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="guias"
+        android:shortcutLongLabel="@string/atalho_guias"
+        android:shortcutShortLabel="@string/atalho_guias">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="ideiaslabapp://pagina/guias.html"
+            android:targetClass="br.com.ideiaslab.app.MainActivity"
+            android:targetPackage="br.com.ideiaslab.app" />
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="meu_celular"
+        android:shortcutLongLabel="@string/atalho_celular"
+        android:shortcutShortLabel="@string/atalho_celular">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="ideiaslabapp://pagina/celular.html"
+            android:targetClass="br.com.ideiaslab.app.MainActivity"
+            android:targetPackage="br.com.ideiaslab.app" />
+    </shortcut>
+</shortcuts>

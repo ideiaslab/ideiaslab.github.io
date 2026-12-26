@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/menu_buscar"
+        android:actionViewClass="android.widget.SearchView"
+        android:icon="@android:drawable/ic_menu_search"
+        android:showAsAction="ifRoom|collapseActionView"
+        android:title="@string/menu_buscar" />
+
+    <item
+        android:id="@+id/menu_atualizar"
+        android:icon="@android:drawable/ic_menu_rotate"
+        android:showAsAction="never"
+        android:title="@string/menu_atualizar" />
+
+    <item
+        android:id="@+id/menu_letra"
+        android:showAsAction="never"
+        android:title="@string/menu_letra">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/menu_letra_100"
+                    android:title="@string/letra_normal" />
+                <item
+                    android:id="@+id/menu_letra_115"
+                    android:title="@string/letra_grande" />
+                <item
+                    android:id="@+id/menu_letra_130"
+                    android:title="@string/letra_maior" />
+            </group>
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/menu_tema"
+        android:showAsAction="never"
+        android:title="@string/menu_tema">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/menu_tema_sistema"
+                    android:title="@string/tema_sistema" />
+                <item
+                    android:id="@+id/menu_tema_claro"
+                    android:title="@string/tema_claro" />
+                <item
+                    android:id="@+id/menu_tema_escuro"
+                    android:title="@string/tema_escuro" />
+            </group>
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/menu_partilhar"
+        android:showAsAction="never"
+        android:title="@string/menu_partilhar" />
+
+    <item
+        android:id="@+id/menu_navegador"
+        android:showAsAction="never"
+        android:title="@string/menu_navegador" />
+
+    <item
+        android:id="@+id/menu_sobre"
+        android:showAsAction="never"
+        android:title="@string/menu_sobre" />
+</menu>

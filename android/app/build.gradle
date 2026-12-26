@@ -14,10 +14,19 @@ def dadosSite = new JsonSlurper().parse(ficheiroLista)
 def listaSite = dadosSite.arquivos
 
 // Copia as paginas do site para dentro do APK (assets/site).
+// Fica de fora o que so serve o site: ficheiros de busca, RSS, sitemap e afins.
 tasks.register('copiarSite', Sync) {
     from(pastaSite) {
         include listaSite
         include 'arquivos.json'
+        exclude 'feed.xml'
+        exclude 'sitemap.xml'
+        exclude 'robots.txt'
+        exclude 'manifest.webmanifest'
+        exclude 'google*.html'
+        exclude '*.md'
+        exclude 'android/**'
+        exclude 'scripts/**'
     }
     into 'src/main/assets/site'
 }
@@ -34,7 +43,7 @@ android {
         applicationId 'br.com.ideiaslab.app'
         minSdk 26
         targetSdk 34
-        versionCode 4
+        versionCode 5
         versionName dadosSite.versao ?: 'V_1.9.5-Beta-4'
     }
 
