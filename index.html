@@ -12,7 +12,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151515">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Oswald:wght@500;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="preload" href="estilo.min.css" as="style">
 <link rel="stylesheet" href="estilo.min.css">
@@ -127,7 +127,7 @@
   <a href="feedback.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Dar feedback</span></a>
   <a href="feedbacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Ver feedbacks</span></a>
   <a href="https://www.instagram.com/1_bryan_14/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram do autor</span></a>
-  <a class="versao" href="novidades.html">V_1.9.5-Beta-4</a>
+  <a class="versao" href="novidades.html">V_1.9.6</a>
 </nav>
 <div class="pagina">
 
@@ -163,25 +163,111 @@
 
   <!-- ====== INÍCIO: mude o título e o texto abaixo ====== -->
   <main id="conteudo" tabindex="-1">
-    <div class="hero">
-      <h1>Dicas e projetos de tecnologia, testados na prática.</h1>
-      <p>Aqui eu guardo o que aprendo e o que construo. Tudo explicado de um jeito simples.</p>
-      <form class="busca-hero" action="buscar.html" method="get" role="search">
-        <input class="busca" type="search" name="q" placeholder="Qual é o problema do seu celular?" aria-label="Buscar no site">
-        <button class="botao" type="submit">Buscar</button>
-      </form>
-      <div class="sintomas" role="group" aria-label="Problemas comuns">
-        <a href="guia-celular-nao-liga.html">Não liga</a>
-        <a href="guia-celular-lento.html">Lento</a>
-        <a href="guia-som-baixo.html">Sem som</a>
-        <a href="guia-wifi-nao-conecta.html">Sem Wi-Fi</a>
-        <a href="guia-bateria-nao-carrega.html">Não carrega</a>
-        <a href="guia-liberar-espaco.html">Sem espaço</a>
-      </div>
-      <a class="botao" href="#dicas">Ver dicas</a>
-    </div>
+    <div class="hero hero-centro">
+      <div class="hero-arte-fundo" aria-hidden="true">
+        <svg viewBox="0 0 900 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="450" cy="205" r="176" fill="var(--destaque)" opacity=".10"/>
+          <circle cx="450" cy="205" r="216" stroke="var(--destaque)" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 12"/>
 
-    <div class="hero-arte" aria-hidden="true"><svg viewBox="0 0 320 250"><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--destaque-texto)"/><stop offset="1" style="stop-color:var(--marca)"/></linearGradient></defs><ellipse cx="160" cy="236" rx="78" ry="7" style="fill:var(--linha)"/><g class="flutua"><rect x="112" y="18" width="96" height="200" rx="18" style="fill:var(--cartao);stroke:url(#ga);stroke-width:3"/><rect x="121" y="36" width="78" height="164" rx="8" style="fill:var(--fundo)"/><rect x="144" y="24" width="32" height="5" rx="2.5" style="fill:var(--linha)"/><rect x="130" y="52" width="60" height="8" rx="4" style="fill:var(--marca)"/><rect x="130" y="70" width="44" height="6" rx="3" style="fill:var(--linha)"/><rect x="130" y="84" width="52" height="6" rx="3" style="fill:var(--linha)"/><rect x="130" y="108" width="60" height="38" rx="8" style="fill:var(--destaque);opacity:.85"/><rect x="130" y="154" width="60" height="38" rx="8" style="fill:var(--linha)"/></g><g class="flutua b2"><circle cx="64" cy="76" r="26" style="fill:var(--cartao);stroke:var(--linha);stroke-width:2"/><g transform="translate(52 64)" style="fill:none;stroke:var(--marca);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/></g></g><g class="flutua b3"><circle cx="260" cy="104" r="26" style="fill:var(--cartao);stroke:var(--linha);stroke-width:2"/><g transform="translate(248 92)" style="fill:none;stroke:var(--destaque-texto);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></g></g><g class="flutua b3"><circle cx="70" cy="178" r="26" style="fill:var(--cartao);stroke:var(--linha);stroke-width:2"/><g transform="translate(58 166)" style="fill:none;stroke:var(--destaque-texto);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></g></g></svg></div>
+          <!-- telemóvel à esquerda -->
+          <g transform="rotate(-12 195 210)">
+            <rect x="143" y="104" width="104" height="212" rx="24" fill="var(--cartao)" stroke="var(--destaque)" stroke-width="4"/>
+            <rect x="154" y="126" width="82" height="168" rx="10" fill="var(--fundo)"/>
+            <rect x="180" y="113" width="30" height="5" rx="2.5" fill="var(--linha)"/>
+            <rect x="164" y="142" width="62" height="34" rx="9" fill="var(--destaque)" opacity=".8"/>
+            <rect x="164" y="188" width="46" height="7" rx="3.5" fill="var(--linha)"/>
+            <rect x="164" y="204" width="58" height="7" rx="3.5" fill="var(--linha)"/>
+            <rect x="164" y="228" width="62" height="42" rx="9" fill="var(--marca)"/>
+          </g>
+
+          <!-- telemóvel à direita -->
+          <g transform="rotate(11 705 200)">
+            <rect x="651" y="86" width="108" height="214" rx="24" fill="var(--cartao)" stroke="var(--texto)" stroke-opacity=".6" stroke-width="4"/>
+            <rect x="663" y="108" width="84" height="170" rx="10" fill="var(--fundo)"/>
+            <circle cx="705" cy="150" r="23" fill="var(--marca)"/>
+            <path d="M696 150l7 7 13-14" stroke="#16202e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="675" y="190" width="60" height="8" rx="4" fill="var(--linha)"/>
+            <rect x="675" y="208" width="40" height="8" rx="4" fill="var(--linha)"/>
+            <rect x="675" y="234" width="60" height="30" rx="8" fill="var(--destaque)" opacity=".75"/>
+          </g>
+
+          <!-- chave inglesa em cima à esquerda -->
+          <g transform="translate(56 58) scale(2.5)" stroke="var(--destaque)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>
+          </g>
+
+          <!-- chave de fendas em baixo à direita -->
+          <g transform="translate(770 316) rotate(38) scale(2.3)" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="7" width="10" height="10" rx="3" fill="var(--marca)"/>
+            <path d="M13 12h8" stroke="var(--texto)" stroke-opacity=".7" stroke-width="3"/>
+          </g>
+
+          <!-- engrenagem em cima à direita -->
+          <g transform="translate(760 44)" stroke="var(--destaque)" stroke-width="2.2" stroke-linejoin="round">
+            <g transform="translate(26 26)">
+              <g>
+                <rect x="-4" y="-27" width="8" height="12" rx="2" fill="var(--destaque)" stroke="none" transform="rotate(0)"/>
+                <rect x="-4" y="-27" width="8" height="12" rx="2" fill="var(--destaque)" stroke="none" transform="rotate(45)"/>
+                <rect x="-4" y="-27" width="8" height="12" rx="2" fill="var(--destaque)" stroke="none" transform="rotate(90)"/>
+                <rect x="-4" y="-27" width="8" height="12" rx="2" fill="var(--destaque)" stroke="none" transform="rotate(135)"/>
+                <rect x="-4" y="-27" width="8" height="12" rx="2" fill="var(--destaque)" stroke="none" transform="rotate(180)"/>
+                <rect x="-4" y="-27" width="8" height="12" rx="2" fill="var(--destaque)" stroke="none" transform="rotate(225)"/>
+                <rect x="-4" y="-27" width="8" height="12" rx="2" fill="var(--destaque)" stroke="none" transform="rotate(270)"/>
+                <rect x="-4" y="-27" width="8" height="12" rx="2" fill="var(--destaque)" stroke="none" transform="rotate(315)"/>
+              </g>
+              <circle r="20" fill="var(--cartao)" stroke="var(--destaque)" stroke-width="3"/>
+              <circle r="8" fill="var(--marca)"/>
+            </g>
+          </g>
+
+          <!-- bateria em cima ao centro-esquerda -->
+          <g transform="translate(300 28) rotate(-8 40 22)" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="0" y="4" width="74" height="38" rx="10" fill="var(--cartao)" stroke="var(--destaque)" stroke-width="3.5"/>
+            <rect x="80" y="15" width="7" height="16" rx="3.5" fill="var(--destaque)"/>
+            <rect x="10" y="14" width="16" height="18" rx="4" fill="var(--marca)"/>
+            <rect x="30" y="14" width="16" height="18" rx="4" fill="var(--marca)"/>
+            <rect x="50" y="14" width="16" height="18" rx="4" fill="var(--marca)"/>
+          </g>
+
+          <!-- lupa em baixo à esquerda -->
+          <g transform="translate(86 330) rotate(-18 24 24)" stroke="var(--texto)" stroke-opacity=".6" stroke-width="3.2" stroke-linecap="round">
+            <circle cx="20" cy="20" r="17" fill="var(--cartao)"/>
+            <path d="M33 33l14 14"/>
+            <path d="M13 20h14M20 13v14" stroke="var(--marca)" stroke-width="3"/>
+          </g>
+
+          <!-- raio em baixo ao centro-direita -->
+          <g transform="translate(604 318) rotate(6)">
+            <path d="M26 0L2 38h20l-6 30 28-42H24z" fill="var(--marca)" stroke="var(--texto)" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+
+          <!-- pistas pequenas -->
+          <path d="M262 250l0 22M251 261l22 0" stroke="var(--marca)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M640 138l0 18M631 147l18 0" stroke="var(--destaque)" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="336" cy="356" r="6" fill="var(--destaque)" opacity=".45"/>
+          <circle cx="600" cy="68" r="5" fill="var(--marca)"/>
+          <circle cx="266" cy="104" r="4" fill="var(--marca)"/>
+          <circle cx="812" cy="242" r="6" fill="var(--destaque)" opacity=".35"/>
+        </svg>
+      </div>
+      <div class="hero-conteudo">
+        <span class="hero-olho">Dicas de Android testadas na prática</span>
+        <h1 class="hero-marca">Ideias<span>Lab</span></h1>
+        <p>Conserte o seu celular Android passo a passo. Testes simples, na ordem certa, sem termos difíceis.</p>
+        <form class="busca-hero vidro" action="buscar.html" method="get" role="search">
+          <input class="busca" type="search" name="q" placeholder="Qual é o problema do seu celular?" aria-label="Buscar no site">
+          <button class="botao" type="submit">Buscar</button>
+        </form>
+        <div class="sintomas" role="group" aria-label="Problemas comuns">
+          <a href="guia-celular-nao-liga.html">Não liga</a>
+          <a href="guia-celular-lento.html">Lento</a>
+          <a href="guia-som-baixo.html">Sem som</a>
+          <a href="guia-wifi-nao-conecta.html">Sem Wi-Fi</a>
+          <a href="guia-bateria-nao-carrega.html">Não carrega</a>
+          <a href="guia-liberar-espaco.html">Sem espaço</a>
+        </div>
+      </div>
+    </div>
 
     <div class="querer">
       <a href="diagnostico.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><b>Meu celular está com problema</b><small>Responda 2 perguntas e veja o que fazer.</small></a>
