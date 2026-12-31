@@ -28,9 +28,26 @@
     <string name="sem_novidade">O conteúdo já está atualizado.</string>
     <string name="conteudo_novo">Conteúdo atualizado.</string>
     <string name="sobre_texto">IdeiasLab — guias de Android que funcionam sem internet. Versão %1$s.</string>
+    <string name="sobre_conteudo">Os guias ficam guardados no aparelho e abrem sem internet. Quando há conexão, o app busca conteúdo novo sozinho e avisa.</string>
     <string name="partilhar_escolher">Compartilhar com</string>
+    <string name="sem_app_compartilhar">Nenhum app para compartilhar agora.</string>
+    <string name="fechar">Fechar</string>
+    <string name="privacidade">Privacidade</string>
+    <string name="atualizando">Atualizando conteúdo…</string>
+    <string name="canal_novidades">Guias novos</string>
+    <string name="novidade_titulo">Guias novos no IdeiasLab</string>
+    <string name="novidade_texto">Toque para abrir o app com o conteúdo atualizado.</string>
 
     <string name="atalho_diagnostico">Diagnóstico</string>
     <string name="atalho_guias">Guias</string>
     <string name="atalho_celular">Meu celular</string>
+    <string name="atalho_continuar">Continuar lendo</string>
+    <string name="atalho_continuar_longo">Continuar lendo</string>
+
+    <string name="widget_descricao">Atalhos para buscar e abrir os guias do IdeiasLab</string>
+    <string name="widget_titulo">IdeiasLab</string>
+    <string name="widget_sub">Guias de Android</string>
+    <string name="widget_buscar">Buscar</string>
+    <string name="widget_guias">Guias</string>
+    <string name="widget_celular">Meu celular</string>
 </resources>

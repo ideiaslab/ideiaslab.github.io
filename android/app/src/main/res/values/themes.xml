@@ -6,4 +6,7 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
     </style>
+
+    <!-- Tema da abertura: antes do Android 12 e igual ao tema normal. -->
+    <style name="Theme.IdeiasLab.Arranque" parent="Theme.IdeiasLab" />
 </resources>

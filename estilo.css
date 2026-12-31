@@ -2030,3 +2030,13 @@ html.logo-canto .logo {
   .hero-marca span { animation: marca-entra .7s cubic-bezier(.2, .9, .3, 1.2) backwards; }
   @keyframes marca-entra { from { opacity: 0; transform: rotate(-8deg) translateY(10px) scale(.9); } to { opacity: 1; transform: rotate(-2deg); } }
 }
+
+/* ====== v1.9.7: passagem suave entre paginas ====== */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: pagina-sai .16s ease both; }
+::view-transition-new(root) { animation: pagina-entra .22s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes pagina-sai { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes pagina-entra { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}

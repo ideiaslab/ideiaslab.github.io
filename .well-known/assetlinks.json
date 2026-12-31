@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.com.ideiaslab.app",
+      "sha256_cert_fingerprints": ["19:69:FE:C9:07:7D:31:79:32:B5:4C:DA:46:B0:90:47:F7:EF:D8:8D:C1:0A:BC:98:51:EE:17:C3:C3:F3:81:A7"]
+    }
+  }
+]

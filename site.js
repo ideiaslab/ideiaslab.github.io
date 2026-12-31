@@ -1,6 +1,6 @@
 /* IdeiasLab — JavaScript comum a todas as páginas.
    Mude a versão só aqui: ela aparece no menu de todas as páginas. */
-var IDEIASLAB_VERSAO = 'V_1.9.6';
+var IDEIASLAB_VERSAO = 'V_1.9.7';
 
 /* ---- float ---- */
 (function () {
@@ -253,6 +253,7 @@ var IDEIASLAB_VERSAO = 'V_1.9.6';
     var titulo = h ? h.textContent.trim() : document.title, texto = p ? p.textContent.trim() : '';
     var sec = card.closest('section[id]'), url = location.href.split('#')[0] + (sec ? '#' + sec.id : '');
     var dados = { title: titulo, text: (titulo + (texto ? ': ' + texto : '')).slice(0, 220), url: url };
+    if (window.Android && typeof window.Android.compartilhar === 'function') { window.Android.compartilhar(dados.title, dados.text, dados.url); return; }
     if (navigator.share) { navigator.share(dados).catch(function () {}); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(dados.text + ' ' + url).then(function () { aviso('Link copiado para compartilhar.'); }, function () { aviso('Não consegui copiar o link.'); });
@@ -282,6 +283,7 @@ var IDEIASLAB_VERSAO = 'V_1.9.6';
   if (cs) cs.addEventListener('click', function (e) {
     e.preventDefault();
     var d = { title: 'IdeiasLab', text: 'Dicas e projetos de tecnologia, testados na prática.', url: location.origin + '/' };
+    if (window.Android && typeof window.Android.compartilhar === 'function') { window.Android.compartilhar(d.title, d.text, d.url); return; }
     if (navigator.share) { navigator.share(d).catch(function () {}); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(d.url).then(function () { aviso('Link do site copiado.'); }, function () { aviso('Não consegui copiar o link.'); });
     else aviso('Seu navegador não permite compartilhar por aqui.');

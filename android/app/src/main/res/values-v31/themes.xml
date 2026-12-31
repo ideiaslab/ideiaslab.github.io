@@ -5,7 +5,12 @@
         <item name="android:navigationBarColor">@color/fundo</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <!-- Abertura nativa do Android 12+: fundo amarelo da marca e icone do app. -->
+    <style name="Theme.IdeiasLab.Arranque" parent="Theme.IdeiasLab">
         <item name="android:windowSplashScreenBackground">@color/marca</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenAnimationDuration">200</item>
     </style>
 </resources>

@@ -43,7 +43,7 @@ android {
         applicationId 'br.com.ideiaslab.app'
         minSdk 26
         targetSdk 34
-        versionCode 8
+        versionCode 9
         versionName dadosSite.versao ?: 'V_1.9.6'
     }
 
@@ -65,4 +65,5 @@ android {
 }
 
 dependencies {
+    implementation 'androidx.browser:browser:1.8.0'
 }

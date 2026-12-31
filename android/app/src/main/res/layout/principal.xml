@@ -16,6 +16,20 @@
         android:progressTint="@color/texto"
         android:visibility="invisible" />
 
+    <TextView
+        android:id="@+id/atualizando"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/marca"
+        android:gravity="center"
+        android:paddingBottom="5dp"
+        android:paddingTop="5dp"
+        android:text="@string/atualizando"
+        android:textColor="@color/texto"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
     <FrameLayout
         android:id="@+id/area"
         android:layout_width="match_parent"

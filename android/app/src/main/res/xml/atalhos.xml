@@ -3,7 +3,7 @@
 
     <shortcut
         android:enabled="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_launcher_foreground"
         android:shortcutId="diagnostico"
         android:shortcutLongLabel="@string/atalho_diagnostico"
         android:shortcutShortLabel="@string/atalho_diagnostico">
@@ -16,7 +16,7 @@
 
     <shortcut
         android:enabled="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_launcher_foreground"
         android:shortcutId="guias"
         android:shortcutLongLabel="@string/atalho_guias"
         android:shortcutShortLabel="@string/atalho_guias">
@@ -29,7 +29,7 @@
 
     <shortcut
         android:enabled="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_launcher_foreground"
         android:shortcutId="meu_celular"
         android:shortcutLongLabel="@string/atalho_celular"
         android:shortcutShortLabel="@string/atalho_celular">
