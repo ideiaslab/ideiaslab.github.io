@@ -12,7 +12,6 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.MenuItem;
 import android.view.View;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -22,9 +21,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.ProgressBar;
-import android.widget.SearchView;
 import android.widget.Toast;
-import android.widget.Toolbar;
 
 public class MainActivity extends Activity {
 
@@ -34,13 +31,11 @@ public class MainActivity extends Activity {
     private static final String ESQUEMA = "ideiaslabapp";
 
     private PaginaWeb web;
-    private Toolbar barra;
     private ProgressBar progresso;
     private View abertura;
     private View erro;
     private boolean jaLimpouSw;
     private boolean abriuUmaVez;
-    private int zoom;
     private String tema;
     private int posicaoAbrir;
     private boolean posicaoUsada;
@@ -93,22 +88,13 @@ public class MainActivity extends Activity {
         SharedPreferences guardado = getSharedPreferences(PREFS, MODE_PRIVATE);
         // So a primeira abertura depois de instalar precisa de limpar o service worker.
         jaLimpouSw = guardado.getBoolean("sw_limpo", false);
-        zoom = guardado.getInt("zoom", 100);
         tema = guardado.getString("tema", "sistema");
 
         setContentView(R.layout.principal);
 
-        barra = findViewById(R.id.barra);
         progresso = findViewById(R.id.progresso);
         abertura = findViewById(R.id.abertura);
         erro = findViewById(R.id.erro);
-
-        barra.setTitle(R.string.app_name);
-        barra.inflateMenu(R.menu.principal);
-        barra.setOnMenuItemClickListener(this::aoEscolherMenu);
-        prepararBusca();
-        marcarMenu();
-        mostrarDataConteudo();
 
         findViewById(R.id.tentar_de_novo).setOnClickListener(x -> {
             erro.setVisibility(View.GONE);
@@ -145,7 +131,6 @@ public class MainActivity extends Activity {
         cfg.setMediaPlaybackRequiresUserGesture(true);
         cfg.setCacheMode(WebSettings.LOAD_DEFAULT);
         cfg.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        cfg.setTextZoom(zoom);
 
         web.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -228,98 +213,6 @@ public class MainActivity extends Activity {
         });
     }
 
-    // ---------- barra e menu ----------
-
-    private void prepararBusca() {
-        MenuItem item = barra.getMenu().findItem(R.id.menu_buscar);
-        if (item == null) return;
-        SearchView campo = (SearchView) item.getActionView();
-        if (campo == null) return;
-        campo.setQueryHint(getString(R.string.buscar_dica));
-        campo.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
-            @Override
-            public boolean onQueryTextSubmit(String texto) {
-                campo.clearFocus();
-                item.collapseActionView();
-                String termo = texto == null ? "" : texto.trim();
-                carregarPagina(termo.isEmpty() ? PAGINA : "buscar.html?q=" + Uri.encode(termo));
-                return true;
-            }
-
-            @Override
-            public boolean onQueryTextChange(String texto) {
-                return false;
-            }
-        });
-    }
-
-    private boolean aoEscolherMenu(MenuItem item) {
-        int id = item.getItemId();
-        if (id == R.id.menu_atualizar) {
-            atualizarConteudo(true);
-            return true;
-        }
-        if (id == R.id.menu_letra_100 || id == R.id.menu_letra_115 || id == R.id.menu_letra_130) {
-            zoom = id == R.id.menu_letra_100 ? 100 : (id == R.id.menu_letra_115 ? 115 : 130);
-            web.getSettings().setTextZoom(zoom);
-            getSharedPreferences(PREFS, MODE_PRIVATE).edit().putInt("zoom", zoom).apply();
-            marcarMenu();
-            return true;
-        }
-        if (id == R.id.menu_tema_sistema || id == R.id.menu_tema_claro || id == R.id.menu_tema_escuro) {
-            tema = id == R.id.menu_tema_sistema ? "sistema" : (id == R.id.menu_tema_claro ? "claro" : "escuro");
-            getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString("tema", tema).apply();
-            aplicarCores();
-            aplicarTema();
-            marcarMenu();
-            return true;
-        }
-        if (id == R.id.menu_partilhar) {
-            partilhar();
-            return true;
-        }
-        if (id == R.id.menu_navegador) {
-            abrirNoNavegador();
-            return true;
-        }
-        if (id == R.id.menu_sobre) {
-            String versao = "1.9.5";
-            try {
-                versao = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-            } catch (Exception ignored) {
-            }
-            new android.app.AlertDialog.Builder(this)
-                    .setTitle(R.string.app_name)
-                    .setMessage(getString(R.string.sobre_texto, versao))
-                    .setPositiveButton(android.R.string.ok, null)
-                    .show();
-            return true;
-        }
-        return false;
-    }
-
-    /** Mostra na barra de quanto e o conteudo guardado no app. */
-    private void mostrarDataConteudo() {
-        long ultimo = getSharedPreferences(PREFS, MODE_PRIVATE).getLong("ultima_atualizacao", 0);
-        if (ultimo == 0) {
-            barra.setSubtitle(R.string.conteudo_guardado);
-            return;
-        }
-        String dia = new java.text.SimpleDateFormat("dd/MM", java.util.Locale.getDefault())
-                .format(new java.util.Date(ultimo));
-        barra.setSubtitle(getString(R.string.conteudo_do_dia, dia));
-    }
-
-    private void marcarMenu() {
-        android.view.Menu menu = barra.getMenu();
-        menu.findItem(R.id.menu_letra_100).setChecked(zoom == 100);
-        menu.findItem(R.id.menu_letra_115).setChecked(zoom == 115);
-        menu.findItem(R.id.menu_letra_130).setChecked(zoom == 130);
-        menu.findItem(R.id.menu_tema_sistema).setChecked("sistema".equals(tema));
-        menu.findItem(R.id.menu_tema_claro).setChecked("claro".equals(tema));
-        menu.findItem(R.id.menu_tema_escuro).setChecked("escuro".equals(tema));
-    }
-
     // ---------- tema ----------
 
     private boolean escuro() {
@@ -334,10 +227,11 @@ public class MainActivity extends Activity {
         if (web != null) web.setBackgroundColor(fundo);
         View raiz = findViewById(android.R.id.content);
         if (raiz != null) raiz.setBackgroundColor(fundo);
-        // A barra de estado fica amarela; a barra de baixo segue o tema.
+        // As barras do sistema seguem o tema (sem barra amarela no topo).
+        getWindow().setStatusBarColor(fundo);
         getWindow().setNavigationBarColor(fundo);
-        int bandeiras = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-        if (!escuro()) bandeiras |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        int bandeiras = 0;
+        if (!escuro()) bandeiras = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
         getWindow().getDecorView().setSystemUiVisibility(bandeiras);
     }
 
@@ -392,28 +286,6 @@ public class MainActivity extends Activity {
         if (pedida != null) carregarPagina(pedida);
     }
 
-    private String urlDoSite() {
-        String c = caminhoLocal();
-        return "https://ideiaslab.github.io/" + (c.startsWith("index.html") ? "" : c);
-    }
-
-    private void partilhar() {
-        String titulo = web.getTitle() == null ? getString(R.string.app_name) : web.getTitle();
-        String texto = titulo + "\n" + urlDoSite();
-        Intent enviar = new Intent(Intent.ACTION_SEND);
-        enviar.setType("text/plain");
-        enviar.putExtra(Intent.EXTRA_SUBJECT, titulo);
-        enviar.putExtra(Intent.EXTRA_TEXT, texto);
-        startActivity(Intent.createChooser(enviar, getString(R.string.partilhar_escolher)));
-    }
-
-    private void abrirNoNavegador() {
-        try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(urlDoSite())));
-        } catch (ActivityNotFoundException ignored) {
-        }
-    }
-
     private void esconderAbertura() {
         if (abriuUmaVez || abertura.getVisibility() != View.VISIBLE) return;
         abriuUmaVez = true;
@@ -460,7 +332,6 @@ public class MainActivity extends Activity {
                     .putLong("ultima_atualizacao", System.currentTimeMillis()).apply();
             runOnUiThread(() -> {
                 if (isFinishing()) return;
-                mostrarDataConteudo();
                 if (trocou) {
                     Toast.makeText(this, R.string.conteudo_novo, Toast.LENGTH_SHORT).show();
                     carregarPagina(caminhoLocal());

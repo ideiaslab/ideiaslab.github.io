@@ -30,7 +30,7 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; }
 
 body {
     margin: 0;
@@ -43,6 +43,7 @@ body {
       linear-gradient(90deg, var(--grade) 1px, transparent 1px);
     background-size: 32px 32px;
     line-height: 1.6;
+    overflow-x: hidden;
     overflow-x: clip;
   }
 
@@ -2003,8 +2004,8 @@ html.logo-canto .logo {
 
 /* ====== v0.11: nova home — marca central com arte e busca de vidro ====== */
 .hero-centro { position: relative; padding: 18px 0 10px; text-align: center; }
-.hero-centro::before { content: ""; position: absolute; left: 50%; top: 46%; width: min(560px, 120vw); height: min(360px, 80vw); transform: translate(-50%, -50%); background: radial-gradient(closest-side, color-mix(in srgb, var(--destaque) 16%, transparent), transparent 72%); pointer-events: none; z-index: 0; }
-.hero-arte-fundo { position: absolute; left: 50%; top: 50%; width: min(780px, 128vw); transform: translate(-50%, -50%); z-index: 0; pointer-events: none; }
+.hero-centro::before { content: ""; position: absolute; left: 50%; top: 46%; width: min(560px, 100vw); height: min(360px, 80vw); transform: translate(-50%, -50%); background: radial-gradient(closest-side, color-mix(in srgb, var(--destaque) 16%, transparent), transparent 72%); pointer-events: none; z-index: 0; }
+.hero-arte-fundo { position: absolute; left: 50%; top: 50%; width: min(780px, 100vw); transform: translate(-50%, -50%); z-index: 0; pointer-events: none; overflow: hidden; }
 .hero-arte-fundo svg { display: block; width: 100%; height: auto; overflow: visible; }
 .hero-conteudo { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
 .hero-olho { display: inline-block; font-family: "Oswald", "Space Grotesk", sans-serif; font-size: .78rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--destaque-texto); padding: 6px 14px; border-radius: 999px; background: var(--nav-bg); border: 1px solid var(--nav-borda); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
@@ -2019,7 +2020,7 @@ html.logo-canto .logo {
 .hero-centro .sintomas { justify-content: center; margin: 0 auto; }
 .hero-centro .sintomas a { background: var(--nav-bg); border-color: var(--nav-borda); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
 @media (max-width: 480px) {
-  .hero-arte-fundo { width: 126vw; top: 42%; opacity: .55; }
+  .hero-arte-fundo { width: 100vw; top: 42%; opacity: .55; }
   .hero-olho { white-space: nowrap; font-size: .66rem; letter-spacing: .12em; padding: 5px 11px; }
   .busca-hero.vidro { padding: 5px; }
   .busca-hero.vidro .busca { padding: 11px 16px; font-size: .95rem; }
