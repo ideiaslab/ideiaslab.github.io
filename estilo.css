@@ -2005,7 +2005,7 @@ html.logo-canto .logo {
 /* ====== v0.11: nova home — marca central com arte e busca de vidro ====== */
 .hero-centro { position: relative; padding: 18px 0 10px; text-align: center; }
 .hero-centro::before { content: ""; position: absolute; left: 50%; top: 46%; width: min(560px, 100vw); height: min(360px, 80vw); transform: translate(-50%, -50%); background: radial-gradient(closest-side, color-mix(in srgb, var(--destaque) 16%, transparent), transparent 72%); pointer-events: none; z-index: 0; }
-.hero-arte-fundo { position: absolute; left: 50%; top: 50%; width: min(780px, 100vw); transform: translate(-50%, -50%); z-index: 0; pointer-events: none; overflow: hidden; }
+.hero-arte-fundo { position: absolute; left: 50%; top: 50%; width: min(780px, 100vw); transform: translate(-50%, calc(-50% + var(--py, 0px))); z-index: 0; pointer-events: none; overflow: hidden; }
 .hero-arte-fundo svg { display: block; width: 100%; height: auto; overflow: visible; }
 .hero-conteudo { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
 .hero-olho { display: inline-block; font-family: "Oswald", "Space Grotesk", sans-serif; font-size: .78rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--destaque-texto); padding: 6px 14px; border-radius: 999px; background: var(--nav-bg); border: 1px solid var(--nav-borda); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
@@ -2039,4 +2039,168 @@ html.logo-canto .logo {
 @keyframes pagina-entra { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}
+
+/* ====== v1.9.8: vidro liquido (glass) na busca, no botao Buscar e nos sintomas do hero ====== */
+:root {
+  --glass-fundo: linear-gradient(180deg, rgba(255, 255, 255, .86) 0%, rgba(255, 255, 255, .6) 46%, rgba(255, 255, 255, .46) 100%);
+  --glass-borda: rgba(255, 255, 255, .85);
+  --glass-luz: inset 0 1px 0 rgba(255, 255, 255, .98), inset 0 -1px 1px rgba(22, 32, 46, .1);
+  --glass-sombra: 0 12px 30px rgba(22, 32, 46, .16), 0 2px 6px rgba(22, 32, 46, .08);
+  --glass-botao: linear-gradient(180deg, rgba(255, 238, 150, .97) 0%, rgba(255, 216, 74, .9) 52%, rgba(238, 194, 38, .94) 100%);
+  --glass-botao-borda: rgba(255, 248, 205, .95);
+  --glass-botao-sombra: 0 10px 24px rgba(214, 165, 0, .38), 0 2px 6px rgba(22, 32, 46, .14);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --glass-fundo: linear-gradient(180deg, rgba(255, 255, 255, .2) 0%, rgba(255, 255, 255, .08) 46%, rgba(0, 0, 0, .22) 100%);
+    --glass-borda: rgba(255, 255, 255, .3);
+    --glass-luz: inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 -1px 1px rgba(0, 0, 0, .36);
+    --glass-sombra: 0 14px 34px rgba(0, 0, 0, .52), 0 2px 8px rgba(0, 0, 0, .3);
+    --glass-botao: linear-gradient(180deg, rgba(255, 238, 150, .95) 0%, rgba(255, 216, 74, .86) 52%, rgba(224, 180, 26, .9) 100%);
+    --glass-botao-borda: rgba(255, 246, 190, .7);
+    --glass-botao-sombra: 0 10px 26px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 216, 74, .25);
+  }
+}
+:root[data-theme="dark"] {
+  --glass-fundo: linear-gradient(180deg, rgba(255, 255, 255, .2) 0%, rgba(255, 255, 255, .08) 46%, rgba(0, 0, 0, .22) 100%);
+  --glass-borda: rgba(255, 255, 255, .3);
+  --glass-luz: inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 -1px 1px rgba(0, 0, 0, .36);
+  --glass-sombra: 0 14px 34px rgba(0, 0, 0, .52), 0 2px 8px rgba(0, 0, 0, .3);
+  --glass-botao: linear-gradient(180deg, rgba(255, 238, 150, .95) 0%, rgba(255, 216, 74, .86) 52%, rgba(224, 180, 26, .9) 100%);
+  --glass-botao-borda: rgba(255, 246, 190, .7);
+  --glass-botao-sombra: 0 10px 26px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 216, 74, .25);
+}
+.busca-hero.vidro {
+  background: var(--glass-fundo);
+  border: 1px solid var(--glass-borda);
+  box-shadow: var(--glass-sombra), var(--glass-luz);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  backdrop-filter: blur(26px) saturate(190%);
+}
+.hero-centro .sintomas a {
+  background: var(--glass-fundo);
+  border-color: var(--glass-borda);
+  color: var(--texto);
+  box-shadow: var(--glass-sombra), var(--glass-luz);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  backdrop-filter: blur(22px) saturate(190%);
+  text-shadow: none;
+}
+.hero-centro .sintomas a:hover { border-color: var(--destaque); filter: brightness(1.06); }
+.busca-hero.vidro .botao {
+  background: var(--glass-botao);
+  border: 1px solid var(--glass-botao-borda);
+  color: #16202e;
+  box-shadow: var(--glass-botao-sombra), inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 1px rgba(120, 85, 0, .28);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .45);
+}
+.busca-hero.vidro .botao:hover { filter: brightness(1.04); }
+.busca-hero.vidro .busca { color: var(--texto); }
+@media (prefers-reduced-motion: reduce) { .busca-hero.vidro .botao:hover, .hero-centro .sintomas a:hover { filter: none; } }
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .busca-hero.vidro, .hero-centro .sintomas a { background: var(--cartao); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .busca-hero.vidro, .hero-centro .sintomas a { background: var(--cartao); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ====== v1.9.8: vidro liquido barato nos menus (estilo expo-glass-effect / iOS 26) ====== */
+/* CSS puro: um so desfoque leve por painel, brilho, aro claro e bordas com leve refracao. */
+/* v1.9.8.1: o menu de cima (menu-caixa) fica como estava antes, sem as capsulas de vidro nos itens. */
+:root {
+  --lg-base: rgba(255, 255, 255, .5);
+  --lg-topo: rgba(255, 255, 255, .62);
+  --lg-fundo-baixo: rgba(15, 23, 42, .07);
+  --lg-brilho: rgba(255, 255, 255, .92);
+  --lg-borda: rgba(255, 255, 255, .86);
+  --lg-sombra: 0 18px 44px -14px rgba(15, 23, 42, .36), 0 3px 10px rgba(15, 23, 42, .1);
+  --lg-luz: inset 0 1px 0 rgba(255, 255, 255, .98), inset 0 -1px 1px rgba(15, 23, 42, .14), inset 0 0 18px rgba(255, 255, 255, .26);
+  --lg-refracao: inset 1px 0 1px rgba(255, 150, 90, .16), inset -1px 0 1px rgba(90, 170, 255, .2);
+  --lg-item: linear-gradient(180deg, rgba(255, 255, 255, .56) 0%, rgba(255, 255, 255, .26) 100%);
+  --lg-item-borda: rgba(255, 255, 255, .62);
+  --lg-item-sombra: 0 1px 2px rgba(15, 23, 42, .08), inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --lg-base: rgba(26, 28, 36, .48);
+    --lg-topo: rgba(255, 255, 255, .14);
+    --lg-fundo-baixo: rgba(0, 0, 0, .3);
+    --lg-brilho: rgba(255, 255, 255, .26);
+    --lg-borda: rgba(255, 255, 255, .26);
+    --lg-sombra: 0 20px 48px -14px rgba(0, 0, 0, .68), 0 3px 10px rgba(0, 0, 0, .38);
+    --lg-luz: inset 0 1px 0 rgba(255, 255, 255, .34), inset 0 -1px 1px rgba(0, 0, 0, .46), inset 0 0 18px rgba(255, 255, 255, .07);
+    --lg-refracao: inset 1px 0 1px rgba(255, 150, 90, .14), inset -1px 0 1px rgba(90, 170, 255, .18);
+    --lg-item: linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .06) 100%);
+    --lg-item-borda: rgba(255, 255, 255, .2);
+    --lg-item-sombra: 0 1px 2px rgba(0, 0, 0, .26), inset 0 1px 0 rgba(255, 255, 255, .22);
+  }
+}
+:root[data-theme="dark"] {
+  --lg-base: rgba(26, 28, 36, .48);
+  --lg-topo: rgba(255, 255, 255, .14);
+  --lg-fundo-baixo: rgba(0, 0, 0, .3);
+  --lg-brilho: rgba(255, 255, 255, .26);
+  --lg-borda: rgba(255, 255, 255, .26);
+  --lg-sombra: 0 20px 48px -14px rgba(0, 0, 0, .68), 0 3px 10px rgba(0, 0, 0, .38);
+  --lg-luz: inset 0 1px 0 rgba(255, 255, 255, .34), inset 0 -1px 1px rgba(0, 0, 0, .46), inset 0 0 18px rgba(255, 255, 255, .07);
+  --lg-refracao: inset 1px 0 1px rgba(255, 150, 90, .14), inset -1px 0 1px rgba(90, 170, 255, .18);
+  --lg-item: linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .06) 100%);
+  --lg-item-borda: rgba(255, 255, 255, .2);
+  --lg-item-sombra: 0 1px 2px rgba(0, 0, 0, .26), inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+:root .flutuante, :root .flutuante-topo, :root .menu-caixa, :root .menu-baixo, :root .topo,
+:root:not([data-theme="light"]) .flutuante, :root:not([data-theme="light"]) .flutuante-topo,
+:root:not([data-theme="light"]) .menu-caixa, :root:not([data-theme="light"]) .menu-baixo,
+:root:not([data-theme="light"]) .topo, :root[data-theme="dark"] .flutuante, :root[data-theme="dark"] .flutuante-topo,
+:root[data-theme="dark"] .menu-caixa, :root[data-theme="dark"] .menu-baixo, :root[data-theme="dark"] .topo {
+  background:
+    radial-gradient(130% 100% at 14% -8%, var(--lg-brilho) 0%, transparent 46%),
+    linear-gradient(180deg, var(--lg-topo) 0%, transparent 38%, var(--lg-fundo-baixo) 100%),
+    var(--lg-base);
+  border-color: var(--lg-borda);
+  -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.04);
+  backdrop-filter: blur(20px) saturate(180%) brightness(1.04);
+  box-shadow: var(--lg-sombra), var(--lg-luz), var(--lg-refracao);
+}
+:root .menu-baixo a, :root .topico-painel a,
+:root:not([data-theme="light"]) .menu-baixo a,
+:root[data-theme="dark"] .menu-baixo a {
+  background: var(--lg-item);
+  border: 1px solid var(--lg-item-borda);
+  box-shadow: var(--lg-item-sombra);
+  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  backdrop-filter: blur(8px) saturate(150%);
+}
+:root .menu-baixo a:hover, :root .menu-baixo a:focus-visible,
+:root[data-theme="dark"] .menu-baixo a:hover {
+  border-color: var(--lg-borda);
+  filter: brightness(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .menu-baixo a:hover { filter: none; }
+}
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  :root .flutuante, :root .flutuante-topo, :root .menu-caixa, :root .menu-baixo, :root .topo,
+  :root[data-theme="dark"] .flutuante, :root[data-theme="dark"] .flutuante-topo,
+  :root[data-theme="dark"] .menu-caixa, :root[data-theme="dark"] .menu-baixo, :root[data-theme="dark"] .topo {
+    background: var(--cartao);
+  }
+  :root .menu-baixo a, :root[data-theme="dark"] .menu-baixo a {
+    background: transparent;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root .flutuante, :root .flutuante-topo, :root .menu-caixa, :root .menu-baixo, :root .topo,
+  :root[data-theme="dark"] .flutuante, :root[data-theme="dark"] .flutuante-topo,
+  :root[data-theme="dark"] .menu-caixa, :root[data-theme="dark"] .menu-baixo, :root[data-theme="dark"] .topo {
+    background: var(--cartao);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :root .menu-baixo a, :root[data-theme="dark"] .menu-baixo a {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }

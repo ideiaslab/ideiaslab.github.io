@@ -1,6 +1,6 @@
 {
- "versao": "V_1.9.7",
- "atualizado": "20261231211243",
+ "versao": "V_1.9.8",
+ "atualizado": "20270102145312",
  "arquivos": [
   "404.html",
   "acessorios-que-valem-a-pena.html",
@@ -106,6 +106,8 @@
   "icon-180.png",
   "icon-192.png",
   "icon-512.png",
+  "icon-maskable-192.png",
+  "icon-maskable-512.png",
   "img/previa-bateria.jpg",
   "img/previa-camera.jpg",
   "img/previa-espaco.jpg",

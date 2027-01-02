@@ -1,6 +1,6 @@
 /* IdeiasLab — JavaScript comum a todas as páginas.
    Mude a versão só aqui: ela aparece no menu de todas as páginas. */
-var IDEIASLAB_VERSAO = 'V_1.9.7';
+var IDEIASLAB_VERSAO = 'V_1.9.8';
 
 /* ---- float ---- */
 (function () {
@@ -282,7 +282,7 @@ var IDEIASLAB_VERSAO = 'V_1.9.7';
   var cs = document.getElementById('compartilhar-site');
   if (cs) cs.addEventListener('click', function (e) {
     e.preventDefault();
-    var d = { title: 'IdeiasLab', text: 'Dicas e projetos de tecnologia, testados na prática.', url: location.origin + '/' };
+    var d = { title: 'IdeiasLab', text: 'Conserte seu celular Android: guias passo a passo, dicas e soluções que funcionam sem internet.', url: location.origin + '/' };
     if (window.Android && typeof window.Android.compartilhar === 'function') { window.Android.compartilhar(d.title, d.text, d.url); return; }
     if (navigator.share) { navigator.share(d).catch(function () {}); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(d.url).then(function () { aviso('Link do site copiado.'); }, function () { aviso('Não consegui copiar o link.'); });
@@ -1120,4 +1120,24 @@ var IDEIASLAB_VERSAO = 'V_1.9.7';
       e.preventDefault(); abrir();
     }
   });
+})();
+
+/* ---- parallax: a arte do hero da home desliza mais devagar que a pagina ---- */
+(function () {
+  var hero = document.querySelector('.hero-centro');
+  if (!hero || !window.requestAnimationFrame) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var arte = hero.querySelector('.hero-arte-fundo');
+  if (!arte) return;
+  var pedido = false;
+  function pintar() {
+    pedido = false;
+    var limite = Math.max(hero.offsetHeight || 1, 1);
+    var p = Math.max(0, Math.min(1, window.scrollY / limite));
+    arte.style.setProperty('--py', (p * 70).toFixed(1) + 'px');
+  }
+  function pedir() { if (!pedido) { pedido = true; window.requestAnimationFrame(pintar); } }
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir, { passive: true });
+  pintar();
 })();

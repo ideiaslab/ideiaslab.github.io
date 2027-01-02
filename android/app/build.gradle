@@ -43,7 +43,7 @@ android {
         applicationId 'br.com.ideiaslab.app'
         minSdk 26
         targetSdk 34
-        versionCode 9
+        versionCode 10
         versionName dadosSite.versao ?: 'V_1.9.6'
     }
 
